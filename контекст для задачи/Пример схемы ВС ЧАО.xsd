@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="urn://rsmev87/gosuslugi/1.0.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="urn://rsmev87/gosuslugi/1.0.0">
+	<xs:element name="Request">
+		<xs:complexType>
+			<xs:choice>
+				<xs:sequence>
+					<xs:annotation>
+						<xs:documentation>Запрос на создание заявки на оказание услуги</xs:documentation>
+					</xs:annotation>
+					<xs:element name="OrderId" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Номер заявки на ЕПГУ</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ServiceCode" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Код услуги</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Name" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Наименование формы</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="OKATO" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>ОКАТО местоположения</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="srguDepartmentId" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Код ведомства (СРГУ)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="srguDepartmentName" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Наименование ведомства (СРГУ)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="srguServiceId" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Код цели услуги (СРГУ)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="srguServiceName" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Наименование цели услуги (СРГУ)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="srguServicePassportId" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Код паспорта услуги (СРГУ)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="srguServicePassportName" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Наименование паспорта услуги (СРГУ)</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="UserType" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Тип пользователя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="UserId" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Идентификатор пользователя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="OKTMO" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>ОКТМО</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="ApplicationDate" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Дата подачи заявления</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="UserLocation" type="xs:string">
+						<xs:annotation>
+							<xs:documentation>Наименование местоположения пользователя</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="DepartmentEGRN" type="xs:string" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>ОГРН ведомства</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="Params" type="tns:ParamsDataType">
+						<xs:annotation>
+							<xs:documentation>Содержание заявления</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="AppliedDocuments" minOccurs="0">
+						<xs:complexType>
+							<xs:annotation>
+								<xs:documentation>Описание прилагаемых документов</xs:documentation>
+							</xs:annotation>
+							<xs:sequence minOccurs="0" maxOccurs="unbounded">
+								<xs:element name="AppliedDocument">
+									<xs:complexType>
+										<xs:sequence minOccurs="1" maxOccurs="unbounded">
+											<xs:element name="CodeDocument" type="xs:string"/>
+											<xs:element name="Name" type="xs:string"/>
+											<xs:element name="URL" type="xs:string"/>
+											<xs:element name="BusinessName" type="xs:string"/>
+											<xs:element name="Type" type="xs:string"/>
+											<xs:element name="DigestValue" type="xs:string"/>
+										</xs:sequence>
+									</xs:complexType>
+								</xs:element>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+				<xs:element name="cancelRequest" type="tns:cancelRequestType"/>
+			</xs:choice>
+			<xs:attribute name="RoutingCode" type="xs:string" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Result">
+		<xs:complexType>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element name="Status" type="xs:int"/>
+					<xs:element minOccurs="0" name="Comment" type="xs:string"/>
+				</xs:sequence>
+				<xs:element name="cancelResponse" type="tns:cancelResponseType"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="ParamsDataType">
+		<xs:annotation>
+			<xs:documentation>Список переменных, передаваемых с ПГУ</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:choice minOccurs="1" maxOccurs="unbounded">
+				<xs:element name="Param" type="tns:ParamDataType"/>
+				<xs:element name="ParamSet" type="tns:ParamSetDataType"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ParamDataType">
+		<xs:annotation>
+			<xs:documentation>Отдельная переменная, передаваемая с ПГУ</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="name" type="xs:string"/>
+			<xs:element name="value" type="xs:string"/>
+			<xs:element name="position" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ParamSetDataType">
+		<xs:sequence>
+			<xs:choice minOccurs="1" maxOccurs="unbounded">
+				<xs:element name="Param" type="tns:ParamDataType"/>
+				<xs:element name="ParamSet" type="tns:ParamSetDataType"/>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attribute use="required" name="name" type="xs:string"/>
+		<xs:attribute use="required" name="value" type="xs:string"/>
+		<xs:attribute use="optional" name="position" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="cancelRequestType">
+		<xs:annotation>
+			<xs:documentation>Запрос на отмену заявления</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="OrderId" type="xs:string"/>
+			<xs:element name="reason" type="tns:string-2048" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="cancelResponseType">
+		<xs:annotation>
+			<xs:documentation>
+                Ответ на запрос отмены заявления
+			</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="OrderId" type="xs:string"/>
+			<xs:element name="result" type="tns:CancelResponseResultType"/>
+			<xs:element name="comment" type="tns:string-2048" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="CancelResponseResultType">
+		<xs:annotation>
+			<xs:documentation>Результат передачи запроса на отмену заявления</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CANCELLED"/>
+			<xs:enumeration value="IN_PROGRESS"/>
+			<xs:enumeration value="REJECTED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="string-2048">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="2048"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

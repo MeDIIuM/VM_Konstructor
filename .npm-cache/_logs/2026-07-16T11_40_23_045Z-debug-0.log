@@ -1,0 +1,61 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.16.0
+2 info using node@v24.18.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\Пользователь\ВМ шаблоны\frontend\.npmrc
+5 silly config load:file:C:\Users\Пользователь\.npmrc
+6 silly config load:file:C:\Users\Пользователь\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install" "--no-audit" "--no-fund" "--cache" "C:\\Users\\Пользователь\\ВМ шаблоны\\.npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\Пользователь\ВМ шаблоны\.npm-cache\_logs\2026-07-16T11_40_23_045Z-
+10 verbose logfile C:\Users\Пользователь\ВМ шаблоны\.npm-cache\_logs\2026-07-16T11_40_23_045Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 silly idealTree buildDeps
+14 silly fetch manifest @types/react@^18.3.3
+15 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/@types%2freact 576ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/@types%2freact set size:undefined disposed:false
+18 silly fetch manifest @types/react-dom@^18.3.0
+19 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/@types%2freact-dom 123ms (cache miss)
+21 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom set size:undefined disposed:false
+22 silly placeDep ROOT @types/react@18.3.31 OK for: vm-template-builder-frontend@1.0.0 want: ^18.3.3
+23 silly placeDep ROOT @types/react-dom@18.3.7 OK for: vm-template-builder-frontend@1.0.0 want: ^18.3.0
+24 silly fetch manifest csstype@^3.2.2
+25 silly packumentCache full:https://registry.npmjs.org/csstype cache-miss
+26 silly fetch manifest @types/prop-types@*
+27 silly packumentCache full:https://registry.npmjs.org/@types%2fprop-types cache-miss
+28 http fetch GET 200 https://registry.npmjs.org/csstype 127ms (cache miss)
+29 silly packumentCache full:https://registry.npmjs.org/csstype set size:undefined disposed:false
+30 http fetch GET 200 https://registry.npmjs.org/@types%2fprop-types 259ms (cache miss)
+31 silly packumentCache full:https://registry.npmjs.org/@types%2fprop-types set size:undefined disposed:false
+32 silly placeDep ROOT @types/prop-types@15.7.15 OK for: @types/react@18.3.31 want: *
+33 silly placeDep ROOT csstype@3.2.3 OK for: @types/react@18.3.31 want: ^3.2.2
+34 silly reify moves {}
+35 http cache @types/prop-types@https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz 1ms (cache hit)
+36 http cache csstype@https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz 0ms (cache hit)
+37 http cache @types/react-dom@https://registry.npmjs.org/@types/react-dom/-/react-dom-18.3.7.tgz 0ms (cache hit)
+38 http cache @types/react@https://registry.npmjs.org/@types/react/-/react-18.3.31.tgz 0ms (cache hit)
+39 silly tarball no local data for @types/prop-types@https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz. Extracting by manifest.
+40 silly tarball no local data for csstype@https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz. Extracting by manifest.
+41 silly tarball no local data for @types/react-dom@https://registry.npmjs.org/@types/react-dom/-/react-dom-18.3.7.tgz. Extracting by manifest.
+42 silly tarball no local data for @types/react@https://registry.npmjs.org/@types/react/-/react-18.3.31.tgz. Extracting by manifest.
+43 http fetch GET 200 https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz 118ms (cache miss)
+44 http fetch GET 200 https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz 206ms (cache miss)
+45 http fetch GET 200 https://registry.npmjs.org/@types/react/-/react-18.3.31.tgz 444ms (cache miss)
+46 http fetch GET 200 https://registry.npmjs.org/@types/react-dom/-/react-dom-18.3.7.tgz 475ms (cache miss)
+47 silly ADD node_modules/csstype
+48 silly ADD node_modules/@types/prop-types
+49 silly ADD node_modules/@types/react-dom
+50 silly ADD node_modules/@types/react
+51 warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+51 warn allow-scripts   esbuild@0.21.5 (install: (install scripts present))
+51 warn allow-scripts
+51 warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+52 verbose cwd C:\Users\Пользователь\ВМ шаблоны\frontend
+53 verbose os Windows_NT 10.0.19045
+54 verbose node v24.18.0
+55 verbose npm  v11.16.0
+56 verbose exit 0
+57 info ok

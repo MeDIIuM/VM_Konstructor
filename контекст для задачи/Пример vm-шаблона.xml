@@ -1,0 +1,1375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Request xmlns:tns="urn://rsmev87/gosuslugi/1.0.0" RoutingCode="U835802" xmlns="urn://rsmev87/gosuslugi/1.0.0">
+  <OrderId>$orderId</OrderId>
+  <ServiceCode>60079227</ServiceCode>
+  <Name>Компенсация расходов на оплату ЖКУ отдельным категориям граждан
+</Name>
+  <OKATO>${c52['originalItem']['attributeValues']['code_oiv']}_60079227</OKATO>
+  <srguDepartmentId>0</srguDepartmentId>
+  <srguDepartmentName>$c52['originalItem']['attributeValues']['name_oiv']</srguDepartmentName>
+  <srguServiceId>$targetId</srguServiceId>
+  <srguServiceName>Компенсация расходов на оплату ЖКУ отдельным категориям граждан
+</srguServiceName>
+  <srguServicePassportId>$serviceId</srguServicePassportId>
+  <srguServicePassportName>Компенсация расходов на оплату ЖКУ отдельным категориям граждан
+</srguServicePassportName>
+  <tns:UserType>Физическое лицо</tns:UserType>
+  <UserId>$oid</UserId>
+  <OKTMO>0</OKTMO>
+  <ApplicationDate>$dateTool.get("yyyy-MM-dd'T'HH:mm:ssXXX")</ApplicationDate>
+  <UserLocation>Россия</UserLocation>
+  <DepartmentEGRN>0</DepartmentEGRN>
+  <Params>
+  #if ($c171 && $c171 != '')
+  <tns:ParamSet name="Data_cor" value="Повторная подача">
+	#if ($c155 && $c155 != '')
+	<tns:ParamSet name="Dopsved" value="Дополнительные сведения">
+			<tns:Param>
+				<tns:name>Дополнительные сведения</tns:name>
+				<tns:value>$c155</tns:value>
+			</tns:Param>
+	</tns:ParamSet>
+	#end
+	#if ($c164['uploads'] && $c164['uploads'] != '')
+	<tns:ParamSet name="Dopdoc" value="Дополнительные документы">
+			#foreach($dev in $c164['uploads'])
+				#foreach($fi in $dev['value'])
+					<tns:Param>
+						<tns:name>Наименование файла</tns:name>
+						<tns:value>$fi['fileName']</tns:value>
+					</tns:Param> 
+				#end
+			#end
+	</tns:ParamSet>
+	#end
+  </tns:ParamSet>
+  #else
+	<tns:ParamSet name="Data_info" value="Общая информация">
+		<tns:Param>
+			<tns:name>Кто обращается за услугой?</tns:name>
+			<tns:value>$c3</tns:value>
+		</tns:Param>
+		#if($c57 && $c57 =='1')
+		<tns:Param>
+			<tns:name>Кем приходитесь получателю услуги?</tns:name>
+			<tns:value>Родитель</tns:value>
+		</tns:Param>
+		#end
+		#if($c57 && $c57 =='2')
+		<tns:Param>
+			<tns:name>Кем приходитесь получателю услуги?</tns:name>
+			<tns:value>Опекуном или попечителем</tns:value>
+		</tns:Param>
+		#end
+		#if($c57 && $c57 =='3')
+		<tns:Param>
+			<tns:name>Кем приходитесь получателю услуги?</tns:name>
+			<tns:value>Представитель по доверенности</tns:value>
+		</tns:Param>
+		#end
+		#if($c4 == '1')
+		<tns:Param>
+			<tns:name>Цель обращения</tns:name>
+			<tns:value>Назначить выплату</tns:value>
+		</tns:Param>
+		#end
+		#if($c4 == '2')
+		<tns:Param>
+			<tns:name>Цель обращения</tns:name>
+			<tns:value>Прекратить выплату</tns:value>
+		</tns:Param>
+		#end
+		#if($c4 == '3')
+		<tns:Param>
+			<tns:name>Цель обращения</tns:name>
+			<tns:value>Возобновить выплату</tns:value>
+		</tns:Param>
+		#end
+		#if($c4 == '4')
+		<tns:Param>
+			<tns:name>Цель обращения</tns:name>
+			<tns:value>Приостановить выплату</tns:value>
+		</tns:Param>
+		#end
+		#if($c4 == '2')
+		<tns:Param>
+			<tns:name>Причины для прекращения выплаты компенсации</tns:name>
+			<tns:value>$c46</tns:value>
+		</tns:Param>
+		#end
+		#if($c4 == '4')
+		<tns:Param>
+			<tns:name>Причины для приостановления выплаты компенсации</tns:name>
+			<tns:value>$c46</tns:value>
+		</tns:Param>
+		#end
+		<tns:Param>
+			<tns:name>Льготная категория</tns:name>
+			<tns:value>$c32['text']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Способ получения результата</tns:name>
+			<tns:value>$c58</tns:value>
+		</tns:Param>
+	</tns:ParamSet>
+	<tns:ParamSet name="Address_info" value="Адрес жилого помещения для компенсации">
+		<tns:Param>
+			<tns:name>Полный адрес жилого помещения для компенсации</tns:name>
+			<tns:value>$c35['fullAddress']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Код региона</tns:name>
+			<tns:value>$c35['regionCode']</tns:value>
+		</tns:Param>
+			#if($c35['cityType'] == 'город')
+		<tns:Param>
+			<tns:name>Наименование города</tns:name>
+			<tns:value>$c35['city']</tns:value>
+		</tns:Param>
+			#else
+		<tns:Param>
+			<tns:name>Наименование населенного пункта</tns:name>
+			<tns:value>$c35['districtShortType'] $c35['district']</tns:value>
+		</tns:Param>
+			#end
+		<tns:Param>
+			<tns:name>Улица</tns:name>
+			<tns:value>$c35['streetShortType'] $c35['street']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Дом</tns:name>
+			<tns:value>$c35['houseShortType'] $c35['house']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Квартира</tns:name>
+			<tns:value>$c35['apartmentShortType'] $c35['apartment']</tns:value>
+		</tns:Param>
+	</tns:ParamSet>
+	#if($c3 == 'Заявитель')
+	<tns:ParamSet name="Applicant" value="Сведения о получателе услуги">
+		<tns:Param>
+			<tns:name>Фамилия</tns:name>
+			<tns:value>$c8['storedValues']['lastName']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Имя</tns:name>
+			<tns:value>$c8['storedValues']['firstName']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Отчество</tns:name>
+			<tns:value>$c8['storedValues']['middleName']</tns:value>
+		</tns:Param>	
+		<tns:Param>
+			<tns:name>Дата рождения</tns:name>
+			<tns:value>$c8['storedValues']['birthDate']</tns:value>
+		</tns:Param>					
+		<tns:Param>
+			<tns:name>Пол</tns:name>
+			<tns:value>$c8['storedValues']['gender']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>СНИЛС</tns:name>
+			<tns:value>$c8['storedValues']['snils']</tns:value>
+		</tns:Param>					
+		<tns:Param>
+			<tns:name>Серия паспорта</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportSeries']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Номер паспорта</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportNumber']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Дата выдачи паспорта</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportIssueDate']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Кем выдан паспорт</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportIssuedBy']</tns:value>
+		</tns:Param>
+		#if($c11 == '1')
+		<tns:Param>
+			<tns:name>Адрес регистрации</tns:name>
+			<tns:value>$c12['address']['fullAddress']</tns:value>
+		</tns:Param>
+		#else
+		<tns:Param>
+			<tns:name>Адрес временной регистрации</tns:name>
+			<tns:value>$c13['address']['fullAddress']</tns:value>
+		</tns:Param>
+		#end
+		<tns:Param>
+			<tns:name>Телефон</tns:name>
+			<tns:value>$c9</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Электронная почта</tns:name>
+			<tns:value>$c10</tns:value>
+		</tns:Param>
+	</tns:ParamSet>
+		#if($c32['text'] == 'Семья с ребёнком-инвалидом')
+		#foreach($child in $c115)
+			#if ($child['c123'] == 'false')
+			 #if($child['c137'] == 'RF_BRTH_CERT' || $child['c137'] == 'OLD_BRTH_CERT' || $child['c137'] == 'BRTH_CERT')
+				<tns:ParamSet name="Applicant" value="Сведения о ребёнке">
+					<tns:Param>
+						<tns:name>Фамилия</tns:name>
+						<tns:value>$child['c139']['storedValues']['lastName']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Имя</tns:name>
+						<tns:value>$child['c139']['storedValues']['firstName']</tns:value>
+					</tns:Param>
+					#if($child['c139']['storedValues']['middleName'] && $child['c139']['storedValues']['middleName'] != '')
+					<tns:Param>
+						<tns:name>Отчество</tns:name>
+						<tns:value>$child['c139']['storedValues']['middleName']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Дата рождения</tns:name>
+						<tns:value>$child['c139']['storedValues']['birthDate']</tns:value>
+					</tns:Param>
+					#if ( $child['c139']['storedValues']['snils'] && $child['c139']['storedValues']['snils'] != '')
+					<tns:Param>
+						<tns:name>СНИЛС</tns:name>
+						<tns:value>$child['c139']['storedValues']['snils']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateSeries']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateNumber']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateIssueDate']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateIssuedBy']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер актовой записи</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateActNumber']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата актовой записи</tns:name>
+						<tns:value>$child['c139']['storedValues']['actDate']</tns:value>
+					</tns:Param>
+					#if($child['c153'] && $child['c153'] != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$child['c153']['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$child['c153']['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$child['c153']['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c153']['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код подразделения</tns:name>
+						<tns:value>$child['c153']['issueId']</tns:value>
+					</tns:Param>
+					#end
+				</tns:ParamSet>
+			 #end
+			 #if($child['c137'] == 'FID_BRTH_CERT')
+				<tns:ParamSet name="Applicant" value="Сведения о ребёнке">
+					<tns:Param>
+						<tns:name>Фамилия</tns:name>
+						<tns:value>$child['c141']['storedValues']['lastName']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Имя</tns:name>
+						<tns:value>$child['c141']['storedValues']['firstName']</tns:value>
+					</tns:Param>
+						#if($child['c141']['storedValues']['middleName'] && $child['c141']['storedValues']['middleName'] != '')
+					<tns:Param>
+						<tns:name>Отчество</tns:name>
+						<tns:value>$child['c141']['storedValues']['middleName']</tns:value>
+					</tns:Param>
+						#end
+					<tns:Param>
+						<tns:name>Дата рождения</tns:name>
+						<tns:value>$child['c141']['storedValues']['birthDate']</tns:value>
+					</tns:Param>
+					#if($child['c141']['storedValues']['rfBirthCertificateSeries'] && $child['c141']['storedValues']['rfBirthCertificateSeries'] != '')
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateSeries']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateNumber']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateIssueDate']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateIssuedBy']</tns:value>
+					</tns:Param>
+					#if($child['c153'] && $child['c153'] != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$child['c153']['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$child['c153']['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$child['c153']['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c153']['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код подразделения</tns:name>
+						<tns:value>$child['c153']['issueId']</tns:value>
+					</tns:Param>
+					#end
+				</tns:ParamSet>
+			 #end
+			#end
+			#if ($child['c123'] == 'true')
+				<tns:ParamSet name="Applicant" value="Сведения о ребёнке">
+					<tns:Param>
+						<tns:name>Фамилия</tns:name>
+						<tns:value>$child['c117']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Имя</tns:name>
+						<tns:value>$child['c118']</tns:value>
+					</tns:Param>
+					#if($child['c119'] && $child['c119'] != '')
+					<tns:Param>
+						<tns:name>Отчество</tns:name>
+						<tns:value>$child['c37']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Дата рождения</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c121']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>СНИЛС</tns:name>
+						<tns:value>$child['c120']</tns:value>
+					</tns:Param>
+					#if($child['c143'] == '1')
+						#if($child['c148'] == '1')
+							<tns:Param>
+								<tns:name>Серия свидетельства о рождении</tns:name>
+								<tns:value>$child['c163']['series']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Номер свидетельства о рождении</tns:name>
+								<tns:value>$child['c163']['number']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c163']['date']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем выдано свидетельство о рождении</tns:name>
+								<tns:value>$child['c163']['emitter']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Номер актовой записи</tns:name>
+								<tns:value>$child['c169']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата актовой записи</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c167']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем зарегистрирована запись</tns:name>
+								<tns:value>$child['c170']['text']</tns:value>
+							</tns:Param>
+						#else
+							<tns:Param>
+								<tns:name>Номер актовой записи</tns:name>
+								<tns:value>$child['c68']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата актовой записи</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c159']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем зарегистрирована запись</tns:name>
+								<tns:value>$child['c160']['text']</tns:value>
+							</tns:Param>
+						#end
+					#end
+					#if($child['c143'] == '2')
+						#if($child['c149']['series'] && $child['c149']['series'] != '')
+							<tns:Param>
+								<tns:name>Серия свидетельства о рождении</tns:name>
+								<tns:value>$child['c149']['series']</tns:value>
+							</tns:Param>
+						#end
+							<tns:Param>
+								<tns:name>Номер свидетельства о рождении</tns:name>
+								<tns:value>$child['c149']['number']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c149']['date']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем выдано свидетельство о рождении</tns:name>
+								<tns:value>$child['c149']['emitter']</tns:value>
+							</tns:Param>
+					#end
+				#if($child['c153'] && $child['c153'] != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$child['c153']['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$child['c153']['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$child['c153']['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c153']['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код поздразделения</tns:name>
+						<tns:value>$child['c153']['issueId']</tns:value>
+					</tns:Param>
+				#end
+				</tns:ParamSet>
+			#end
+		#end
+		#end
+	#end
+	#if($c3 == 'Представитель')
+	  #if($c57 == '1')
+		#foreach($child in $c115)
+			#if ($child['c123'] == 'false')
+			 #if($child['c137'] == 'RF_BRTH_CERT' || $child['c137'] == 'OLD_BRTH_CERT' || $child['c137'] == 'BRTH_CERT')
+				<tns:ParamSet name="Applicant" value="Сведения о ребёнке">
+					<tns:Param>
+						<tns:name>Фамилия</tns:name>
+						<tns:value>$child['c139']['storedValues']['lastName']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Имя</tns:name>
+						<tns:value>$child['c139']['storedValues']['firstName']</tns:value>
+					</tns:Param>
+					#if($child['c139']['storedValues']['middleName'] && $child['c139']['storedValues']['middleName'] != '')
+					<tns:Param>
+						<tns:name>Отчество</tns:name>
+						<tns:value>$child['c139']['storedValues']['middleName']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Дата рождения</tns:name>
+						<tns:value>$child['c139']['storedValues']['birthDate']</tns:value>
+					</tns:Param>
+					#if ( $child['c139']['storedValues']['snils'] && $child['c139']['storedValues']['snils'] != '')
+					<tns:Param>
+						<tns:name>СНИЛС</tns:name>
+						<tns:value>$child['c139']['storedValues']['snils']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateSeries']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateNumber']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateIssueDate']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateIssuedBy']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер актовой записи</tns:name>
+						<tns:value>$child['c139']['storedValues']['rfBirthCertificateActNumber']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата актовой записи</tns:name>
+						<tns:value>$child['c139']['storedValues']['actDate']</tns:value>
+					</tns:Param>
+					#if($child['c153'] && $child['c153'] != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$child['c153']['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$child['c153']['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$child['c153']['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c153']['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код подразделения</tns:name>
+						<tns:value>$child['c153']['issueId']</tns:value>
+					</tns:Param>
+					#end
+				</tns:ParamSet>
+			 #end
+			 #if($child['c137'] == 'FID_BRTH_CERT')
+				<tns:ParamSet name="Applicant" value="Сведения о ребёнке">
+					<tns:Param>
+						<tns:name>Фамилия</tns:name>
+						<tns:value>$child['c141']['storedValues']['lastName']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Имя</tns:name>
+						<tns:value>$child['c141']['storedValues']['firstName']</tns:value>
+					</tns:Param>
+						#if($child['c141']['storedValues']['middleName'] && $child['c141']['storedValues']['middleName'] != '')
+					<tns:Param>
+						<tns:name>Отчество</tns:name>
+						<tns:value>$child['c141']['storedValues']['middleName']</tns:value>
+					</tns:Param>
+						#end
+					<tns:Param>
+						<tns:name>Дата рождения</tns:name>
+						<tns:value>$child['c141']['storedValues']['birthDate']</tns:value>
+					</tns:Param>
+					#if($child['c141']['storedValues']['rfBirthCertificateSeries'] && $child['c141']['storedValues']['rfBirthCertificateSeries'] != '')
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateSeries']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateNumber']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateIssueDate']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$child['c141']['storedValues']['rfBirthCertificateIssuedBy']</tns:value>
+					</tns:Param>
+					#if($child['c153'] && $child['c153'] != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$child['c153']['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$child['c153']['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$child['c153']['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c153']['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код подразделения</tns:name>
+						<tns:value>$child['c153']['issueId']</tns:value>
+					</tns:Param>
+					#end
+				</tns:ParamSet>
+			 #end
+			#end
+			#if ($child['c123'] == 'true')
+				<tns:ParamSet name="Applicant" value="Сведения о ребёнке">
+					<tns:Param>
+						<tns:name>Фамилия</tns:name>
+						<tns:value>$child['c117']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Имя</tns:name>
+						<tns:value>$child['c118']</tns:value>
+					</tns:Param>
+					#if($child['c119'] && $child['c119'] != '')
+					<tns:Param>
+						<tns:name>Отчество</tns:name>
+						<tns:value>$child['c37']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Дата рождения</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c121']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>СНИЛС</tns:name>
+						<tns:value>$child['c120']</tns:value>
+					</tns:Param>
+					#if($child['c143'] == '1')
+						#if($child['c148'] == '1')
+							<tns:Param>
+								<tns:name>Серия свидетельства о рождении</tns:name>
+								<tns:value>$child['c163']['series']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Номер свидетельства о рождении</tns:name>
+								<tns:value>$child['c163']['number']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c163']['date']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем выдано свидетельство о рождении</tns:name>
+								<tns:value>$child['c163']['emitter']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Номер актовой записи</tns:name>
+								<tns:value>$child['c169']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата актовой записи</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c167']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем зарегистрирована запись</tns:name>
+								<tns:value>$child['c170']['text']</tns:value>
+							</tns:Param>
+						#else
+							<tns:Param>
+								<tns:name>Номер актовой записи</tns:name>
+								<tns:value>$child['c68']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата актовой записи</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c159']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем зарегистрирована запись</tns:name>
+								<tns:value>$child['c160']['text']</tns:value>
+							</tns:Param>
+						#end
+					#end
+					#if($child['c143'] == '2')
+						#if($child['c149']['series'] && $child['c149']['series'] != '')
+							<tns:Param>
+								<tns:name>Серия свидетельства о рождении</tns:name>
+								<tns:value>$child['c149']['series']</tns:value>
+							</tns:Param>
+						#end
+							<tns:Param>
+								<tns:name>Номер свидетельства о рождении</tns:name>
+								<tns:value>$child['c149']['number']</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+								<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c149']['date']))</tns:value>
+							</tns:Param>
+							<tns:Param>
+								<tns:name>Кем выдано свидетельство о рождении</tns:name>
+								<tns:value>$child['c149']['emitter']</tns:value>
+							</tns:Param>
+					#end
+				#if($child['c153'] && $child['c153'] != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$child['c153']['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$child['c153']['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$child['c153']['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$child['c153']['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код поздразделения</tns:name>
+						<tns:value>$child['c153']['issueId']</tns:value>
+					</tns:Param>
+				#end
+				</tns:ParamSet>
+			#end
+		#end
+	  #end
+	  #if($c57 == '2')
+	   #if($c32['text'] == 'Семья с ребёнком-инвалидом')
+	    #if($c154 == 'Нет')
+		<tns:ParamSet name="Applicant" value="Сведения о ребёнке">
+				<tns:Param>
+					<tns:name>Фамилия</tns:name>
+					<tns:value>$c6</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Имя</tns:name>
+					<tns:value>$c33</tns:value>
+				</tns:Param>
+				#if ($c34 && $c34 != '')
+				<tns:Param>
+					<tns:name>Отчество</tns:name>
+					<tns:value>$c34</tns:value>
+				</tns:Param>
+				#end
+				<tns:Param>
+					<tns:name>Дата рождения</tns:name>
+					<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c37))</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>СНИЛС</tns:name>
+					<tns:value>$c38</tns:value>
+				</tns:Param>
+				#if($c40 == '1')
+					#if($c43 && $c43 == '1')
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$c60['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$c60['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c60['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$c60['emitter']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Номер актовой записи</tns:name>
+						<tns:value>$c65</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата актовой записи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c64))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем зарегистрирована запись</tns:name>
+						<tns:value>$c66['text']</tns:value>
+					</tns:Param>
+				#end
+				#if($c40 == '2')
+					#if($c41['series'] && $c41['series'] != '')
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$c41['series']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$c41['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c41['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$c41['emitter']</tns:value>
+					</tns:Param>
+				#end
+				#if($c71 && $c71 != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$c71['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$c71['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$c71['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c71['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код подразделения</tns:name>
+						<tns:value>$c71['issueId']</tns:value>
+					</tns:Param>
+				#end
+				#if($c22 && $c22 == '1')
+					<tns:Param>
+						<tns:name>Адрес постоянной регистрации</tns:name>
+						<tns:value>$c23['fullAddress']</tns:value>
+					</tns:Param>
+				#else
+					<tns:Param>
+						<tns:name>Адрес временной регистрации</tns:name>
+						<tns:value>$c24['fullAddress']</tns:value>
+					</tns:Param>
+				#end
+		</tns:ParamSet>
+	    #end
+	    #if($c154 == 'Да')
+	   <tns:ParamSet name="Applicant" value="Сведения о получателе услуги">
+			<tns:Param>
+				<tns:name>Фамилия</tns:name>
+				<tns:value>$c14</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Имя</tns:name>
+				<tns:value>$c15</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Отчество</tns:name>
+				<tns:value>$c16</tns:value>
+			</tns:Param>	
+			<tns:Param>
+				<tns:name>Дата рождения</tns:name>
+				<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c17))</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>СНИЛС</tns:name>
+				<tns:value>$c18</tns:value>
+			</tns:Param>					
+			<tns:Param>
+				<tns:name>Серия паспорта</tns:name>
+				<tns:value>$c21['series']</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Номер паспорта</tns:name>
+				<tns:value>$c21['number']</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Дата выдачи паспорта</tns:name>
+				<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c21['date']))</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Кем выдан паспорт</tns:name>
+				<tns:value>$c21['emitter']</tns:value>
+			</tns:Param>
+			#if($c22 && $c22 == '1')
+			<tns:Param>
+				<tns:name>Адрес постоянной регистрации</tns:name>
+				<tns:value>$c23['fullAddress']</tns:value>
+			</tns:Param>
+			#else
+			<tns:Param>
+				<tns:name>Адрес временной регистрации</tns:name>
+				<tns:value>$c24['fullAddress']</tns:value>
+			</tns:Param>
+			#end
+			<tns:Param>
+				<tns:name>Электронная почта</tns:name>
+				<tns:value>$c21</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Телефон</tns:name>
+			<tns:value>$c19</tns:value>
+			</tns:Param>
+		</tns:ParamSet>
+	    #end
+	   #end
+	   #if($c32['text'] != 'Семья с ребёнком-инвалидом')
+	   <tns:ParamSet name="Applicant" value="Сведения о получателе услуги">
+			<tns:Param>
+				<tns:name>Фамилия</tns:name>
+				<tns:value>$c14</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Имя</tns:name>
+				<tns:value>$c15</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Отчество</tns:name>
+				<tns:value>$c16</tns:value>
+			</tns:Param>	
+			<tns:Param>
+				<tns:name>Дата рождения</tns:name>
+				<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c17))</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>СНИЛС</tns:name>
+				<tns:value>$c18</tns:value>
+			</tns:Param>					
+			<tns:Param>
+				<tns:name>Серия паспорта</tns:name>
+				<tns:value>$c21['series']</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Номер паспорта</tns:name>
+				<tns:value>$c21['number']</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Дата выдачи паспорта</tns:name>
+				<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c21['date']))</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Кем выдан паспорт</tns:name>
+				<tns:value>$c21['emitter']</tns:value>
+			</tns:Param>
+			#if($c22 && $c22 == '1')
+			<tns:Param>
+				<tns:name>Адрес постоянной регистрации</tns:name>
+				<tns:value>$c23['fullAddress']</tns:value>
+			</tns:Param>
+			#else
+			<tns:Param>
+				<tns:name>Адрес временной регистрации</tns:name>
+				<tns:value>$c24['fullAddress']</tns:value>
+			</tns:Param>
+			#end
+			<tns:Param>
+				<tns:name>Электронная почта</tns:name>
+				<tns:value>$c21</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Телефон</tns:name>
+			<tns:value>$c19</tns:value>
+			</tns:Param>
+		</tns:ParamSet>
+	   #end
+	  #end
+	  #if($c57 == '3')
+		<tns:ParamSet name="Applicant" value="Сведения о получателе услуги">
+			<tns:Param>
+				<tns:name>Фамилия</tns:name>
+				<tns:value>$c14</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Имя</tns:name>
+				<tns:value>$c15</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Отчество</tns:name>
+				<tns:value>$c16</tns:value>
+			</tns:Param>	
+			<tns:Param>
+				<tns:name>Дата рождения</tns:name>
+				<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c17))</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>СНИЛС</tns:name>
+				<tns:value>$c18</tns:value>
+			</tns:Param>					
+			<tns:Param>
+				<tns:name>Серия паспорта</tns:name>
+				<tns:value>$c21['series']</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Номер паспорта</tns:name>
+				<tns:value>$c21['number']</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Дата выдачи паспорта</tns:name>
+				<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c21['date']))</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Кем выдан паспорт</tns:name>
+				<tns:value>$c21['emitter']</tns:value>
+			</tns:Param>
+			#if($c22 && $c22 == '1')
+			<tns:Param>
+				<tns:name>Адрес постоянной регистрации</tns:name>
+				<tns:value>$c23['fullAddress']</tns:value>
+			</tns:Param>
+			#else
+			<tns:Param>
+				<tns:name>Адрес временной регистрации</tns:name>
+				<tns:value>$c24['fullAddress']</tns:value>
+			</tns:Param>
+			#end
+			<tns:Param>
+				<tns:name>Электронная почта</tns:name>
+				<tns:value>$c21</tns:value>
+			</tns:Param>
+			<tns:Param>
+				<tns:name>Телефон</tns:name>
+			<tns:value>$c19</tns:value>
+			</tns:Param>
+		</tns:ParamSet>
+		#if($c32['text'] == 'Семья с ребёнком-инвалидом')
+		<tns:ParamSet name="Applicant" value="Сведения о ребёнке получателя услуги">
+				<tns:Param>
+					<tns:name>Фамилия</tns:name>
+					<tns:value>$c75</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Имя</tns:name>
+					<tns:value>$c76</tns:value>
+				</tns:Param>
+				#if ($c77 && $c77 != '')
+				<tns:Param>
+					<tns:name>Отчество</tns:name>
+					<tns:value>$c77</tns:value>
+				</tns:Param>
+				#end
+				<tns:Param>
+					<tns:name>Дата рождения</tns:name>
+					<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c79))</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>СНИЛС</tns:name>
+					<tns:value>$c81</tns:value>
+				</tns:Param>
+				#if($c83 == '1')
+					#if($c86 && $c86 == '1')
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$c88['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$c88['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c88['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$c88['emitter']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Номер актовой записи</tns:name>
+						<tns:value>$c109</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата актовой записи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c108))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем зарегистрирована запись</tns:name>
+						<tns:value>$c110['text']</tns:value>
+					</tns:Param>
+				#end
+				#if($c83 == '2')
+					#if($c85['series'] && $c85['series'] != '')
+					<tns:Param>
+						<tns:name>Серия свидетельства о рождении</tns:name>
+						<tns:value>$c85['series']</tns:value>
+					</tns:Param>
+					#end
+					<tns:Param>
+						<tns:name>Номер свидетельства о рождении</tns:name>
+						<tns:value>$c85['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи свидетельства о рождении</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c85['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдано свидетельство о рождении</tns:name>
+						<tns:value>$c85['emitter']</tns:value>
+					</tns:Param>
+				#end
+				#if($c114 && $c114 != '')
+					<tns:Param>
+						<tns:name>Серия паспорта</tns:name>
+						<tns:value>$c114['series']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Номер паспорта</tns:name>
+						<tns:value>$c114['number']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Кем выдан</tns:name>
+						<tns:value>$c114['emitter']</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Дата выдачи</tns:name>
+						<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c114['date']))</tns:value>
+					</tns:Param>
+					<tns:Param>
+						<tns:name>Код подразделения</tns:name>
+						<tns:value>$c114['issueId']</tns:value>
+					</tns:Param>
+				#end
+		</tns:ParamSet>
+		#end
+	  #end
+	<tns:ParamSet name="Delegate" value="Сведения о представителе">
+		<tns:Param>
+			<tns:name>Фамилия</tns:name>
+			<tns:value>$c8['storedValues']['lastName']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Имя</tns:name>
+			<tns:value>$c8['storedValues']['firstName']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Отчество</tns:name>
+			<tns:value>$c8['storedValues']['middleName']</tns:value>
+		</tns:Param>	
+		<tns:Param>
+			<tns:name>Дата рождения</tns:name>
+			<tns:value>$c8['storedValues']['birthDate']</tns:value>
+		</tns:Param>					
+		<tns:Param>
+			<tns:name>Пол</tns:name>
+			<tns:value>$c8['storedValues']['gender']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>СНИЛС</tns:name>
+			<tns:value>$c8['storedValues']['snils']</tns:value>
+		</tns:Param>					
+		<tns:Param>
+			<tns:name>Серия паспорта</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportSeries']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Номер паспорта</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportNumber']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Дата выдачи паспорта</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportIssueDate']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Кем выдан паспорт</tns:name>
+			<tns:value>$c8['storedValues']['rfPasportIssuedBy']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Адрес регистрации</tns:name>
+			<tns:value>$c12['address']['fullAddress']</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Телефон</tns:name>
+			<tns:value>$c9</tns:value>
+		</tns:Param>
+		<tns:Param>
+			<tns:name>Электронная почта</tns:name>
+			<tns:value>$c10</tns:value>
+		</tns:Param>
+	</tns:ParamSet>
+	#end
+	#if($c99 && $c99 == 'Да')
+		<tns:ParamSet name="Relatives" value="Сведения о родственниках">
+		#foreach($tw in $c97)
+			<tns:ParamSet name="Relative" value="Информация о родственнике">
+				<tns:Param>
+					<tns:name>Степень родства</tns:name>
+					<tns:value>$tw['c105']['text']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Фамилия</tns:name>
+					<tns:value>$tw['c100']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Имя</tns:name>
+					<tns:value>$tw['c101']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Отчество</tns:name>
+					<tns:value>$tw['c102']</tns:value>
+				</tns:Param>	
+				<tns:Param>
+					<tns:name>Дата рождения</tns:name>
+					<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$tw['c104']))</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>СНИЛС</tns:name>
+					<tns:value>$tw['c103']</tns:value>
+				</tns:Param>
+			#if ($tw['c96'] && $tw['c96'] != '')
+				<tns:Param>
+					<tns:name>Тип документа</tns:name>
+					<tns:value>Паспорт РФ</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Серия </tns:name>
+					<tns:value>$tw['c96']['series']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Номер</tns:name>
+					<tns:value>$tw['c96']['number']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Дата выдачи</tns:name>
+					<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$tw['c96']['date']))</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Кем выдан</tns:name>
+					<tns:value>$tw['c96']['emitter']</tns:value>
+				</tns:Param>
+			#end
+			#if ($tw['c93'] && $tw['c93'] != '')
+				<tns:Param>
+					<tns:name>Тип документа</tns:name>
+					<tns:value>$tw['c91']['text']</tns:value>
+				</tns:Param>
+				#if ($tw['c92'] != '')
+				<tns:Param>
+					<tns:name>Серия</tns:name>
+					<tns:value>$tw['c92']</tns:value>
+				</tns:Param>
+				#end
+				<tns:Param>
+					<tns:name>Номер</tns:name>
+					<tns:value>$tw['c93']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Дата выдачи</tns:name>
+					<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$tw['c94']))</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Кем выдан паспорт</tns:name>
+					<tns:value>$tw['c95']</tns:value>
+				</tns:Param>
+			#end
+			#if($tw['c129'] && $tw['c129'] != '')
+				<tns:Param>
+					<tns:name>Номер актовой записи</tns:name>
+					<tns:value>$tw['c129']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Кем зарегистрирована запись</tns:name>
+					<tns:value>$tw['c130']['text']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Дата выдачи</tns:name>
+					<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$tw['c128']))</tns:value>
+				</tns:Param>
+			#end
+			#if($tw['c133'] && $tw['c133'] != '')
+				<tns:Param>
+					<tns:name>Тип документа</tns:name>
+					<tns:value>Свидетельство о рождении</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Серия</tns:name>
+					<tns:value>$tw['c133']['series']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Номер</tns:name>
+					<tns:value>$tw['c133']['number']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Кем выдан</tns:name>
+					<tns:value>$tw['c133']['emitter']</tns:value>
+				</tns:Param>
+				<tns:Param>
+					<tns:name>Дата выдачи</tns:name>
+					<tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$tw['c133']['date']))</tns:value>
+				</tns:Param>
+			#end
+			</tns:ParamSet>
+		#end
+		</tns:ParamSet>
+	#end
+	#if ($c3 == 'Представитель' && $c57 == '3')
+	<tns:ParamSet name="Polnomochiya_predstavitelya" value="Документ, подтверждающий полномочия">
+		<tns:ParamSet name="power_of_attorney" value="Доверенность">
+			#foreach($dev in $c47['uploads'])
+				#foreach($fi in $dev['value'])
+					#if($dev['uploadId'] == "power_of_attorney")
+						<tns:Param>
+							<tns:name>Наименование файла</tns:name>
+							<tns:value>$fi['fileName']</tns:value>
+						</tns:Param>	
+					#end  
+				#end
+			#end
+		</tns:ParamSet>
+		<tns:ParamSet name="sig" value="Электронная подпись">
+			#foreach($dev in $c47['uploads'])
+				#foreach($fi in $dev['value'])
+					#if($dev['uploadId'] == "sig")
+						<tns:Param>
+							<tns:name>Наименование файла</tns:name>
+							<tns:value>$fi['fileName']</tns:value>
+						</tns:Param>	
+					#end  
+				#end
+			#end
+		</tns:ParamSet>
+	</tns:ParamSet>
+	#end
+	#if ($c3 == 'Представитель' && $c57 == '2')
+	<tns:ParamSet name="Polnomochiya_predstavitelya" value="Документ, подтверждающий полномочия">
+		<tns:ParamSet name="power_of_attorney" value="Акт органа опеки и попечительства">
+			#foreach($dev in $c31['uploads'])
+				#foreach($fi in $dev['value'])
+					#if($dev['uploadId'] == "power_of_attorney")
+						<tns:Param>
+							<tns:name>Наименование файла</tns:name>
+							<tns:value>$fi['fileName']</tns:value>
+						</tns:Param>	
+					#end  
+				#end
+			#end
+		</tns:ParamSet>
+	</tns:ParamSet>
+	#end
+	#if ($c4 == '3')
+		<tns:ParamSet name="Doc1" value="Документ, подтверждающий устранение оснований для приостановления компенсации">
+			#foreach($dev in $c49['uploads'])
+				#foreach($fi in $dev['value'])
+					#if($dev['uploadId'] == "Doc1")
+						<tns:Param>
+							<tns:name>Наименование файла</tns:name>
+							<tns:value>$fi['fileName']</tns:value>
+						</tns:Param>	
+					#end  
+				#end
+			#end
+		</tns:ParamSet>
+	#end
+	#if($c44 && $c44 !='')
+	<tns:ParamSet name="doc" value="Свидетельство о рождении, выданное компетентным органом иностранного государства">
+			#foreach($dev in $c44['uploads'])
+				#foreach($fi in $dev['value'])
+					<tns:Param>
+						<tns:name>Наименование файла</tns:name>
+						<tns:value>$fi['fileName']</tns:value>
+					</tns:Param>
+				#end
+			#end
+		</tns:ParamSet>
+		<tns:ParamSet name="doc2" value="Нотариально заверенный перевод на русский язык">
+			#foreach($dev in $c44['uploads'])
+				#foreach($fi in $dev['value'])
+					<tns:Param>
+						<tns:name>Наименование файла</tns:name>
+						<tns:value>$fi['fileName']</tns:value>
+					</tns:Param> 
+				#end
+			#end
+		</tns:ParamSet>
+		<tns:ParamSet name="doc3" value="Откреплённая усиленная квалифицированная электронная подпись нотариуса">
+			#foreach($dev in $c44['uploads'])
+				#foreach($fi in $dev['value'])
+					<tns:Param>
+						<tns:name>Наименование файла</tns:name>
+						<tns:value>$fi['fileName']</tns:value>
+					</tns:Param>
+				#end
+			#end
+		</tns:ParamSet>
+	#end
+ #end
+ </Params>
+</Request>

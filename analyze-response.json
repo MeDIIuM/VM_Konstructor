@@ -1,0 +1,294 @@
+{
+  "form": {
+    "service": "demo",
+    "serviceName": "Демо услуга",
+    "screens": [
+      {
+        "id": "s1",
+        "type": "QUESTION",
+        "header": "За кого подаете заявление?",
+        "components": [
+          {
+            "id": "c1",
+            "type": "QuestionScr",
+            "label": "",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "CUSTOM",
+        "header": "Укажите данные получателя услуги",
+        "components": [
+          {
+            "id": "c2",
+            "type": "StringInput",
+            "label": "Фамилия",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c3",
+            "type": "DateInput",
+            "label": "Дата рождения",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c4",
+            "type": "AddressInput",
+            "label": "Адрес регистрации",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "UNIQUE",
+        "header": "Загрузите документы",
+        "components": [
+          {
+            "id": "c5",
+            "type": "FileUploadComponent",
+            "label": "Документ, подтверждающий право",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      }
+    ]
+  },
+  "xsd": {
+    "nodes": [
+      {
+        "name": "Request",
+        "kind": "element",
+        "type": null,
+        "minOccurs": null,
+        "maxOccurs": null,
+        "restrictions": "",
+        "children": [
+          {
+            "name": "version",
+            "kind": "attribute",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": null,
+            "children": []
+          },
+          {
+            "name": "OrderId",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "ApplicationDate",
+            "kind": "element",
+            "type": "xs:dateTime",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "Params",
+            "kind": "element",
+            "type": null,
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": [
+              {
+                "name": "Param",
+                "kind": "element",
+                "type": null,
+                "minOccurs": null,
+                "maxOccurs": "unbounded",
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "ParamSet",
+                "kind": "element",
+                "type": null,
+                "minOccurs": "0",
+                "maxOccurs": "unbounded",
+                "restrictions": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Param",
+            "kind": "element",
+            "type": null,
+            "minOccurs": null,
+            "maxOccurs": "unbounded",
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "ParamSet",
+            "kind": "element",
+            "type": null,
+            "minOccurs": "0",
+            "maxOccurs": "unbounded",
+            "restrictions": "",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "formId": "c1",
+      "formLabel": "QuestionScr",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c2",
+      "formLabel": "Фамилия",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c3",
+      "formLabel": "Дата рождения",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c4",
+      "formLabel": "Адрес регистрации",
+      "formType": "AddressInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c5",
+      "formLabel": "Документ, подтверждающий право",
+      "formType": "FileUploadComponent",
+      "xsdPath": null,
+      "processed": true
+    }
+  ],
+  "draft": {
+    "serviceName": "Демо услуга",
+    "serviceFields": [
+      {
+        "name": "OrderId",
+        "value": "$orderId"
+      },
+      {
+        "name": "srguDepartmentId",
+        "value": "0"
+      },
+      {
+        "name": "srguServiceId",
+        "value": "$targetId"
+      },
+      {
+        "name": "srguServicePassportId",
+        "value": "$serviceId"
+      },
+      {
+        "name": "Name",
+        "value": "Демо услуга"
+      },
+      {
+        "name": "srguServiceName",
+        "value": "Демо услуга"
+      },
+      {
+        "name": "srguServicePassportName",
+        "value": "Демо услуга"
+      },
+      {
+        "name": "UserId",
+        "value": "$oid"
+      },
+      {
+        "name": "ApplicationDate",
+        "value": "$dateTool.get(\"yyyy-MM-dd'T'HH:mm:ssXXX\")"
+      },
+      {
+        "name": "UserLocation",
+        "value": "Россия"
+      }
+    ],
+    "params": [
+      {
+        "id": "p1",
+        "name": "За кого подаете заявление?",
+        "value": "За себя",
+        "condition": "#if($c1 && $c1 == 'Заявитель')",
+        "description": "Ответ квиза c1",
+        "processed": true
+      },
+      {
+        "id": "p2",
+        "name": "За кого подаете заявление?",
+        "value": "За другого человека",
+        "condition": "#if($c1 && $c1 == 'Представитель')",
+        "description": "Ответ квиза c1",
+        "processed": true
+      },
+      {
+        "id": "p3",
+        "name": "Укажите данные получателя услуги. Фамилия",
+        "value": "$c2",
+        "condition": "#if($c2 && $c2 != '' && $c2 != $null)",
+        "description": "Компонент c2 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p4",
+        "name": "Укажите данные получателя услуги. Дата рождения",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c3))",
+        "condition": "#if($c3 && $c3 != '' && $c3 != $null)",
+        "description": "Компонент c3 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p5",
+        "name": "Укажите данные получателя услуги. Адрес регистрации",
+        "value": "$c4['fullAddress']",
+        "condition": "#if($c4['fullAddress'] && $c4['fullAddress'] != '' && $c4['fullAddress'] != $null)",
+        "description": "Компонент c4 (AddressInput)",
+        "processed": true
+      }
+    ],
+    "paramSets": [
+      {
+        "id": "set1",
+        "name": "doc1",
+        "value": "Документ, подтверждающий право",
+        "params": [
+          {
+            "id": "p6",
+            "name": "Наименование файла",
+            "value": "$fi['fileName']",
+            "condition": null,
+            "description": "Файл из загрузчика",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c5 && $c5 != '')",
+        "loop": "#foreach($dev in $c5['uploads'])\n#foreach($fi in $dev['value'])"
+      }
+    ]
+  }
+}

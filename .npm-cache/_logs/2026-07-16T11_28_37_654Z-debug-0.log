@@ -1,0 +1,41 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.16.0
+2 info using node@v24.18.0
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\Пользователь\ВМ шаблоны\frontend\.npmrc
+5 silly config load:file:C:\Users\Пользователь\.npmrc
+6 silly config load:file:C:\Users\Пользователь\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install" "--cache" "C:\\Users\\Пользователь\\ВМ шаблоны\\.npm-cache"
+9 verbose logfile logs-max:10 dir:C:\Users\Пользователь\ВМ шаблоны\.npm-cache\_logs\2026-07-16T11_28_37_654Z-
+10 verbose logfile C:\Users\Пользователь\ВМ шаблоны\.npm-cache\_logs\2026-07-16T11_28_37_654Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2348810240 maxSize:587202560 maxEntrySize:293601280
+13 http fetch GET https://registry.npmjs.org/npm attempt 1 failed with EACCES
+14 silly idealTree buildDeps
+15 silly fetch manifest @vitejs/plugin-react@^4.3.1
+16 silly packumentCache full:https://registry.npmjs.org/@vitejs%2fplugin-react cache-miss
+17 http fetch GET https://registry.npmjs.org/@vitejs%2fplugin-react attempt 1 failed with EACCES
+18 http fetch GET https://registry.npmjs.org/npm attempt 2 failed with EACCES
+19 http fetch GET https://registry.npmjs.org/@vitejs%2fplugin-react attempt 2 failed with EACCES
+20 http fetch GET https://registry.npmjs.org/npm attempt 3 failed with EACCES
+21 http fetch GET https://registry.npmjs.org/@vitejs%2fplugin-react attempt 3 failed with EACCES
+22 silly fetch manifest typescript@^5.5.4
+23 silly packumentCache full:https://registry.npmjs.org/typescript cache-miss
+24 http fetch GET https://registry.npmjs.org/typescript attempt 1 failed with EACCES
+25 http fetch GET https://registry.npmjs.org/typescript attempt 2 failed with EACCES
+26 http fetch GET https://registry.npmjs.org/typescript attempt 3 failed with EACCES
+27 silly fetch manifest vite@^5.4.0
+28 silly packumentCache full:https://registry.npmjs.org/vite cache-miss
+29 http fetch GET https://registry.npmjs.org/vite attempt 1 failed with EACCES
+30 http fetch GET https://registry.npmjs.org/vite attempt 2 failed with EACCES
+31 http fetch GET https://registry.npmjs.org/vite attempt 3 failed with EACCES
+32 silly fetch manifest react@^18.3.1
+33 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+34 http fetch GET https://registry.npmjs.org/react attempt 1 failed with EACCES
+35 http fetch GET https://registry.npmjs.org/react attempt 2 failed with EACCES
+36 http fetch GET https://registry.npmjs.org/react attempt 3 failed with EACCES
+37 silly fetch manifest react-dom@^18.3.1
+38 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+39 http fetch GET https://registry.npmjs.org/react-dom attempt 1 failed with EACCES
+40 http fetch GET https://registry.npmjs.org/react-dom attempt 2 failed with EACCES

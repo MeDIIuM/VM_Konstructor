@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:Request xmlns:tns="urn://epgu/vm-template">
+  <tns:UserType>
+    #if ($orgType == 'LEGAL')UL#elseif ($orgType == 'BUSINESS')IP#elseif(!$orgType)FL#elseOGV#end
+  </tns:UserType>
+  <tns:OrderId>$orderId</tns:OrderId>
+  <tns:srguDepartmentId>0</tns:srguDepartmentId>
+  <tns:srguServiceId>$targetId</tns:srguServiceId>
+  <tns:srguServicePassportId>$serviceId</tns:srguServicePassportId>
+  <tns:Name>Р”РµРјРѕ СѓСЃР»СѓРіР°</tns:Name>
+  <tns:srguServiceName>Р”РµРјРѕ СѓСЃР»СѓРіР°</tns:srguServiceName>
+  <tns:srguServicePassportName>Р”РµРјРѕ СѓСЃР»СѓРіР°</tns:srguServicePassportName>
+  <tns:UserId>$oid</tns:UserId>
+  <tns:ApplicationDate>$dateTool.get(&quot;yyyy-MM-dd'T'HH:mm:ssXXX&quot;)</tns:ApplicationDate>
+  <tns:UserLocation>Р РѕСЃСЃРёСЏ</tns:UserLocation>
+  <tns:Params>
+    #if($c1 && $c1 == 'Р—Р°СЏРІРёС‚РµР»СЊ')
+    <tns:Param>
+      <tns:name>Р—Р° РєРѕРіРѕ РїРѕРґР°РµС‚Рµ Р·Р°СЏРІР»РµРЅРёРµ?</tns:name>
+      <tns:value>Р—Р° СЃРµР±СЏ</tns:value>
+    </tns:Param>
+    #end
+    #if($c1 && $c1 == 'РџСЂРµРґСЃС‚Р°РІРёС‚РµР»СЊ')
+    <tns:Param>
+      <tns:name>Р—Р° РєРѕРіРѕ РїРѕРґР°РµС‚Рµ Р·Р°СЏРІР»РµРЅРёРµ?</tns:name>
+      <tns:value>Р—Р° РґСЂСѓРіРѕРіРѕ С‡РµР»РѕРІРµРєР°</tns:value>
+    </tns:Param>
+    #end
+    #if($c2 && $c2 != '' && $c2 != $null)
+    <tns:Param>
+      <tns:name>РЈРєР°Р¶РёС‚Рµ РґР°РЅРЅС‹Рµ РїРѕР»СѓС‡Р°С‚РµР»СЏ СѓСЃР»СѓРіРё. Р¤Р°РјРёР»РёСЏ</tns:name>
+      <tns:value>$c2</tns:value>
+    </tns:Param>
+    #end
+    #if($c3 && $c3 != '' && $c3 != $null)
+    <tns:Param>
+      <tns:name>РЈРєР°Р¶РёС‚Рµ РґР°РЅРЅС‹Рµ РїРѕР»СѓС‡Р°С‚РµР»СЏ СѓСЃР»СѓРіРё. Р”Р°С‚Р° СЂРѕР¶РґРµРЅРёСЏ</tns:name>
+      <tns:value>$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c3))</tns:value>
+    </tns:Param>
+    #end
+    #if($c4['fullAddress'] && $c4['fullAddress'] != '' && $c4['fullAddress'] != $null)
+    <tns:Param>
+      <tns:name>РЈРєР°Р¶РёС‚Рµ РґР°РЅРЅС‹Рµ РїРѕР»СѓС‡Р°С‚РµР»СЏ СѓСЃР»СѓРіРё. РђРґСЂРµСЃ СЂРµРіРёСЃС‚СЂР°С†РёРё</tns:name>
+      <tns:value>$c4['fullAddress']</tns:value>
+    </tns:Param>
+    #end
+    #if($c5 && $c5 != '')
+    #foreach($dev in $c5['uploads'])
+    #foreach($fi in $dev['value'])
+    <tns:ParamSet name="doc1" value="Р”РѕРєСѓРјРµРЅС‚, РїРѕРґС‚РІРµСЂР¶РґР°СЋС‰РёР№ РїСЂР°РІРѕ">
+      <tns:Param>
+        <tns:name>РќР°РёРјРµРЅРѕРІР°РЅРёРµ С„Р°Р№Р»Р°</tns:name>
+        <tns:value>$fi['fileName']</tns:value>
+      </tns:Param>
+    </tns:ParamSet>
+    #end
+    #end
+    #end
+  </tns:Params>
+</tns:Request>

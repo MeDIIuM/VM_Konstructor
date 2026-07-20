@@ -1,0 +1,117 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-B2M4lWfW.css",
+      "PackagePath": "staticwebassets\\assets\\index-B2M4lWfW.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-B88sW6Mh.js",
+      "PackagePath": "staticwebassets\\assets\\index-B88sW6Mh.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BJ8WJcJG.js",
+      "PackagePath": "staticwebassets\\assets\\index-BJ8WJcJG.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BNXqiqGq.css",
+      "PackagePath": "staticwebassets\\assets\\index-BNXqiqGq.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BV-kDXxc.js",
+      "PackagePath": "staticwebassets\\assets\\index-BV-kDXxc.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BW23fRxX.css",
+      "PackagePath": "staticwebassets\\assets\\index-BW23fRxX.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-Bt8qGdIq.js",
+      "PackagePath": "staticwebassets\\assets\\index-Bt8qGdIq.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-CV5OgefO.css",
+      "PackagePath": "staticwebassets\\assets\\index-CV5OgefO.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-CYvniQBo.js",
+      "PackagePath": "staticwebassets\\assets\\index-CYvniQBo.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-C_2MnQdd.css",
+      "PackagePath": "staticwebassets\\assets\\index-C_2MnQdd.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-Cj3SYdjO.css",
+      "PackagePath": "staticwebassets\\assets\\index-Cj3SYdjO.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-DBcJzz5i.js",
+      "PackagePath": "staticwebassets\\assets\\index-DBcJzz5i.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-DcerL5sE.js",
+      "PackagePath": "staticwebassets\\assets\\index-DcerL5sE.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-Dk1LHvcG.css",
+      "PackagePath": "staticwebassets\\assets\\index-Dk1LHvcG.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-DuoKDcms.js",
+      "PackagePath": "staticwebassets\\assets\\index-DuoKDcms.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-NmHasMY6.js",
+      "PackagePath": "staticwebassets\\assets\\index-NmHasMY6.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-SrpBDgWr.css",
+      "PackagePath": "staticwebassets\\assets\\index-SrpBDgWr.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-gbRF6-Hk.js",
+      "PackagePath": "staticwebassets\\assets\\index-gbRF6-Hk.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-h46P3v4Y.css",
+      "PackagePath": "staticwebassets\\assets\\index-h46P3v4Y.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-j5ati7W9.js",
+      "PackagePath": "staticwebassets\\assets\\index-j5ati7W9.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-ldvOQ87A.css",
+      "PackagePath": "staticwebassets\\assets\\index-ldvOQ87A.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-neja-5Hn.css",
+      "PackagePath": "staticwebassets\\assets\\index-neja-5Hn.css"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-zgIf0odW.js",
+      "PackagePath": "staticwebassets\\assets\\index-zgIf0odW.js"
+    },
+    {
+      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.VmTemplateBuilder.Api.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.VmTemplateBuilder.Api.props",
+      "PackagePath": "build\\VmTemplateBuilder.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.VmTemplateBuilder.Api.props",
+      "PackagePath": "buildMultiTargeting\\VmTemplateBuilder.Api.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.VmTemplateBuilder.Api.props",
+      "PackagePath": "buildTransitive\\VmTemplateBuilder.Api.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

@@ -1,0 +1,5571 @@
+{
+  "form": {
+    "service": "Компенсация расходов на оплату ЖКУ отдельным категориям граждан",
+    "serviceName": "Компенсация расходов на оплату ЖКУ отдельным категориям граждан",
+    "screens": [
+      {
+        "id": "s1",
+        "type": "INFO",
+        "header": "Компенсация расходов на оплату ЖКУ отдельным категориям граждан",
+        "components": [
+          {
+            "id": "c1",
+            "type": "InfoScr",
+            "label": "Услуга поможет возместить расходы на оплату жилого помещения и коммунальных услуг некоторым категориям граждан, проживающим на территории Чукотского АО и относящимся к: инвалидам войны участникам Великой Отечественной войны, ветеранам боевых действий гражданам, награждённым знаком «Жителю блокадного Ленинграда» гражданам, награждённым знаком «Житель осаждённого Севастополя» членам семьи погибшего или умершего инвалида войны, участника ВОВ и ветерана боевых действий гражданам, награждённым знаком «Житель осаждённого Сталинграда» инвалидам, семьям, имеющим детей-инвалидов в возрасте до 18 лет гражданам, пострадавшим вследствие воздействия радиации бывшим несовершеннолетним узниками концлагерей, гетто, других мест принудительного содержания, созданных фашистами и их союзниками в период Второй мировой войны ветеранам труда реабилитированным гражданам и гражданам, признанным пострадавшими от политических репрессий гражданам РФ, рождённым в период с 09.05.1927 по 08.05.1945",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c2",
+            "type": "CuratorInfo",
+            "label": "c2",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "QUESTION",
+        "header": "За кого подаёте заявление?",
+        "components": [
+          {
+            "id": "c3",
+            "type": "QuestionScr",
+            "label": "",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "QUESTION",
+        "header": "Что хотите сделать?",
+        "components": [
+          {
+            "id": "c4",
+            "type": "QuestionScr",
+            "label": "c4 Что необходимо сделать с выплатой?",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "INFO",
+        "header": "Что нужно для подачи заявления",
+        "components": [
+          {
+            "id": "c7",
+            "type": "InfoScr",
+            "label": "Ваши данные ${sved1}${sved2} Сведения о жилом помещении для компенсации ${doc1}${doc2} Срок оказания услуги ${time} Подпись Перед отправкой заявление нужно будет подписать${ukp} Результат ${result1}${result2}Компенсация будет направлена на лицевые счета управляющих компаний, ресурсоснабжающих организаций и регионального оператора",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "UNIQUE",
+        "header": "Проверьте ваши данные",
+        "components": [
+          {
+            "id": "c8",
+            "type": "ConfirmPersonalUserData",
+            "label": "",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "firstName",
+                "label": "Имя"
+              },
+              {
+                "fieldName": "lastName",
+                "label": "Фамилия"
+              },
+              {
+                "fieldName": "middleName",
+                "label": "Отчество"
+              },
+              {
+                "fieldName": "birthDate",
+                "label": "Дата рождения"
+              },
+              {
+                "fieldName": "rfPasportSeries",
+                "label": "Серия паспорта"
+              },
+              {
+                "fieldName": "rfPasportNumber",
+                "label": "Номер паспорта"
+              },
+              {
+                "fieldName": "rfPasportIssueDate",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "rfPasportIssuedBy",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "rfPasportIssuedById",
+                "label": "Код подразделения"
+              },
+              {
+                "fieldName": "rfPasportIssuedByIdFormatted",
+                "label": "Код подразделения"
+              },
+              {
+                "fieldName": "snils",
+                "label": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "UNIQUE",
+        "header": "Проверьте ваш телефон",
+        "components": [
+          {
+            "id": "c9",
+            "type": "ConfirmContact",
+            "label": "Номер телефона",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s9",
+        "type": "UNIQUE",
+        "header": "Проверьте вашу электронную почту",
+        "components": [
+          {
+            "id": "c10",
+            "type": "ConfirmContact",
+            "label": "Электронная почта",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s10",
+        "type": "QUESTION",
+        "header": "По какому адресу вы проживаете?",
+        "components": [
+          {
+            "id": "c11",
+            "type": "QuestionScr",
+            "label": "c11 квиз адрес заявителя",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s11",
+        "type": "UNIQUE",
+        "header": "Проверьте адрес постоянной регистрации",
+        "components": [
+          {
+            "id": "c12",
+            "type": "ConfirmAddress",
+            "label": "c12 Адрес регистрации",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s12",
+        "type": "UNIQUE",
+        "header": "Проверьте адрес временной регистрации",
+        "components": [
+          {
+            "id": "c13",
+            "type": "ConfirmAddress",
+            "label": "c13 Адрес временной регистрации заявителя",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s13",
+        "type": "CUSTOM",
+        "header": "Укажите данные получателя услуги",
+        "components": [
+          {
+            "id": "c14",
+            "type": "StringInput",
+            "label": "Фамилия",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c15",
+            "type": "StringInput",
+            "label": "Имя",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c16",
+            "type": "StringInput",
+            "label": "Отчество",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c17",
+            "type": "DateInput",
+            "label": "Дата рождения",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c18",
+            "type": "StringInput",
+            "label": "СНИЛС",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c19",
+            "type": "StringInput",
+            "label": "Номер телефона",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c20",
+            "type": "StringInput",
+            "label": "Электронная почта",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s14",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты паспорта РФ получателя услуги",
+        "components": [
+          {
+            "id": "c21",
+            "type": "DocInput",
+            "label": "Паспорт РФ",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "issueId",
+                "label": "Код подразделения"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s15",
+        "type": "QUESTION",
+        "header": "${question}",
+        "components": [
+          {
+            "id": "c22",
+            "type": "QuestionScr",
+            "label": "c22 квиз адрес проживания получателя услуги",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s16",
+        "type": "CUSTOM",
+        "header": "${question}",
+        "components": [
+          {
+            "id": "c23",
+            "type": "AddressInput",
+            "label": "Населённый пункт, улица, дом и квартира",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s17",
+        "type": "CUSTOM",
+        "header": "${question}",
+        "components": [
+          {
+            "id": "c24",
+            "type": "AddressInput",
+            "label": "Населённый пункт, улица, дом и квартира",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s18",
+        "type": "EMPTY",
+        "header": "EMPTY копия",
+        "components": [
+          {
+            "id": "c25",
+            "type": "Redirect",
+            "label": "c15 - Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s19",
+        "type": "EMPTY",
+        "header": "Проверка адреса проживания заявителя",
+        "components": [
+          {
+            "id": "c26",
+            "type": "Redirect",
+            "label": "Компонент c23",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s20",
+        "type": "EMPTY",
+        "header": "Проверка адреса проживания получателя услуги",
+        "components": [
+          {
+            "id": "c28",
+            "type": "Redirect",
+            "label": "Компонент c28",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s21",
+        "type": "INFO",
+        "header": "s21 Тупик при проверке адреса",
+        "components": [
+          {
+            "id": "c30",
+            "type": "InfoScr",
+            "label": "${info} ${text}",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s23",
+        "type": "CUSTOM",
+        "header": "Укажите адрес жилого помещения для компенсации",
+        "components": [
+          {
+            "id": "c35",
+            "type": "AddressInput",
+            "label": "Населённый пункт, улица, дом и квартира",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s27",
+        "type": "EMPTY",
+        "header": "s37 Redirect",
+        "components": [
+          {
+            "id": "c45",
+            "type": "Redirect",
+            "label": "c56 redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s28",
+        "type": "CUSTOM",
+        "header": "${text}",
+        "components": [
+          {
+            "id": "c46",
+            "type": "TextArea",
+            "label": "Причины",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s29",
+        "type": "UNIQUE",
+        "header": "Загрузите документы",
+        "components": [
+          {
+            "id": "c47",
+            "type": "FileUploadComponent",
+            "label": "c47 - Загрузите доверенность",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s31",
+        "type": "UNIQUE",
+        "header": "Загрузите документы",
+        "components": [
+          {
+            "id": "c49",
+            "type": "FileUploadComponent",
+            "label": "c49 - Загрузите документ, подтверждающий устранения обстоятельств, повлекших приостановление ежемесячной компенсации",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s34",
+        "type": "CUSTOM",
+        "header": "Выберите территориальный орган",
+        "components": [
+          {
+            "id": "c52",
+            "type": "Lookup",
+            "label": "Территориальный орган",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c53",
+            "type": "LabelSection",
+            "label": "Выбранное подразделение ${TITLE} ${ADDRESS} ${PHONE}",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s35",
+        "type": "APP",
+        "header": "УКП 360",
+        "components": [
+          {
+            "id": "signMiniApp",
+            "type": "MiniApp",
+            "label": "MiniApp - УКП 360",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s36",
+        "type": "INFO",
+        "header": "ПЭП",
+        "components": [
+          {
+            "id": "c55",
+            "type": "InfoScr",
+            "label": "Теперь отправьте заявление Всё необходимое заполнено",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s37",
+        "type": "INFO",
+        "header": "Заявление отправлено",
+        "components": [
+          {
+            "id": "c56",
+            "type": "InfoScr",
+            "label": "${c52.value.originalItem.attributeValues.name_oiv} ${c52.value.originalItem.attributeValues.address_oiv} Срок оказания услуги — ${time} Что дальше ${result1} ${result2} Компенсация будет направлена на лицевой счёт управляющих компаний, ресурсоснабжающих организаций и регионального оператора",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s38",
+        "type": "QUESTION",
+        "header": "Кем приходитесь получателю услуги?",
+        "components": [
+          {
+            "id": "c57",
+            "type": "QuestionScr",
+            "label": "c57 - Кем приходитесь получателю услуги?",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s39",
+        "type": "QUESTION",
+        "header": "Каким способом хотите получить результат?",
+        "components": [
+          {
+            "id": "c58",
+            "type": "QuestionScr",
+            "label": "c58 - Способ получения результата",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "CUSTOM",
+        "header": "Выберите льготную категорию",
+        "components": [
+          {
+            "id": "c32",
+            "type": "DropDown",
+            "label": "Категория",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "EMPTY",
+        "header": "s5 EMPTY",
+        "components": [
+          {
+            "id": "c36",
+            "type": "Redirect",
+            "label": "c15 - Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s22",
+        "type": "UNIQUE",
+        "header": "Загрузите документы",
+        "components": [
+          {
+            "id": "c31",
+            "type": "FileUploadComponent",
+            "label": "c31 - Загрузите доверенность",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s47",
+        "type": "QUESTION",
+        "header": "Иные члены семьи зарегистрированы в жилом помещении?",
+        "components": [
+          {
+            "id": "c99",
+            "type": "QuestionScr",
+            "label": "c99 - КВИЗ Есть родственники?",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s24",
+        "type": "CUSTOM",
+        "header": "Укажите данные ребёнка",
+        "components": [
+          {
+            "id": "c6",
+            "type": "StringInput",
+            "label": "Фамилия",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c33",
+            "type": "StringInput",
+            "label": "Имя",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c34",
+            "type": "StringInput",
+            "label": "Отчество",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c37",
+            "type": "DateInput",
+            "label": "Дата рождения",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c38",
+            "type": "StringInput",
+            "label": "СНИЛС",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c39",
+            "type": "RadioInput",
+            "label": "Пол",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s25",
+        "type": "QUESTION",
+        "header": "Каким органом зарегистрировано рождение ребёнка?",
+        "components": [
+          {
+            "id": "c40",
+            "type": "QuestionScr",
+            "label": "c40 - Квиз где зарег. рождение",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s26",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты свидетельства о рождении ребёнка",
+        "components": [
+          {
+            "id": "c41",
+            "type": "DocInput",
+            "label": "Свидетельство о рождении",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдано"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s32",
+        "type": "QUESTION",
+        "header": "При регистрации рождения получали бумажное свидетельство?",
+        "components": [
+          {
+            "id": "c43",
+            "type": "QuestionScr",
+            "label": "c43 Квиз свидетельство",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s40",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты свидетельства о рождении ребёнка",
+        "components": [
+          {
+            "id": "c59",
+            "type": "LabelSection",
+            "label": "Где найти реквизиты",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c60",
+            "type": "DocInput",
+            "label": "Свидетельство о рождении",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдано"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s41",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты записи акта о рождении ребёнка",
+        "components": [
+          {
+            "id": "c62",
+            "type": "LabelSection",
+            "label": "${v}",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c63",
+            "type": "LabelSection",
+            "label": "Запись акта",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c64",
+            "type": "DateInput",
+            "label": "Дата",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c65",
+            "type": "StringInput",
+            "label": "Номер",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c66",
+            "type": "Lookup",
+            "label": "Кем зарегистрирована запись",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s42",
+        "type": "EMPTY",
+        "header": "Redirect",
+        "components": [
+          {
+            "id": "c67",
+            "type": "Redirect",
+            "label": "Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s43",
+        "type": "QUESTION",
+        "header": "У ребёнка уже есть паспорт?",
+        "components": [
+          {
+            "id": "c69",
+            "type": "QuestionScr",
+            "label": "c69 - КВИЗ наличие паспорта у ребёнка-инв",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s44",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты паспорта РФ ребёнка",
+        "components": [
+          {
+            "id": "c71",
+            "type": "DocInput",
+            "label": "Паспорт РФ",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "issueId",
+                "label": "Код подразделения"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s45",
+        "type": "EMPTY",
+        "header": "Redirect копия",
+        "components": [
+          {
+            "id": "c42",
+            "type": "Redirect",
+            "label": "Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s46",
+        "type": "REPEATABLE",
+        "header": "${text}",
+        "components": [
+          {
+            "id": "c97",
+            "type": "RepeatableFields",
+            "label": "Добавить члена семьи",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s54",
+        "type": "QUESTION",
+        "header": "При регистрации рождения получали бумажное свидетельство?",
+        "components": [
+          {
+            "id": "c124",
+            "type": "QuestionScr",
+            "label": "c124 - Квиз свидетельство",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s55",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты записи акта о рождении ребёнка",
+        "components": [
+          {
+            "id": "c126",
+            "type": "LabelSection",
+            "label": "Где найти реквизиты",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c127",
+            "type": "LabelSection",
+            "label": "Запись акта",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c128",
+            "type": "DateInput",
+            "label": "Дата",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c129",
+            "type": "StringInput",
+            "label": "Номер",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c130",
+            "type": "Lookup",
+            "label": "Кем зарегистрирована запись",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s56",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты свидетельства о рождении ребёнка",
+        "components": [
+          {
+            "id": "c132",
+            "type": "LabelSection",
+            "label": "Где найти реквизиты",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c133",
+            "type": "DocInput",
+            "label": "Свидетельство о рождении",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдано"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s57",
+        "type": "QUESTION",
+        "header": "У члена семьи уже есть паспорт?",
+        "components": [
+          {
+            "id": "c135",
+            "type": "QuestionScr",
+            "label": "c135 - Наличие паспорта",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s49",
+        "type": "QUESTION",
+        "header": "${text}",
+        "components": [
+          {
+            "id": "c90",
+            "type": "QuestionScr",
+            "label": "c90 - Тип документ получателя услуги",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s50",
+        "type": "CUSTOM",
+        "header": "${text}",
+        "components": [
+          {
+            "id": "c96",
+            "type": "DocInput",
+            "label": "Паспорт РФ",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "issueId",
+                "label": "Код подразделения"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s48",
+        "type": "CUSTOM",
+        "header": "${text}",
+        "components": [
+          {
+            "id": "c91",
+            "type": "DropDown",
+            "label": "Тип документа",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c92",
+            "type": "StringInput",
+            "label": "Серия",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c93",
+            "type": "StringInput",
+            "label": "Номер",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c94",
+            "type": "DateInput",
+            "label": "Дата выдачи",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c95",
+            "type": "StringInput",
+            "label": "Кем выдан",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s67",
+        "type": "EMPTY",
+        "header": "EMPTY копия копия",
+        "components": [
+          {
+            "id": "c78",
+            "type": "Redirect",
+            "label": "c15 - Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s68",
+        "type": "EMPTY",
+        "header": "EMPTY_nextstep",
+        "components": [
+          {
+            "id": "c80",
+            "type": "Redirect",
+            "label": "c15 - Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s69",
+        "type": "UNIQUE",
+        "header": "Укажите данные ребёнка",
+        "components": [
+          {
+            "id": "c115",
+            "type": "ChildrenList",
+            "label": "Добавить ребёнка",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s70",
+        "type": "UNIQUE",
+        "header": "Проверьте данные ребёнка",
+        "components": [
+          {
+            "id": "c139",
+            "type": "ConfirmChildData",
+            "label": "",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "firstName",
+                "label": ""
+              },
+              {
+                "fieldName": "lastName",
+                "label": ""
+              },
+              {
+                "fieldName": "middleName",
+                "label": ""
+              },
+              {
+                "fieldName": "birthDate",
+                "label": "Дата рождения"
+              },
+              {
+                "fieldName": "rfBirthCertificateSeries",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "rfBirthCertificateNumber",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "rfBirthCertificateIssueDate",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "rfBirthCertificateIssuedBy",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "rfBirthCertificateActNumber",
+                "label": "Актовая запись"
+              },
+              {
+                "fieldName": "actDate",
+                "label": "Дата актовой записи"
+              },
+              {
+                "fieldName": "snils",
+                "label": "СНИЛС"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s71",
+        "type": "UNIQUE",
+        "header": "Проверьте данные ребёнка",
+        "components": [
+          {
+            "id": "c141",
+            "type": "ConfirmChildData",
+            "label": "",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "firstName",
+                "label": ""
+              },
+              {
+                "fieldName": "lastName",
+                "label": ""
+              },
+              {
+                "fieldName": "middleName",
+                "label": ""
+              },
+              {
+                "fieldName": "birthDate",
+                "label": "Дата рождения"
+              },
+              {
+                "fieldName": "foreignBirthCertificateSeries",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "foreignBirthCertificateNumber",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "rfBirthCertificateIssueDate",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "foreignBirthCertificateIssuedBy",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "rfBirthCertificateSeries",
+                "label": ""
+              },
+              {
+                "fieldName": "rfBirthCertificateNumber",
+                "label": ""
+              },
+              {
+                "fieldName": "rfBirthCertificateIssuedBy",
+                "label": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s72",
+        "type": "QUESTION",
+        "header": "Каким органом зарегистрировано рождение ребёнка?",
+        "components": [
+          {
+            "id": "c143",
+            "type": "QuestionScr",
+            "label": "c143 - Квиз где зарег. рождение",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s73",
+        "type": "EMPTY",
+        "header": "Redirect копия копия",
+        "components": [
+          {
+            "id": "c144",
+            "type": "Redirect",
+            "label": "Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s75",
+        "type": "QUESTION",
+        "header": "При регистрации рождения получали бумажное свидетельство?",
+        "components": [
+          {
+            "id": "c148",
+            "type": "QuestionScr",
+            "label": "Квиз свидетельство",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s76",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты свидетельства о рождении ребёнка",
+        "components": [
+          {
+            "id": "c149",
+            "type": "DocInput",
+            "label": "Свидетельство о рождении",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдано"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s77",
+        "type": "QUESTION",
+        "header": "У ребёнка уже есть паспорт?",
+        "components": [
+          {
+            "id": "c151",
+            "type": "QuestionScr",
+            "label": "Компонент c1",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s78",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты паспорта РФ ребёнка",
+        "components": [
+          {
+            "id": "c153",
+            "type": "DocInput",
+            "label": "Паспорт РФ",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "issueId",
+                "label": "Код подразделения"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s80",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты записи акта о рождении ребёнка",
+        "components": [
+          {
+            "id": "c157",
+            "type": "LabelSection",
+            "label": "Где найти реквизиты",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c158",
+            "type": "LabelSection",
+            "label": "Запись акта",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c159",
+            "type": "DateInput",
+            "label": "Дата",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c68",
+            "type": "StringInput",
+            "label": "Номер",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c160",
+            "type": "Lookup",
+            "label": "Кем зарегистрирована запись",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s81",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты свидетельства о рождении ребёнка",
+        "components": [
+          {
+            "id": "c162",
+            "type": "LabelSection",
+            "label": "Где найти реквизиты",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c163",
+            "type": "DocInput",
+            "label": "Свидетельство о рождении",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдано"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s83",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты записи акта о рождении ребёнка",
+        "components": [
+          {
+            "id": "c73",
+            "type": "LabelSection",
+            "label": "Где найти реквизиты",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c166",
+            "type": "LabelSection",
+            "label": "Запись акта",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c167",
+            "type": "DateInput",
+            "label": "Дата",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c169",
+            "type": "StringInput",
+            "label": "Номер",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c170",
+            "type": "Lookup",
+            "label": "Кем зарегистрирована запись",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s30",
+        "type": "UNIQUE",
+        "header": "Загрузите документы",
+        "components": [
+          {
+            "id": "c44",
+            "type": "FileUploadComponent",
+            "label": "Загрузите документы",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s33",
+        "type": "EMPTY",
+        "header": "s33 EMPTY",
+        "components": [
+          {
+            "id": "c48",
+            "type": "Redirect",
+            "label": "c15 - Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s51",
+        "type": "EMPTY",
+        "header": "s51 EMPTY копия",
+        "components": [
+          {
+            "id": "c50",
+            "type": "Redirect",
+            "label": "c15 - Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s52",
+        "type": "EMPTY",
+        "header": "Проверка адреса жилого помещения",
+        "components": [
+          {
+            "id": "c51",
+            "type": "Redirect",
+            "label": "c51 проверка адреса жилого помещения",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s53",
+        "type": "INFO",
+        "header": "s53 Тупик при проверке адреса жилого помещения",
+        "components": [
+          {
+            "id": "c74",
+            "type": "InfoScr",
+            "label": "${info} Жилое помещение должно находится на территории Чукотского АО",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s58",
+        "type": "CUSTOM",
+        "header": "Укажите данные ребёнка получателя услуги",
+        "components": [
+          {
+            "id": "c75",
+            "type": "StringInput",
+            "label": "Фамилия",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c76",
+            "type": "StringInput",
+            "label": "Имя",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c77",
+            "type": "StringInput",
+            "label": "Отчество",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c79",
+            "type": "DateInput",
+            "label": "Дата рождения",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c81",
+            "type": "StringInput",
+            "label": "СНИЛС",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c82",
+            "type": "RadioInput",
+            "label": "Пол",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s59",
+        "type": "QUESTION",
+        "header": "Каким органом зарегистрировано рождение ребёнка получателя услуги?",
+        "components": [
+          {
+            "id": "c83",
+            "type": "QuestionScr",
+            "label": "c83 - Квиз где зарег. рождение",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s60",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты свидетельства о рождении ребёнка",
+        "components": [
+          {
+            "id": "c85",
+            "type": "DocInput",
+            "label": "Свидетельство о рождении",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдано"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s61",
+        "type": "QUESTION",
+        "header": "При регистрации рождения получали бумажное свидетельство?",
+        "components": [
+          {
+            "id": "c86",
+            "type": "QuestionScr",
+            "label": "c86 Квиз свидетельство",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s62",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты свидетельства о рождении ребёнка получателя услуги",
+        "components": [
+          {
+            "id": "c87",
+            "type": "LabelSection",
+            "label": "Где найти реквизиты",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c88",
+            "type": "DocInput",
+            "label": "Свидетельство о рождении",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдано"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s63",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты записи акта о рождении ребёнка получателя услуги",
+        "components": [
+          {
+            "id": "c89",
+            "type": "LabelSection",
+            "label": "${v}",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c107",
+            "type": "LabelSection",
+            "label": "Запись акта",
+            "ignored": true,
+            "fields": []
+          },
+          {
+            "id": "c108",
+            "type": "DateInput",
+            "label": "Дата",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c109",
+            "type": "StringInput",
+            "label": "Номер",
+            "ignored": false,
+            "fields": []
+          },
+          {
+            "id": "c110",
+            "type": "Lookup",
+            "label": "Кем зарегистрирована запись",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s64",
+        "type": "EMPTY",
+        "header": "Redirect копия",
+        "components": [
+          {
+            "id": "c111",
+            "type": "Redirect",
+            "label": "Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s65",
+        "type": "QUESTION",
+        "header": "У ребёнка получателя услуги уже есть паспорт?",
+        "components": [
+          {
+            "id": "c112",
+            "type": "QuestionScr",
+            "label": "c69 - КВИЗ наличие паспорта у ребёнка-инв",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s66",
+        "type": "CUSTOM",
+        "header": "Укажите реквизиты паспорта РФ ребёнка получателя услуги",
+        "components": [
+          {
+            "id": "c114",
+            "type": "DocInput",
+            "label": "Паспорт РФ",
+            "ignored": false,
+            "fields": [
+              {
+                "fieldName": "series",
+                "label": "Серия"
+              },
+              {
+                "fieldName": "number",
+                "label": "Номер"
+              },
+              {
+                "fieldName": "date",
+                "label": "Дата выдачи"
+              },
+              {
+                "fieldName": "emitter",
+                "label": "Кем выдан"
+              },
+              {
+                "fieldName": "issueId",
+                "label": "Код подразделения"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s74",
+        "type": "EMPTY",
+        "header": "Redirect копия копия",
+        "components": [
+          {
+            "id": "c145",
+            "type": "Redirect",
+            "label": "Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s79",
+        "type": "EMPTY",
+        "header": "EMPTY_1",
+        "components": [
+          {
+            "id": "c146",
+            "type": "Redirect",
+            "label": "c15 - Redirect",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s82",
+        "type": "QUESTION",
+        "header": "Подопечный является совершеннолетним?",
+        "components": [
+          {
+            "id": "c154",
+            "type": "QuestionScr",
+            "label": "c154 КВИЗ для опекуна или попечителя",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s84",
+        "type": "CUSTOM",
+        "header": "Укажите сведения, запрошенные ведомством",
+        "components": [
+          {
+            "id": "c155",
+            "type": "TextArea",
+            "label": "Сведения",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s85",
+        "type": "UNIQUE",
+        "header": "Загрузите документы",
+        "components": [
+          {
+            "id": "c164",
+            "type": "FileUploadComponent",
+            "label": "c164 - Загрузчик",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "signApp",
+        "type": "APP",
+        "header": "УКП 360",
+        "components": [
+          {
+            "id": "c168",
+            "type": "MiniApp",
+            "label": "MiniApp - УКП 360",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s_pepInfoApp",
+        "type": "INFO",
+        "header": "ПЭП",
+        "components": [
+          {
+            "id": "is_pepInfoApp",
+            "type": "InfoScr",
+            "label": "Теперь отправьте заявление Всё необходимое заполнено",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s_finalApp",
+        "type": "INFO",
+        "header": "Заявление отправлено",
+        "components": [
+          {
+            "id": "c172",
+            "type": "InfoScr",
+            "label": "${c52.value.originalItem.attributeValues.name_oiv} ${c52.value.originalItem.attributeValues.address_oiv} Срок оказания услуги — ${time} с момента предоставления дополнительных сведений Что дальше ${result1}${result2}",
+            "ignored": true,
+            "fields": []
+          }
+        ]
+      },
+      {
+        "id": "s86",
+        "type": "QUESTION",
+        "header": "Что вам нужно предоставить?",
+        "components": [
+          {
+            "id": "c171",
+            "type": "QuestionScr",
+            "label": "Квиз_14 статус",
+            "ignored": false,
+            "fields": []
+          }
+        ]
+      }
+    ]
+  },
+  "xsd": {
+    "nodes": [
+      {
+        "name": "Request",
+        "kind": "element",
+        "type": null,
+        "minOccurs": null,
+        "maxOccurs": null,
+        "restrictions": "",
+        "children": [
+          {
+            "name": "RoutingCode",
+            "kind": "attribute",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": null,
+            "children": []
+          },
+          {
+            "name": "OrderId",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "ServiceCode",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "Name",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "OKATO",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "srguDepartmentId",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "srguDepartmentName",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "srguServiceId",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "srguServiceName",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "srguServicePassportId",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "srguServicePassportName",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "UserType",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "UserId",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "OKTMO",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "ApplicationDate",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "UserLocation",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "DepartmentEGRN",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": "0",
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "Params",
+            "kind": "element",
+            "type": "tns:ParamsDataType",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "AppliedDocuments",
+            "kind": "element",
+            "type": null,
+            "minOccurs": "0",
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": [
+              {
+                "name": "AppliedDocument",
+                "kind": "element",
+                "type": null,
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": [
+                  {
+                    "name": "CodeDocument",
+                    "kind": "element",
+                    "type": "xs:string",
+                    "minOccurs": null,
+                    "maxOccurs": null,
+                    "restrictions": "",
+                    "children": []
+                  },
+                  {
+                    "name": "Name",
+                    "kind": "element",
+                    "type": "xs:string",
+                    "minOccurs": null,
+                    "maxOccurs": null,
+                    "restrictions": "",
+                    "children": []
+                  },
+                  {
+                    "name": "URL",
+                    "kind": "element",
+                    "type": "xs:string",
+                    "minOccurs": null,
+                    "maxOccurs": null,
+                    "restrictions": "",
+                    "children": []
+                  },
+                  {
+                    "name": "BusinessName",
+                    "kind": "element",
+                    "type": "xs:string",
+                    "minOccurs": null,
+                    "maxOccurs": null,
+                    "restrictions": "",
+                    "children": []
+                  },
+                  {
+                    "name": "Type",
+                    "kind": "element",
+                    "type": "xs:string",
+                    "minOccurs": null,
+                    "maxOccurs": null,
+                    "restrictions": "",
+                    "children": []
+                  },
+                  {
+                    "name": "DigestValue",
+                    "kind": "element",
+                    "type": "xs:string",
+                    "minOccurs": null,
+                    "maxOccurs": null,
+                    "restrictions": "",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "CodeDocument",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "Name",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "URL",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "BusinessName",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "Type",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "DigestValue",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "AppliedDocument",
+            "kind": "element",
+            "type": null,
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": [
+              {
+                "name": "CodeDocument",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "Name",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "URL",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "BusinessName",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "Type",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              },
+              {
+                "name": "DigestValue",
+                "kind": "element",
+                "type": "xs:string",
+                "minOccurs": null,
+                "maxOccurs": null,
+                "restrictions": "",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "CodeDocument",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "Name",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "URL",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "BusinessName",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "Type",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "DigestValue",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "cancelRequest",
+            "kind": "element",
+            "type": "tns:cancelRequestType",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "Result",
+        "kind": "element",
+        "type": null,
+        "minOccurs": null,
+        "maxOccurs": null,
+        "restrictions": "",
+        "children": [
+          {
+            "name": "Status",
+            "kind": "element",
+            "type": "xs:int",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "Comment",
+            "kind": "element",
+            "type": "xs:string",
+            "minOccurs": "0",
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          },
+          {
+            "name": "cancelResponse",
+            "kind": "element",
+            "type": "tns:cancelResponseType",
+            "minOccurs": null,
+            "maxOccurs": null,
+            "restrictions": "",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "formId": "c10",
+      "formLabel": "Электронная почта",
+      "formType": "ConfirmContact",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c108",
+      "formLabel": "Дата",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c109",
+      "formLabel": "Номер",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c11",
+      "formLabel": "c11 квиз адрес заявителя",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c110",
+      "formLabel": "Кем зарегистрирована запись",
+      "formType": "Lookup",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c112",
+      "formLabel": "c69 - КВИЗ наличие паспорта у ребёнка-инв",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c114",
+      "formLabel": "Паспорт РФ",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c115",
+      "formLabel": "Добавить ребёнка",
+      "formType": "ChildrenList",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c12",
+      "formLabel": "c12 Адрес регистрации",
+      "formType": "ConfirmAddress",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c124",
+      "formLabel": "c124 - Квиз свидетельство",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c128",
+      "formLabel": "Дата",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c129",
+      "formLabel": "Номер",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c13",
+      "formLabel": "c13 Адрес временной регистрации заявителя",
+      "formType": "ConfirmAddress",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c130",
+      "formLabel": "Кем зарегистрирована запись",
+      "formType": "Lookup",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c133",
+      "formLabel": "Свидетельство о рождении",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c135",
+      "formLabel": "c135 - Наличие паспорта",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c139",
+      "formLabel": "ConfirmChildData",
+      "formType": "ConfirmChildData",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c14",
+      "formLabel": "Фамилия",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c141",
+      "formLabel": "ConfirmChildData",
+      "formType": "ConfirmChildData",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c143",
+      "formLabel": "c143 - Квиз где зарег. рождение",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c148",
+      "formLabel": "Квиз свидетельство",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c149",
+      "formLabel": "Свидетельство о рождении",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c15",
+      "formLabel": "Имя",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c151",
+      "formLabel": "Компонент c1",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c153",
+      "formLabel": "Паспорт РФ",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c154",
+      "formLabel": "c154 КВИЗ для опекуна или попечителя",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c155",
+      "formLabel": "Сведения",
+      "formType": "TextArea",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c159",
+      "formLabel": "Дата",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c16",
+      "formLabel": "Отчество",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c160",
+      "formLabel": "Кем зарегистрирована запись",
+      "formType": "Lookup",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c163",
+      "formLabel": "Свидетельство о рождении",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c164",
+      "formLabel": "c164 - Загрузчик",
+      "formType": "FileUploadComponent",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c167",
+      "formLabel": "Дата",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c169",
+      "formLabel": "Номер",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c17",
+      "formLabel": "Дата рождения",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c170",
+      "formLabel": "Кем зарегистрирована запись",
+      "formType": "Lookup",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c171",
+      "formLabel": "Квиз_14 статус",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c18",
+      "formLabel": "СНИЛС",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c19",
+      "formLabel": "Номер телефона",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c20",
+      "formLabel": "Электронная почта",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c21",
+      "formLabel": "Паспорт РФ",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c22",
+      "formLabel": "c22 квиз адрес проживания получателя услуги",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c23",
+      "formLabel": "Населённый пункт, улица, дом и квартира",
+      "formType": "AddressInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c24",
+      "formLabel": "Населённый пункт, улица, дом и квартира",
+      "formType": "AddressInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c3",
+      "formLabel": "QuestionScr",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c31",
+      "formLabel": "c31 - Загрузите доверенность",
+      "formType": "FileUploadComponent",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c32",
+      "formLabel": "Категория",
+      "formType": "DropDown",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c33",
+      "formLabel": "Имя",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c34",
+      "formLabel": "Отчество",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c35",
+      "formLabel": "Населённый пункт, улица, дом и квартира",
+      "formType": "AddressInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c37",
+      "formLabel": "Дата рождения",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c38",
+      "formLabel": "СНИЛС",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c39",
+      "formLabel": "Пол",
+      "formType": "RadioInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c4",
+      "formLabel": "c4 Что необходимо сделать с выплатой?",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c40",
+      "formLabel": "c40 - Квиз где зарег. рождение",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c41",
+      "formLabel": "Свидетельство о рождении",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c43",
+      "formLabel": "c43 Квиз свидетельство",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c44",
+      "formLabel": "Загрузите документы",
+      "formType": "FileUploadComponent",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c46",
+      "formLabel": "Причины",
+      "formType": "TextArea",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c47",
+      "formLabel": "c47 - Загрузите доверенность",
+      "formType": "FileUploadComponent",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c49",
+      "formLabel": "c49 - Загрузите документ, подтверждающий устранения обстоятельств, повлекших приостановление ежемесячной компенсации",
+      "formType": "FileUploadComponent",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c52",
+      "formLabel": "Территориальный орган",
+      "formType": "Lookup",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c57",
+      "formLabel": "c57 - Кем приходитесь получателю услуги?",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c58",
+      "formLabel": "c58 - Способ получения результата",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c6",
+      "formLabel": "Фамилия",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c60",
+      "formLabel": "Свидетельство о рождении",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c64",
+      "formLabel": "Дата",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c65",
+      "formLabel": "Номер",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c66",
+      "formLabel": "Кем зарегистрирована запись",
+      "formType": "Lookup",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c68",
+      "formLabel": "Номер",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c69",
+      "formLabel": "c69 - КВИЗ наличие паспорта у ребёнка-инв",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c71",
+      "formLabel": "Паспорт РФ",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c75",
+      "formLabel": "Фамилия",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c76",
+      "formLabel": "Имя",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c77",
+      "formLabel": "Отчество",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c79",
+      "formLabel": "Дата рождения",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c8",
+      "formLabel": "ConfirmPersonalUserData",
+      "formType": "ConfirmPersonalUserData",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c81",
+      "formLabel": "СНИЛС",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c82",
+      "formLabel": "Пол",
+      "formType": "RadioInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c83",
+      "formLabel": "c83 - Квиз где зарег. рождение",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c85",
+      "formLabel": "Свидетельство о рождении",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c86",
+      "formLabel": "c86 Квиз свидетельство",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c88",
+      "formLabel": "Свидетельство о рождении",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c9",
+      "formLabel": "Номер телефона",
+      "formType": "ConfirmContact",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c90",
+      "formLabel": "c90 - Тип документ получателя услуги",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c91",
+      "formLabel": "Тип документа",
+      "formType": "DropDown",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c92",
+      "formLabel": "Серия",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c93",
+      "formLabel": "Номер",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c94",
+      "formLabel": "Дата выдачи",
+      "formType": "DateInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c95",
+      "formLabel": "Кем выдан",
+      "formType": "StringInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c96",
+      "formLabel": "Паспорт РФ",
+      "formType": "DocInput",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c97",
+      "formLabel": "Добавить члена семьи",
+      "formType": "RepeatableFields",
+      "xsdPath": null,
+      "processed": true
+    },
+    {
+      "formId": "c99",
+      "formLabel": "c99 - КВИЗ Есть родственники?",
+      "formType": "QuestionScr",
+      "xsdPath": null,
+      "processed": true
+    }
+  ],
+  "draft": {
+    "serviceName": "Компенсация расходов на оплату ЖКУ отдельным категориям граждан",
+    "settings": {
+      "rootElement": "Request",
+      "namespace": "urn://rsmev87/gosuslugi/1.0.0",
+      "prefix": "tns",
+      "rootAttributes": [
+        {
+          "name": "RoutingCode",
+          "value": "$routingCode"
+        }
+      ]
+    },
+    "serviceFields": [
+      {
+        "name": "OrderId",
+        "value": "$orderId"
+      },
+      {
+        "name": "ServiceCode",
+        "value": "60079227"
+      },
+      {
+        "name": "Name",
+        "value": "Компенсация расходов на оплату ЖКУ отдельным категориям граждан"
+      },
+      {
+        "name": "OKATO",
+        "value": "0"
+      },
+      {
+        "name": "srguDepartmentId",
+        "value": "0"
+      },
+      {
+        "name": "srguDepartmentName",
+        "value": "$departmentName"
+      },
+      {
+        "name": "srguServiceId",
+        "value": "$targetId"
+      },
+      {
+        "name": "srguServiceName",
+        "value": "Компенсация расходов на оплату ЖКУ отдельным категориям граждан"
+      },
+      {
+        "name": "srguServicePassportId",
+        "value": "$serviceId"
+      },
+      {
+        "name": "srguServicePassportName",
+        "value": "Компенсация расходов на оплату ЖКУ отдельным категориям граждан"
+      },
+      {
+        "name": "UserId",
+        "value": "$oid"
+      },
+      {
+        "name": "OKTMO",
+        "value": "0"
+      },
+      {
+        "name": "ApplicationDate",
+        "value": "$dateTool.get(\"yyyy-MM-dd'T'HH:mm:ssXXX\")"
+      },
+      {
+        "name": "UserLocation",
+        "value": "Россия"
+      },
+      {
+        "name": "DepartmentEGRN",
+        "value": "0"
+      }
+    ],
+    "params": [
+      {
+        "id": "p1",
+        "name": "За кого подаёте заявление?",
+        "value": "За себя",
+        "condition": "#if($c3 && $c3 == 'Заявитель')",
+        "description": "Экран s2; Ответ квиза c3",
+        "processed": true
+      },
+      {
+        "id": "p2",
+        "name": "За кого подаёте заявление?",
+        "value": "За другого человека",
+        "condition": "#if($c3 && $c3 == 'Представитель')",
+        "description": "Экран s2; Ответ квиза c3",
+        "processed": true
+      },
+      {
+        "id": "p3",
+        "name": "Что хотите сделать?",
+        "value": "Назначить выплату",
+        "condition": "#if($c4 && $c4 == '1')",
+        "description": "Экран s3; Ответ квиза c4",
+        "processed": true
+      },
+      {
+        "id": "p4",
+        "name": "Что хотите сделать?",
+        "value": "Прекратить выплату",
+        "condition": "#if($c4 && $c4 == '2')",
+        "description": "Экран s3; Ответ квиза c4",
+        "processed": true
+      },
+      {
+        "id": "p5",
+        "name": "Что хотите сделать?",
+        "value": "Возобновить выплату",
+        "condition": "#if($c4 && $c4 == '3')",
+        "description": "Экран s3; Ответ квиза c4",
+        "processed": true
+      },
+      {
+        "id": "p6",
+        "name": "Что хотите сделать?",
+        "value": "Приостановить выплату",
+        "condition": "#if($c4 && $c4 == '4')",
+        "description": "Экран s3; Ответ квиза c4",
+        "processed": true
+      },
+      {
+        "id": "p19",
+        "name": "По какому адресу вы проживаете?",
+        "value": "По адресу постоянной регистрации",
+        "condition": "#if($c11 && $c11 == '1')",
+        "description": "Экран s10; Ответ квиза c11",
+        "processed": true
+      },
+      {
+        "id": "p20",
+        "name": "По какому адресу вы проживаете?",
+        "value": "По адресу временной регистрации",
+        "condition": "#if($c11 && $c11 == '2')",
+        "description": "Экран s10; Ответ квиза c11",
+        "processed": true
+      },
+      {
+        "id": "p23",
+        "name": "Укажите данные получателя услуги. Фамилия",
+        "value": "$c14",
+        "condition": "#if($c14 && $c14 != '' && $c14 != $null)",
+        "description": "Экран s13; Компонент c14 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p24",
+        "name": "Укажите данные получателя услуги. Имя",
+        "value": "$c15",
+        "condition": "#if($c15 && $c15 != '' && $c15 != $null)",
+        "description": "Экран s13; Компонент c15 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p25",
+        "name": "Укажите данные получателя услуги. Отчество",
+        "value": "$c16",
+        "condition": "#if($c16 && $c16 != '' && $c16 != $null)",
+        "description": "Экран s13; Компонент c16 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p26",
+        "name": "Укажите данные получателя услуги. Дата рождения",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c17))",
+        "condition": "#if($c17 && $c17 != '' && $c17 != $null)",
+        "description": "Экран s13; Компонент c17 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p27",
+        "name": "Укажите данные получателя услуги. СНИЛС",
+        "value": "$c18",
+        "condition": "#if($c18 && $c18 != '' && $c18 != $null)",
+        "description": "Экран s13; Компонент c18 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p28",
+        "name": "Укажите данные получателя услуги. Номер телефона",
+        "value": "$c19",
+        "condition": "#if($c19 && $c19 != '' && $c19 != $null)",
+        "description": "Экран s13; Компонент c19 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p29",
+        "name": "Укажите данные получателя услуги. Электронная почта",
+        "value": "$c20",
+        "condition": "#if($c20 && $c20 != '' && $c20 != $null)",
+        "description": "Экран s13; Компонент c20 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p30",
+        "name": "Укажите реквизиты паспорта РФ получателя услуги. Паспорт РФ. Серия",
+        "value": "$c21['series']",
+        "condition": "#if($c21['series'] && $c21['series'] != '' && $c21['series'] != $null)",
+        "description": "Экран s14; Поле документа c21.series",
+        "processed": true
+      },
+      {
+        "id": "p31",
+        "name": "Укажите реквизиты паспорта РФ получателя услуги. Паспорт РФ. Номер",
+        "value": "$c21['number']",
+        "condition": "#if($c21['number'] && $c21['number'] != '' && $c21['number'] != $null)",
+        "description": "Экран s14; Поле документа c21.number",
+        "processed": true
+      },
+      {
+        "id": "p32",
+        "name": "Укажите реквизиты паспорта РФ получателя услуги. Паспорт РФ. Кем выдан",
+        "value": "$c21['emitter']",
+        "condition": "#if($c21['emitter'] && $c21['emitter'] != '' && $c21['emitter'] != $null)",
+        "description": "Экран s14; Поле документа c21.emitter",
+        "processed": true
+      },
+      {
+        "id": "p33",
+        "name": "Укажите реквизиты паспорта РФ получателя услуги. Паспорт РФ. Дата выдачи",
+        "value": "$c21['date']",
+        "condition": "#if($c21['date'] && $c21['date'] != '' && $c21['date'] != $null)",
+        "description": "Экран s14; Поле документа c21.date",
+        "processed": true
+      },
+      {
+        "id": "p34",
+        "name": "Укажите реквизиты паспорта РФ получателя услуги. Паспорт РФ. Код подразделения",
+        "value": "$c21['issueId']",
+        "condition": "#if($c21['issueId'] && $c21['issueId'] != '' && $c21['issueId'] != $null)",
+        "description": "Экран s14; Поле документа c21.issueId",
+        "processed": true
+      },
+      {
+        "id": "p236",
+        "name": "По какому адресу проживает ребёнок?",
+        "value": "По адресу постоянной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c22 && $c22 == '1'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p237",
+        "name": "По какому адресу проживает ребёнок?",
+        "value": "По адресу постоянной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Нет') && ($c22 && $c22 == '1'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p238",
+        "name": "По какому адресу проживает получатель услуги?",
+        "value": "По адресу постоянной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Да') && ($c22 && $c22 == '1'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p239",
+        "name": "По какому адресу проживает получатель услуги?",
+        "value": "По адресу постоянной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] != 'Семья с ребёнком-инвалидом-8') && ($c22 && $c22 == '1'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p240",
+        "name": "По какому адресу проживает получатель услуги?",
+        "value": "По адресу постоянной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c22 && $c22 == '1'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p241",
+        "name": "По какому адресу проживает ребёнок?",
+        "value": "По адресу постоянной регистрации",
+        "condition": "#if(($c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c3 == 'Заявитель') && ($c22 && $c22 == '1'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p242",
+        "name": "По какому адресу проживает ребёнок?",
+        "value": "По адресу временной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c22 && $c22 == '2'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p243",
+        "name": "По какому адресу проживает ребёнок?",
+        "value": "По адресу временной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Нет') && ($c22 && $c22 == '2'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p244",
+        "name": "По какому адресу проживает получатель услуги?",
+        "value": "По адресу временной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Да') && ($c22 && $c22 == '2'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p245",
+        "name": "По какому адресу проживает получатель услуги?",
+        "value": "По адресу временной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] != 'Семья с ребёнком-инвалидом-8') && ($c22 && $c22 == '2'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p246",
+        "name": "По какому адресу проживает получатель услуги?",
+        "value": "По адресу временной регистрации",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c22 && $c22 == '2'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p247",
+        "name": "По какому адресу проживает ребёнок?",
+        "value": "По адресу временной регистрации",
+        "condition": "#if(($c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c3 == 'Заявитель') && ($c22 && $c22 == '2'))",
+        "description": "Экран s15; Ответ квиза c22",
+        "processed": true
+      },
+      {
+        "id": "p248",
+        "name": "Укажите адрес постоянной регистрации ребёнка. Населённый пункт, улица, дом и квартира",
+        "value": "$c23['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c23['fullAddress'] && $c23['fullAddress'] != '' && $c23['fullAddress'] != $null))",
+        "description": "Экран s16; Компонент c23 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p249",
+        "name": "Укажите адрес постоянной регистрации ребёнка. Населённый пункт, улица, дом и квартира",
+        "value": "$c23['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Нет') && ($c23['fullAddress'] && $c23['fullAddress'] != '' && $c23['fullAddress'] != $null))",
+        "description": "Экран s16; Компонент c23 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p250",
+        "name": "Укажите адрес постоянной регистрации получателя услуги. Населённый пункт, улица, дом и квартира",
+        "value": "$c23['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Да') && ($c23['fullAddress'] && $c23['fullAddress'] != '' && $c23['fullAddress'] != $null))",
+        "description": "Экран s16; Компонент c23 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p251",
+        "name": "Укажите адрес постоянной регистрации получателя услуги. Населённый пункт, улица, дом и квартира",
+        "value": "$c23['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] != 'Семья с ребёнком-инвалидом-8') && ($c23['fullAddress'] && $c23['fullAddress'] != '' && $c23['fullAddress'] != $null))",
+        "description": "Экран s16; Компонент c23 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p252",
+        "name": "Укажите адрес постоянной регистрации получателя услуги. Населённый пункт, улица, дом и квартира",
+        "value": "$c23['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c23['fullAddress'] && $c23['fullAddress'] != '' && $c23['fullAddress'] != $null))",
+        "description": "Экран s16; Компонент c23 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p253",
+        "name": "Укажите адрес постоянной регистрации ребёнка. Населённый пункт, улица, дом и квартира",
+        "value": "$c23['fullAddress']",
+        "condition": "#if(($c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c3 == 'Заявитель') && ($c23['fullAddress'] && $c23['fullAddress'] != '' && $c23['fullAddress'] != $null))",
+        "description": "Экран s16; Компонент c23 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p254",
+        "name": "Укажите адрес временной регистрации ребёнка. Населённый пункт, улица, дом и квартира",
+        "value": "$c24['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c24['fullAddress'] && $c24['fullAddress'] != '' && $c24['fullAddress'] != $null))",
+        "description": "Экран s17; Компонент c24 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p255",
+        "name": "Укажите адрес временной регистрации ребёнка. Населённый пункт, улица, дом и квартира",
+        "value": "$c24['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Нет') && ($c24['fullAddress'] && $c24['fullAddress'] != '' && $c24['fullAddress'] != $null))",
+        "description": "Экран s17; Компонент c24 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p256",
+        "name": "Укажите адрес временной регистрации получателя услуги. Населённый пункт, улица, дом и квартира",
+        "value": "$c24['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c154['id'] == 'Да') && ($c24['fullAddress'] && $c24['fullAddress'] != '' && $c24['fullAddress'] != $null))",
+        "description": "Экран s17; Компонент c24 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p257",
+        "name": "Укажите адрес временной регистрации получателя услуги. Населённый пункт, улица, дом и квартира",
+        "value": "$c24['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2' && $c32['id'] != 'Семья с ребёнком-инвалидом-8') && ($c24['fullAddress'] && $c24['fullAddress'] != '' && $c24['fullAddress'] != $null))",
+        "description": "Экран s17; Компонент c24 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p258",
+        "name": "Укажите адрес временной регистрации получателя услуги. Населённый пункт, улица, дом и квартира",
+        "value": "$c24['fullAddress']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c24['fullAddress'] && $c24['fullAddress'] != '' && $c24['fullAddress'] != $null))",
+        "description": "Экран s17; Компонент c24 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p259",
+        "name": "Укажите адрес временной регистрации ребёнка. Населённый пункт, улица, дом и квартира",
+        "value": "$c24['fullAddress']",
+        "condition": "#if(($c32['id'] == 'Семья с ребёнком-инвалидом-8' && $c3 == 'Заявитель') && ($c24['fullAddress'] && $c24['fullAddress'] != '' && $c24['fullAddress'] != $null))",
+        "description": "Экран s17; Компонент c24 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p39",
+        "name": "Укажите адрес жилого помещения для компенсации. Населённый пункт, улица, дом и квартира",
+        "value": "$c35['fullAddress']",
+        "condition": "#if($c35['fullAddress'] && $c35['fullAddress'] != '' && $c35['fullAddress'] != $null)",
+        "description": "Экран s23; Компонент c35 (AddressInput)",
+        "processed": true
+      },
+      {
+        "id": "p260",
+        "name": "Укажите причины для прекращения выплаты коменсации. Причины",
+        "value": "$c46",
+        "condition": "#if(($c4 == '2') && ($c46 && $c46 != '' && $c46 != $null))",
+        "description": "Экран s28; Компонент c46 (TextArea)",
+        "processed": true
+      },
+      {
+        "id": "p261",
+        "name": "Укажите причины для приостановления выплаты компенсации. Причины",
+        "value": "$c46",
+        "condition": "#if(($c4 == '4') && ($c46 && $c46 != '' && $c46 != $null))",
+        "description": "Экран s28; Компонент c46 (TextArea)",
+        "processed": true
+      },
+      {
+        "id": "p43",
+        "name": "Выберите территориальный орган. Территориальный орган",
+        "value": "$c52['text']",
+        "condition": "#if($c52 && $c52 != '' && $c52 != $null)",
+        "description": "Экран s34; Компонент c52 (Lookup)",
+        "processed": true
+      },
+      {
+        "id": "p44",
+        "name": "Кем приходитесь получателю услуги?",
+        "value": "Родителем или усыновителем",
+        "condition": "#if($c57 && $c57 == '1')",
+        "description": "Экран s38; Ответ квиза c57",
+        "processed": true
+      },
+      {
+        "id": "p45",
+        "name": "Кем приходитесь получателю услуги?",
+        "value": "Опекуном или попечителем",
+        "condition": "#if($c57 && $c57 == '2')",
+        "description": "Экран s38; Ответ квиза c57",
+        "processed": true
+      },
+      {
+        "id": "p46",
+        "name": "Кем приходитесь получателю услуги?",
+        "value": "Представителем по доверенности",
+        "condition": "#if($c57 && $c57 == '3')",
+        "description": "Экран s38; Ответ квиза c57",
+        "processed": true
+      },
+      {
+        "id": "p47",
+        "name": "Каким способом хотите получить результат?",
+        "value": "Лично в ведомстве",
+        "condition": "#if($c58 && $c58 == 'Лично в ведомстве')",
+        "description": "Экран s39; Ответ квиза c58",
+        "processed": true
+      },
+      {
+        "id": "p48",
+        "name": "Каким способом хотите получить результат?",
+        "value": "В личном кабинете",
+        "condition": "#if($c58 && $c58 == 'В личном кабинете')",
+        "description": "Экран s39; Ответ квиза c58",
+        "processed": true
+      },
+      {
+        "id": "p49",
+        "name": "Каким способом хотите получить результат?",
+        "value": "Почтой России",
+        "condition": "#if($c58 && $c58 == 'Почтой России')",
+        "description": "Экран s39; Ответ квиза c58",
+        "processed": true
+      },
+      {
+        "id": "p50",
+        "name": "Выберите льготную категорию. Категория",
+        "value": "$c32['text']",
+        "condition": "#if($c32 && $c32 != '' && $c32 != $null)",
+        "description": "Экран s4; Компонент c32 (DropDown)",
+        "processed": true
+      },
+      {
+        "id": "p52",
+        "name": "Иные члены семьи зарегистрированы в жилом помещении?",
+        "value": "Да",
+        "condition": "#if($c99 && $c99 == 'Да')",
+        "description": "Экран s47; Ответ квиза c99",
+        "processed": true
+      },
+      {
+        "id": "p53",
+        "name": "Иные члены семьи зарегистрированы в жилом помещении?",
+        "value": "Нет",
+        "condition": "#if($c99 && $c99 == 'Нет')",
+        "description": "Экран s47; Ответ квиза c99",
+        "processed": true
+      },
+      {
+        "id": "p54",
+        "name": "Укажите данные ребёнка. Фамилия",
+        "value": "$c6",
+        "condition": "#if($c6 && $c6 != '' && $c6 != $null)",
+        "description": "Экран s24; Компонент c6 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p55",
+        "name": "Укажите данные ребёнка. Имя",
+        "value": "$c33",
+        "condition": "#if($c33 && $c33 != '' && $c33 != $null)",
+        "description": "Экран s24; Компонент c33 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p56",
+        "name": "Укажите данные ребёнка. Отчество",
+        "value": "$c34",
+        "condition": "#if($c34 && $c34 != '' && $c34 != $null)",
+        "description": "Экран s24; Компонент c34 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p57",
+        "name": "Укажите данные ребёнка. Дата рождения",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c37))",
+        "condition": "#if($c37 && $c37 != '' && $c37 != $null)",
+        "description": "Экран s24; Компонент c37 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p58",
+        "name": "Укажите данные ребёнка. СНИЛС",
+        "value": "$c38",
+        "condition": "#if($c38 && $c38 != '' && $c38 != $null)",
+        "description": "Экран s24; Компонент c38 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p59",
+        "name": "Укажите данные ребёнка. Пол",
+        "value": "$c39",
+        "condition": "#if($c39 && $c39 != '' && $c39 != $null)",
+        "description": "Экран s24; Компонент c39 (RadioInput)",
+        "processed": true
+      },
+      {
+        "id": "p60",
+        "name": "Каким органом зарегистрировано рождение ребёнка?",
+        "value": "Российским",
+        "condition": "#if($c40 && $c40 == '1')",
+        "description": "Экран s25; Ответ квиза c40",
+        "processed": true
+      },
+      {
+        "id": "p61",
+        "name": "Каким органом зарегистрировано рождение ребёнка?",
+        "value": "Иностранным",
+        "condition": "#if($c40 && $c40 == '2')",
+        "description": "Экран s25; Ответ квиза c40",
+        "processed": true
+      },
+      {
+        "id": "p62",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Серия",
+        "value": "$c41['series']",
+        "condition": "#if($c41['series'] && $c41['series'] != '' && $c41['series'] != $null)",
+        "description": "Экран s26; Поле документа c41.series",
+        "processed": true
+      },
+      {
+        "id": "p63",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Номер",
+        "value": "$c41['number']",
+        "condition": "#if($c41['number'] && $c41['number'] != '' && $c41['number'] != $null)",
+        "description": "Экран s26; Поле документа c41.number",
+        "processed": true
+      },
+      {
+        "id": "p64",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Дата выдачи",
+        "value": "$c41['date']",
+        "condition": "#if($c41['date'] && $c41['date'] != '' && $c41['date'] != $null)",
+        "description": "Экран s26; Поле документа c41.date",
+        "processed": true
+      },
+      {
+        "id": "p65",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Кем выдано",
+        "value": "$c41['emitter']",
+        "condition": "#if($c41['emitter'] && $c41['emitter'] != '' && $c41['emitter'] != $null)",
+        "description": "Экран s26; Поле документа c41.emitter",
+        "processed": true
+      },
+      {
+        "id": "p66",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Да",
+        "condition": "#if($c43 && $c43 == '1')",
+        "description": "Экран s32; Ответ квиза c43",
+        "processed": true
+      },
+      {
+        "id": "p67",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Нет",
+        "condition": "#if($c43 && $c43 == '2')",
+        "description": "Экран s32; Ответ квиза c43",
+        "processed": true
+      },
+      {
+        "id": "p68",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Серия",
+        "value": "$c60['series']",
+        "condition": "#if($c60['series'] && $c60['series'] != '' && $c60['series'] != $null)",
+        "description": "Экран s40; Поле документа c60.series",
+        "processed": true
+      },
+      {
+        "id": "p69",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Номер",
+        "value": "$c60['number']",
+        "condition": "#if($c60['number'] && $c60['number'] != '' && $c60['number'] != $null)",
+        "description": "Экран s40; Поле документа c60.number",
+        "processed": true
+      },
+      {
+        "id": "p70",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Дата выдачи",
+        "value": "$c60['date']",
+        "condition": "#if($c60['date'] && $c60['date'] != '' && $c60['date'] != $null)",
+        "description": "Экран s40; Поле документа c60.date",
+        "processed": true
+      },
+      {
+        "id": "p71",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Кем выдано",
+        "value": "$c60['emitter']",
+        "condition": "#if($c60['emitter'] && $c60['emitter'] != '' && $c60['emitter'] != $null)",
+        "description": "Экран s40; Поле документа c60.emitter",
+        "processed": true
+      },
+      {
+        "id": "p72",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Дата",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c64))",
+        "condition": "#if($c64 && $c64 != '' && $c64 != $null)",
+        "description": "Экран s41; Компонент c64 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p73",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Номер",
+        "value": "$c65",
+        "condition": "#if($c65 && $c65 != '' && $c65 != $null)",
+        "description": "Экран s41; Компонент c65 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p74",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Кем зарегистрирована запись",
+        "value": "$c66['text']",
+        "condition": "#if($c66 && $c66 != '' && $c66 != $null)",
+        "description": "Экран s41; Компонент c66 (Lookup)",
+        "processed": true
+      },
+      {
+        "id": "p75",
+        "name": "У ребёнка уже есть паспорт?",
+        "value": "Да",
+        "condition": "#if($c69 && $c69 == '1')",
+        "description": "Экран s43; Ответ квиза c69",
+        "processed": true
+      },
+      {
+        "id": "p76",
+        "name": "У ребёнка уже есть паспорт?",
+        "value": "Нет",
+        "condition": "#if($c69 && $c69 == '2')",
+        "description": "Экран s43; Ответ квиза c69",
+        "processed": true
+      },
+      {
+        "id": "p77",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Серия",
+        "value": "$c71['series']",
+        "condition": "#if($c71['series'] && $c71['series'] != '' && $c71['series'] != $null)",
+        "description": "Экран s44; Поле документа c71.series",
+        "processed": true
+      },
+      {
+        "id": "p78",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Номер",
+        "value": "$c71['number']",
+        "condition": "#if($c71['number'] && $c71['number'] != '' && $c71['number'] != $null)",
+        "description": "Экран s44; Поле документа c71.number",
+        "processed": true
+      },
+      {
+        "id": "p79",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Дата выдачи",
+        "value": "$c71['date']",
+        "condition": "#if($c71['date'] && $c71['date'] != '' && $c71['date'] != $null)",
+        "description": "Экран s44; Поле документа c71.date",
+        "processed": true
+      },
+      {
+        "id": "p80",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Кем выдан",
+        "value": "$c71['emitter']",
+        "condition": "#if($c71['emitter'] && $c71['emitter'] != '' && $c71['emitter'] != $null)",
+        "description": "Экран s44; Поле документа c71.emitter",
+        "processed": true
+      },
+      {
+        "id": "p81",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Код подразделения",
+        "value": "$c71['issueId']",
+        "condition": "#if($c71['issueId'] && $c71['issueId'] != '' && $c71['issueId'] != $null)",
+        "description": "Экран s44; Поле документа c71.issueId",
+        "processed": true
+      },
+      {
+        "id": "p106",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Да",
+        "condition": "#if($c124 && $c124 == 'Да')",
+        "description": "Экран s54; Ответ квиза c124",
+        "processed": true
+      },
+      {
+        "id": "p107",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Нет",
+        "condition": "#if($c124 && $c124 == 'Нет')",
+        "description": "Экран s54; Ответ квиза c124",
+        "processed": true
+      },
+      {
+        "id": "p108",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Дата",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c128))",
+        "condition": "#if($c128 && $c128 != '' && $c128 != $null)",
+        "description": "Экран s55; Компонент c128 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p109",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Номер",
+        "value": "$c129",
+        "condition": "#if($c129 && $c129 != '' && $c129 != $null)",
+        "description": "Экран s55; Компонент c129 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p110",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Кем зарегистрирована запись",
+        "value": "$c130['text']",
+        "condition": "#if($c130 && $c130 != '' && $c130 != $null)",
+        "description": "Экран s55; Компонент c130 (Lookup)",
+        "processed": true
+      },
+      {
+        "id": "p111",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Серия",
+        "value": "$c133['series']",
+        "condition": "#if($c133['series'] && $c133['series'] != '' && $c133['series'] != $null)",
+        "description": "Экран s56; Поле документа c133.series",
+        "processed": true
+      },
+      {
+        "id": "p112",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Номер",
+        "value": "$c133['number']",
+        "condition": "#if($c133['number'] && $c133['number'] != '' && $c133['number'] != $null)",
+        "description": "Экран s56; Поле документа c133.number",
+        "processed": true
+      },
+      {
+        "id": "p113",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Дата выдачи",
+        "value": "$c133['date']",
+        "condition": "#if($c133['date'] && $c133['date'] != '' && $c133['date'] != $null)",
+        "description": "Экран s56; Поле документа c133.date",
+        "processed": true
+      },
+      {
+        "id": "p114",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Кем выдано",
+        "value": "$c133['emitter']",
+        "condition": "#if($c133['emitter'] && $c133['emitter'] != '' && $c133['emitter'] != $null)",
+        "description": "Экран s56; Поле документа c133.emitter",
+        "processed": true
+      },
+      {
+        "id": "p115",
+        "name": "У члена семьи уже есть паспорт?",
+        "value": "Да",
+        "condition": "#if($c135 && $c135 == 'Да')",
+        "description": "Экран s57; Ответ квиза c135",
+        "processed": true
+      },
+      {
+        "id": "p116",
+        "name": "У члена семьи уже есть паспорт?",
+        "value": "Нет",
+        "condition": "#if($c135 && $c135 == 'Нет')",
+        "description": "Экран s57; Ответ квиза c135",
+        "processed": true
+      },
+      {
+        "id": "p262",
+        "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+        "value": "Паспорт РФ",
+        "condition": "#if(($c3 == 'Заявитель') && ($c90 && $c90 == 'Паспорт РФ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p263",
+        "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+        "value": "Паспорт РФ",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c90 && $c90 == 'Паспорт РФ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p264",
+        "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+        "value": "Паспорт РФ",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c90 && $c90 == 'Паспорт РФ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p265",
+        "name": "Какой документ хотите указать для подтверждения личности члена семьи получателя услуги",
+        "value": "Паспорт РФ",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c90 && $c90 == 'Паспорт РФ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p266",
+        "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+        "value": "Иной документ",
+        "condition": "#if(($c3 == 'Заявитель') && ($c90 && $c90 == 'Иной документ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p267",
+        "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+        "value": "Иной документ",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c90 && $c90 == 'Иной документ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p268",
+        "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+        "value": "Иной документ",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c90 && $c90 == 'Иной документ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p269",
+        "name": "Какой документ хотите указать для подтверждения личности члена семьи получателя услуги",
+        "value": "Иной документ",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c90 && $c90 == 'Иной документ'))",
+        "description": "Экран s49; Ответ квиза c90",
+        "processed": true
+      },
+      {
+        "id": "p270",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Серия",
+        "value": "$c96['series']",
+        "condition": "#if(($c3 == 'Заявитель') && ($c96['series'] && $c96['series'] != '' && $c96['series'] != $null))",
+        "description": "Экран s50; Поле документа c96.series",
+        "processed": true
+      },
+      {
+        "id": "p271",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Серия",
+        "value": "$c96['series']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c96['series'] && $c96['series'] != '' && $c96['series'] != $null))",
+        "description": "Экран s50; Поле документа c96.series",
+        "processed": true
+      },
+      {
+        "id": "p272",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Серия",
+        "value": "$c96['series']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c96['series'] && $c96['series'] != '' && $c96['series'] != $null))",
+        "description": "Экран s50; Поле документа c96.series",
+        "processed": true
+      },
+      {
+        "id": "p273",
+        "name": "Укажите реквизиты паспорта РФ члена семьи получателя услуги. Паспорт РФ. Серия",
+        "value": "$c96['series']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c96['series'] && $c96['series'] != '' && $c96['series'] != $null))",
+        "description": "Экран s50; Поле документа c96.series",
+        "processed": true
+      },
+      {
+        "id": "p274",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Номер",
+        "value": "$c96['number']",
+        "condition": "#if(($c3 == 'Заявитель') && ($c96['number'] && $c96['number'] != '' && $c96['number'] != $null))",
+        "description": "Экран s50; Поле документа c96.number",
+        "processed": true
+      },
+      {
+        "id": "p275",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Номер",
+        "value": "$c96['number']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c96['number'] && $c96['number'] != '' && $c96['number'] != $null))",
+        "description": "Экран s50; Поле документа c96.number",
+        "processed": true
+      },
+      {
+        "id": "p276",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Номер",
+        "value": "$c96['number']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c96['number'] && $c96['number'] != '' && $c96['number'] != $null))",
+        "description": "Экран s50; Поле документа c96.number",
+        "processed": true
+      },
+      {
+        "id": "p277",
+        "name": "Укажите реквизиты паспорта РФ члена семьи получателя услуги. Паспорт РФ. Номер",
+        "value": "$c96['number']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c96['number'] && $c96['number'] != '' && $c96['number'] != $null))",
+        "description": "Экран s50; Поле документа c96.number",
+        "processed": true
+      },
+      {
+        "id": "p278",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Дата выдачи",
+        "value": "$c96['date']",
+        "condition": "#if(($c3 == 'Заявитель') && ($c96['date'] && $c96['date'] != '' && $c96['date'] != $null))",
+        "description": "Экран s50; Поле документа c96.date",
+        "processed": true
+      },
+      {
+        "id": "p279",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Дата выдачи",
+        "value": "$c96['date']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c96['date'] && $c96['date'] != '' && $c96['date'] != $null))",
+        "description": "Экран s50; Поле документа c96.date",
+        "processed": true
+      },
+      {
+        "id": "p280",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Дата выдачи",
+        "value": "$c96['date']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c96['date'] && $c96['date'] != '' && $c96['date'] != $null))",
+        "description": "Экран s50; Поле документа c96.date",
+        "processed": true
+      },
+      {
+        "id": "p281",
+        "name": "Укажите реквизиты паспорта РФ члена семьи получателя услуги. Паспорт РФ. Дата выдачи",
+        "value": "$c96['date']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c96['date'] && $c96['date'] != '' && $c96['date'] != $null))",
+        "description": "Экран s50; Поле документа c96.date",
+        "processed": true
+      },
+      {
+        "id": "p282",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Кем выдан",
+        "value": "$c96['emitter']",
+        "condition": "#if(($c3 == 'Заявитель') && ($c96['emitter'] && $c96['emitter'] != '' && $c96['emitter'] != $null))",
+        "description": "Экран s50; Поле документа c96.emitter",
+        "processed": true
+      },
+      {
+        "id": "p283",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Кем выдан",
+        "value": "$c96['emitter']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c96['emitter'] && $c96['emitter'] != '' && $c96['emitter'] != $null))",
+        "description": "Экран s50; Поле документа c96.emitter",
+        "processed": true
+      },
+      {
+        "id": "p284",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Кем выдан",
+        "value": "$c96['emitter']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c96['emitter'] && $c96['emitter'] != '' && $c96['emitter'] != $null))",
+        "description": "Экран s50; Поле документа c96.emitter",
+        "processed": true
+      },
+      {
+        "id": "p285",
+        "name": "Укажите реквизиты паспорта РФ члена семьи получателя услуги. Паспорт РФ. Кем выдан",
+        "value": "$c96['emitter']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c96['emitter'] && $c96['emitter'] != '' && $c96['emitter'] != $null))",
+        "description": "Экран s50; Поле документа c96.emitter",
+        "processed": true
+      },
+      {
+        "id": "p286",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Код подразделения",
+        "value": "$c96['issueId']",
+        "condition": "#if(($c3 == 'Заявитель') && ($c96['issueId'] && $c96['issueId'] != '' && $c96['issueId'] != $null))",
+        "description": "Экран s50; Поле документа c96.issueId",
+        "processed": true
+      },
+      {
+        "id": "p287",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Код подразделения",
+        "value": "$c96['issueId']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c96['issueId'] && $c96['issueId'] != '' && $c96['issueId'] != $null))",
+        "description": "Экран s50; Поле документа c96.issueId",
+        "processed": true
+      },
+      {
+        "id": "p288",
+        "name": "Укажите реквизиты паспорта РФ члена вашей семьи. Паспорт РФ. Код подразделения",
+        "value": "$c96['issueId']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c96['issueId'] && $c96['issueId'] != '' && $c96['issueId'] != $null))",
+        "description": "Экран s50; Поле документа c96.issueId",
+        "processed": true
+      },
+      {
+        "id": "p289",
+        "name": "Укажите реквизиты паспорта РФ члена семьи получателя услуги. Паспорт РФ. Код подразделения",
+        "value": "$c96['issueId']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c96['issueId'] && $c96['issueId'] != '' && $c96['issueId'] != $null))",
+        "description": "Экран s50; Поле документа c96.issueId",
+        "processed": true
+      },
+      {
+        "id": "p290",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Тип документа",
+        "value": "$c91['text']",
+        "condition": "#if(($c3 == 'Заявитель') && ($c91 && $c91 != '' && $c91 != $null))",
+        "description": "Экран s48; Компонент c91 (DropDown)",
+        "processed": true
+      },
+      {
+        "id": "p291",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Тип документа",
+        "value": "$c91['text']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c91 && $c91 != '' && $c91 != $null))",
+        "description": "Экран s48; Компонент c91 (DropDown)",
+        "processed": true
+      },
+      {
+        "id": "p292",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Тип документа",
+        "value": "$c91['text']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c91 && $c91 != '' && $c91 != $null))",
+        "description": "Экран s48; Компонент c91 (DropDown)",
+        "processed": true
+      },
+      {
+        "id": "p293",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Тип документа",
+        "value": "$c91['text']",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c91 && $c91 != '' && $c91 != $null))",
+        "description": "Экран s48; Компонент c91 (DropDown)",
+        "processed": true
+      },
+      {
+        "id": "p294",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Серия",
+        "value": "$c92",
+        "condition": "#if(($c3 == 'Заявитель') && ($c92 && $c92 != '' && $c92 != $null))",
+        "description": "Экран s48; Компонент c92 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p295",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Серия",
+        "value": "$c92",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c92 && $c92 != '' && $c92 != $null))",
+        "description": "Экран s48; Компонент c92 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p296",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Серия",
+        "value": "$c92",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c92 && $c92 != '' && $c92 != $null))",
+        "description": "Экран s48; Компонент c92 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p297",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Серия",
+        "value": "$c92",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c92 && $c92 != '' && $c92 != $null))",
+        "description": "Экран s48; Компонент c92 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p298",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Номер",
+        "value": "$c93",
+        "condition": "#if(($c3 == 'Заявитель') && ($c93 && $c93 != '' && $c93 != $null))",
+        "description": "Экран s48; Компонент c93 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p299",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Номер",
+        "value": "$c93",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c93 && $c93 != '' && $c93 != $null))",
+        "description": "Экран s48; Компонент c93 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p300",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Номер",
+        "value": "$c93",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c93 && $c93 != '' && $c93 != $null))",
+        "description": "Экран s48; Компонент c93 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p301",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Номер",
+        "value": "$c93",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c93 && $c93 != '' && $c93 != $null))",
+        "description": "Экран s48; Компонент c93 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p302",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Дата выдачи",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c94))",
+        "condition": "#if(($c3 == 'Заявитель') && ($c94 && $c94 != '' && $c94 != $null))",
+        "description": "Экран s48; Компонент c94 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p303",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Дата выдачи",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c94))",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c94 && $c94 != '' && $c94 != $null))",
+        "description": "Экран s48; Компонент c94 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p304",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Дата выдачи",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c94))",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c94 && $c94 != '' && $c94 != $null))",
+        "description": "Экран s48; Компонент c94 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p305",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Дата выдачи",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c94))",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c94 && $c94 != '' && $c94 != $null))",
+        "description": "Экран s48; Компонент c94 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p306",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Кем выдан",
+        "value": "$c95",
+        "condition": "#if(($c3 == 'Заявитель') && ($c95 && $c95 != '' && $c95 != $null))",
+        "description": "Экран s48; Компонент c95 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p307",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена вашей семьи. Кем выдан",
+        "value": "$c95",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c95 && $c95 != '' && $c95 != $null))",
+        "description": "Экран s48; Компонент c95 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p308",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Кем выдан",
+        "value": "$c95",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c95 && $c95 != '' && $c95 != $null))",
+        "description": "Экран s48; Компонент c95 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p309",
+        "name": "Укажите реквизиты документа, удостоверяющего личность члена семьи получателя услуги. Кем выдан",
+        "value": "$c95",
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c95 && $c95 != '' && $c95 != $null))",
+        "description": "Экран s48; Компонент c95 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p153",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Фамилия",
+        "value": "$c139['storedValues']['lastName']",
+        "condition": "#if($c139['storedValues']['lastName'] && $c139['storedValues']['lastName'] != '' && $c139['storedValues']['lastName'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.lastName",
+        "processed": true
+      },
+      {
+        "id": "p154",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Имя",
+        "value": "$c139['storedValues']['firstName']",
+        "condition": "#if($c139['storedValues']['firstName'] && $c139['storedValues']['firstName'] != '' && $c139['storedValues']['firstName'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.firstName",
+        "processed": true
+      },
+      {
+        "id": "p155",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Отчество",
+        "value": "$c139['storedValues']['middleName']",
+        "condition": "#if($c139['storedValues']['middleName'] && $c139['storedValues']['middleName'] != '' && $c139['storedValues']['middleName'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.middleName",
+        "processed": true
+      },
+      {
+        "id": "p156",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Дата рождения",
+        "value": "$c139['storedValues']['birthDate']",
+        "condition": "#if($c139['storedValues']['birthDate'] && $c139['storedValues']['birthDate'] != '' && $c139['storedValues']['birthDate'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.birthDate",
+        "processed": true
+      },
+      {
+        "id": "p157",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. СНИЛС",
+        "value": "$c139['storedValues']['snils']",
+        "condition": "#if($c139['storedValues']['snils'] && $c139['storedValues']['snils'] != '' && $c139['storedValues']['snils'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.snils",
+        "processed": true
+      },
+      {
+        "id": "p158",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Серия свидетельства",
+        "value": "$c139['storedValues']['rfBirthCertificateSeries']",
+        "condition": "#if($c139['storedValues']['rfBirthCertificateSeries'] && $c139['storedValues']['rfBirthCertificateSeries'] != '' && $c139['storedValues']['rfBirthCertificateSeries'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.rfBirthCertificateSeries",
+        "processed": true
+      },
+      {
+        "id": "p159",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Номер свидетельства",
+        "value": "$c139['storedValues']['rfBirthCertificateNumber']",
+        "condition": "#if($c139['storedValues']['rfBirthCertificateNumber'] && $c139['storedValues']['rfBirthCertificateNumber'] != '' && $c139['storedValues']['rfBirthCertificateNumber'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.rfBirthCertificateNumber",
+        "processed": true
+      },
+      {
+        "id": "p160",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Дата выдачи свидетельства",
+        "value": "$c139['storedValues']['rfBirthCertificateIssueDate']",
+        "condition": "#if($c139['storedValues']['rfBirthCertificateIssueDate'] && $c139['storedValues']['rfBirthCertificateIssueDate'] != '' && $c139['storedValues']['rfBirthCertificateIssueDate'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.rfBirthCertificateIssueDate",
+        "processed": true
+      },
+      {
+        "id": "p161",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Кем выдано свидетельство",
+        "value": "$c139['storedValues']['rfBirthCertificateIssuedBy']",
+        "condition": "#if($c139['storedValues']['rfBirthCertificateIssuedBy'] && $c139['storedValues']['rfBirthCertificateIssuedBy'] != '' && $c139['storedValues']['rfBirthCertificateIssuedBy'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.rfBirthCertificateIssuedBy",
+        "processed": true
+      },
+      {
+        "id": "p162",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Актовая запись",
+        "value": "$c139['storedValues']['rfBirthCertificateActNumber']",
+        "condition": "#if($c139['storedValues']['rfBirthCertificateActNumber'] && $c139['storedValues']['rfBirthCertificateActNumber'] != '' && $c139['storedValues']['rfBirthCertificateActNumber'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.rfBirthCertificateActNumber",
+        "processed": true
+      },
+      {
+        "id": "p163",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Дата актовой записи",
+        "value": "$c139['storedValues']['actDate']",
+        "condition": "#if($c139['storedValues']['actDate'] && $c139['storedValues']['actDate'] != '' && $c139['storedValues']['actDate'] != $null)",
+        "description": "Экран s70; Поле данных ребенка c139.actDate",
+        "processed": true
+      },
+      {
+        "id": "p164",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Фамилия",
+        "value": "$c141['storedValues']['lastName']",
+        "condition": "#if($c141['storedValues']['lastName'] && $c141['storedValues']['lastName'] != '' && $c141['storedValues']['lastName'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.lastName",
+        "processed": true
+      },
+      {
+        "id": "p165",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Имя",
+        "value": "$c141['storedValues']['firstName']",
+        "condition": "#if($c141['storedValues']['firstName'] && $c141['storedValues']['firstName'] != '' && $c141['storedValues']['firstName'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.firstName",
+        "processed": true
+      },
+      {
+        "id": "p166",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Отчество",
+        "value": "$c141['storedValues']['middleName']",
+        "condition": "#if($c141['storedValues']['middleName'] && $c141['storedValues']['middleName'] != '' && $c141['storedValues']['middleName'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.middleName",
+        "processed": true
+      },
+      {
+        "id": "p167",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Дата рождения",
+        "value": "$c141['storedValues']['birthDate']",
+        "condition": "#if($c141['storedValues']['birthDate'] && $c141['storedValues']['birthDate'] != '' && $c141['storedValues']['birthDate'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.birthDate",
+        "processed": true
+      },
+      {
+        "id": "p168",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. СНИЛС",
+        "value": "$c141['storedValues']['snils']",
+        "condition": "#if($c141['storedValues']['snils'] && $c141['storedValues']['snils'] != '' && $c141['storedValues']['snils'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.snils",
+        "processed": true
+      },
+      {
+        "id": "p169",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Серия свидетельства",
+        "value": "$c141['storedValues']['rfBirthCertificateSeries']",
+        "condition": "#if($c141['storedValues']['rfBirthCertificateSeries'] && $c141['storedValues']['rfBirthCertificateSeries'] != '' && $c141['storedValues']['rfBirthCertificateSeries'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.rfBirthCertificateSeries",
+        "processed": true
+      },
+      {
+        "id": "p170",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Номер свидетельства",
+        "value": "$c141['storedValues']['rfBirthCertificateNumber']",
+        "condition": "#if($c141['storedValues']['rfBirthCertificateNumber'] && $c141['storedValues']['rfBirthCertificateNumber'] != '' && $c141['storedValues']['rfBirthCertificateNumber'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.rfBirthCertificateNumber",
+        "processed": true
+      },
+      {
+        "id": "p171",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Дата выдачи свидетельства",
+        "value": "$c141['storedValues']['rfBirthCertificateIssueDate']",
+        "condition": "#if($c141['storedValues']['rfBirthCertificateIssueDate'] && $c141['storedValues']['rfBirthCertificateIssueDate'] != '' && $c141['storedValues']['rfBirthCertificateIssueDate'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.rfBirthCertificateIssueDate",
+        "processed": true
+      },
+      {
+        "id": "p172",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Кем выдано свидетельство",
+        "value": "$c141['storedValues']['rfBirthCertificateIssuedBy']",
+        "condition": "#if($c141['storedValues']['rfBirthCertificateIssuedBy'] && $c141['storedValues']['rfBirthCertificateIssuedBy'] != '' && $c141['storedValues']['rfBirthCertificateIssuedBy'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.rfBirthCertificateIssuedBy",
+        "processed": true
+      },
+      {
+        "id": "p173",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Актовая запись",
+        "value": "$c141['storedValues']['rfBirthCertificateActNumber']",
+        "condition": "#if($c141['storedValues']['rfBirthCertificateActNumber'] && $c141['storedValues']['rfBirthCertificateActNumber'] != '' && $c141['storedValues']['rfBirthCertificateActNumber'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.rfBirthCertificateActNumber",
+        "processed": true
+      },
+      {
+        "id": "p174",
+        "name": "Проверьте данные ребёнка. Подтверждение данных ребенка. Дата актовой записи",
+        "value": "$c141['storedValues']['actDate']",
+        "condition": "#if($c141['storedValues']['actDate'] && $c141['storedValues']['actDate'] != '' && $c141['storedValues']['actDate'] != $null)",
+        "description": "Экран s71; Поле данных ребенка c141.actDate",
+        "processed": true
+      },
+      {
+        "id": "p175",
+        "name": "Каким органом зарегистрировано рождение ребёнка?",
+        "value": "Российским",
+        "condition": "#if($c143 && $c143 == '1')",
+        "description": "Экран s72; Ответ квиза c143",
+        "processed": true
+      },
+      {
+        "id": "p176",
+        "name": "Каким органом зарегистрировано рождение ребёнка?",
+        "value": "Иностранным",
+        "condition": "#if($c143 && $c143 == '2')",
+        "description": "Экран s72; Ответ квиза c143",
+        "processed": true
+      },
+      {
+        "id": "p177",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Да",
+        "condition": "#if($c148 && $c148 == '1')",
+        "description": "Экран s75; Ответ квиза c148",
+        "processed": true
+      },
+      {
+        "id": "p178",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Нет",
+        "condition": "#if($c148 && $c148 == '2')",
+        "description": "Экран s75; Ответ квиза c148",
+        "processed": true
+      },
+      {
+        "id": "p179",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Серия",
+        "value": "$c149['series']",
+        "condition": "#if($c149['series'] && $c149['series'] != '' && $c149['series'] != $null)",
+        "description": "Экран s76; Поле документа c149.series",
+        "processed": true
+      },
+      {
+        "id": "p180",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Номер",
+        "value": "$c149['number']",
+        "condition": "#if($c149['number'] && $c149['number'] != '' && $c149['number'] != $null)",
+        "description": "Экран s76; Поле документа c149.number",
+        "processed": true
+      },
+      {
+        "id": "p181",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Дата выдачи",
+        "value": "$c149['date']",
+        "condition": "#if($c149['date'] && $c149['date'] != '' && $c149['date'] != $null)",
+        "description": "Экран s76; Поле документа c149.date",
+        "processed": true
+      },
+      {
+        "id": "p182",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Кем выдано",
+        "value": "$c149['emitter']",
+        "condition": "#if($c149['emitter'] && $c149['emitter'] != '' && $c149['emitter'] != $null)",
+        "description": "Экран s76; Поле документа c149.emitter",
+        "processed": true
+      },
+      {
+        "id": "p183",
+        "name": "У ребёнка уже есть паспорт?",
+        "value": "Да",
+        "condition": "#if($c151 && $c151 == '1')",
+        "description": "Экран s77; Ответ квиза c151",
+        "processed": true
+      },
+      {
+        "id": "p184",
+        "name": "У ребёнка уже есть паспорт?",
+        "value": "Нет",
+        "condition": "#if($c151 && $c151 == '2')",
+        "description": "Экран s77; Ответ квиза c151",
+        "processed": true
+      },
+      {
+        "id": "p185",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Серия",
+        "value": "$c153['series']",
+        "condition": "#if($c153['series'] && $c153['series'] != '' && $c153['series'] != $null)",
+        "description": "Экран s78; Поле документа c153.series",
+        "processed": true
+      },
+      {
+        "id": "p186",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Номер",
+        "value": "$c153['number']",
+        "condition": "#if($c153['number'] && $c153['number'] != '' && $c153['number'] != $null)",
+        "description": "Экран s78; Поле документа c153.number",
+        "processed": true
+      },
+      {
+        "id": "p187",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Дата выдачи",
+        "value": "$c153['date']",
+        "condition": "#if($c153['date'] && $c153['date'] != '' && $c153['date'] != $null)",
+        "description": "Экран s78; Поле документа c153.date",
+        "processed": true
+      },
+      {
+        "id": "p188",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Кем выдан",
+        "value": "$c153['emitter']",
+        "condition": "#if($c153['emitter'] && $c153['emitter'] != '' && $c153['emitter'] != $null)",
+        "description": "Экран s78; Поле документа c153.emitter",
+        "processed": true
+      },
+      {
+        "id": "p189",
+        "name": "Укажите реквизиты паспорта РФ ребёнка. Паспорт РФ. Код подразделения",
+        "value": "$c153['issueId']",
+        "condition": "#if($c153['issueId'] && $c153['issueId'] != '' && $c153['issueId'] != $null)",
+        "description": "Экран s78; Поле документа c153.issueId",
+        "processed": true
+      },
+      {
+        "id": "p190",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Дата",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c159))",
+        "condition": "#if($c159 && $c159 != '' && $c159 != $null)",
+        "description": "Экран s80; Компонент c159 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p191",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Номер",
+        "value": "$c68",
+        "condition": "#if($c68 && $c68 != '' && $c68 != $null)",
+        "description": "Экран s80; Компонент c68 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p192",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Кем зарегистрирована запись",
+        "value": "$c160['text']",
+        "condition": "#if($c160 && $c160 != '' && $c160 != $null)",
+        "description": "Экран s80; Компонент c160 (Lookup)",
+        "processed": true
+      },
+      {
+        "id": "p193",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Серия",
+        "value": "$c163['series']",
+        "condition": "#if($c163['series'] && $c163['series'] != '' && $c163['series'] != $null)",
+        "description": "Экран s81; Поле документа c163.series",
+        "processed": true
+      },
+      {
+        "id": "p194",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Номер",
+        "value": "$c163['number']",
+        "condition": "#if($c163['number'] && $c163['number'] != '' && $c163['number'] != $null)",
+        "description": "Экран s81; Поле документа c163.number",
+        "processed": true
+      },
+      {
+        "id": "p195",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Дата выдачи",
+        "value": "$c163['date']",
+        "condition": "#if($c163['date'] && $c163['date'] != '' && $c163['date'] != $null)",
+        "description": "Экран s81; Поле документа c163.date",
+        "processed": true
+      },
+      {
+        "id": "p196",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Кем выдано",
+        "value": "$c163['emitter']",
+        "condition": "#if($c163['emitter'] && $c163['emitter'] != '' && $c163['emitter'] != $null)",
+        "description": "Экран s81; Поле документа c163.emitter",
+        "processed": true
+      },
+      {
+        "id": "p197",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Дата",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c167))",
+        "condition": "#if($c167 && $c167 != '' && $c167 != $null)",
+        "description": "Экран s83; Компонент c167 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p198",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Номер",
+        "value": "$c169",
+        "condition": "#if($c169 && $c169 != '' && $c169 != $null)",
+        "description": "Экран s83; Компонент c169 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p199",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка. Кем зарегистрирована запись",
+        "value": "$c170['text']",
+        "condition": "#if($c170 && $c170 != '' && $c170 != $null)",
+        "description": "Экран s83; Компонент c170 (Lookup)",
+        "processed": true
+      },
+      {
+        "id": "p201",
+        "name": "Укажите данные ребёнка получателя услуги. Фамилия",
+        "value": "$c75",
+        "condition": "#if($c75 && $c75 != '' && $c75 != $null)",
+        "description": "Экран s58; Компонент c75 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p202",
+        "name": "Укажите данные ребёнка получателя услуги. Имя",
+        "value": "$c76",
+        "condition": "#if($c76 && $c76 != '' && $c76 != $null)",
+        "description": "Экран s58; Компонент c76 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p203",
+        "name": "Укажите данные ребёнка получателя услуги. Отчество",
+        "value": "$c77",
+        "condition": "#if($c77 && $c77 != '' && $c77 != $null)",
+        "description": "Экран s58; Компонент c77 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p204",
+        "name": "Укажите данные ребёнка получателя услуги. Дата рождения",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c79))",
+        "condition": "#if($c79 && $c79 != '' && $c79 != $null)",
+        "description": "Экран s58; Компонент c79 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p205",
+        "name": "Укажите данные ребёнка получателя услуги. СНИЛС",
+        "value": "$c81",
+        "condition": "#if($c81 && $c81 != '' && $c81 != $null)",
+        "description": "Экран s58; Компонент c81 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p206",
+        "name": "Укажите данные ребёнка получателя услуги. Пол",
+        "value": "$c82",
+        "condition": "#if($c82 && $c82 != '' && $c82 != $null)",
+        "description": "Экран s58; Компонент c82 (RadioInput)",
+        "processed": true
+      },
+      {
+        "id": "p207",
+        "name": "Каким органом зарегистрировано рождение ребёнка получателя услуги?",
+        "value": "Российским",
+        "condition": "#if($c83 && $c83 == '1')",
+        "description": "Экран s59; Ответ квиза c83",
+        "processed": true
+      },
+      {
+        "id": "p208",
+        "name": "Каким органом зарегистрировано рождение ребёнка получателя услуги?",
+        "value": "Иностранным",
+        "condition": "#if($c83 && $c83 == '2')",
+        "description": "Экран s59; Ответ квиза c83",
+        "processed": true
+      },
+      {
+        "id": "p209",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Серия",
+        "value": "$c85['series']",
+        "condition": "#if($c85['series'] && $c85['series'] != '' && $c85['series'] != $null)",
+        "description": "Экран s60; Поле документа c85.series",
+        "processed": true
+      },
+      {
+        "id": "p210",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Номер",
+        "value": "$c85['number']",
+        "condition": "#if($c85['number'] && $c85['number'] != '' && $c85['number'] != $null)",
+        "description": "Экран s60; Поле документа c85.number",
+        "processed": true
+      },
+      {
+        "id": "p211",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Дата выдачи",
+        "value": "$c85['date']",
+        "condition": "#if($c85['date'] && $c85['date'] != '' && $c85['date'] != $null)",
+        "description": "Экран s60; Поле документа c85.date",
+        "processed": true
+      },
+      {
+        "id": "p212",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка. Свидетельство о рождении. Кем выдано",
+        "value": "$c85['emitter']",
+        "condition": "#if($c85['emitter'] && $c85['emitter'] != '' && $c85['emitter'] != $null)",
+        "description": "Экран s60; Поле документа c85.emitter",
+        "processed": true
+      },
+      {
+        "id": "p213",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Да",
+        "condition": "#if($c86 && $c86 == '1')",
+        "description": "Экран s61; Ответ квиза c86",
+        "processed": true
+      },
+      {
+        "id": "p214",
+        "name": "При регистрации рождения получали бумажное свидетельство?",
+        "value": "Нет",
+        "condition": "#if($c86 && $c86 == '2')",
+        "description": "Экран s61; Ответ квиза c86",
+        "processed": true
+      },
+      {
+        "id": "p215",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка получателя услуги. Свидетельство о рождении. Серия",
+        "value": "$c88['series']",
+        "condition": "#if($c88['series'] && $c88['series'] != '' && $c88['series'] != $null)",
+        "description": "Экран s62; Поле документа c88.series",
+        "processed": true
+      },
+      {
+        "id": "p216",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка получателя услуги. Свидетельство о рождении. Номер",
+        "value": "$c88['number']",
+        "condition": "#if($c88['number'] && $c88['number'] != '' && $c88['number'] != $null)",
+        "description": "Экран s62; Поле документа c88.number",
+        "processed": true
+      },
+      {
+        "id": "p217",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка получателя услуги. Свидетельство о рождении. Дата выдачи",
+        "value": "$c88['date']",
+        "condition": "#if($c88['date'] && $c88['date'] != '' && $c88['date'] != $null)",
+        "description": "Экран s62; Поле документа c88.date",
+        "processed": true
+      },
+      {
+        "id": "p218",
+        "name": "Укажите реквизиты свидетельства о рождении ребёнка получателя услуги. Свидетельство о рождении. Кем выдано",
+        "value": "$c88['emitter']",
+        "condition": "#if($c88['emitter'] && $c88['emitter'] != '' && $c88['emitter'] != $null)",
+        "description": "Экран s62; Поле документа c88.emitter",
+        "processed": true
+      },
+      {
+        "id": "p219",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка получателя услуги. Дата",
+        "value": "$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',$c108))",
+        "condition": "#if($c108 && $c108 != '' && $c108 != $null)",
+        "description": "Экран s63; Компонент c108 (DateInput)",
+        "processed": true
+      },
+      {
+        "id": "p220",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка получателя услуги. Номер",
+        "value": "$c109",
+        "condition": "#if($c109 && $c109 != '' && $c109 != $null)",
+        "description": "Экран s63; Компонент c109 (StringInput)",
+        "processed": true
+      },
+      {
+        "id": "p221",
+        "name": "Укажите реквизиты записи акта о рождении ребёнка получателя услуги. Кем зарегистрирована запись",
+        "value": "$c110['text']",
+        "condition": "#if($c110 && $c110 != '' && $c110 != $null)",
+        "description": "Экран s63; Компонент c110 (Lookup)",
+        "processed": true
+      },
+      {
+        "id": "p222",
+        "name": "У ребёнка получателя услуги уже есть паспорт?",
+        "value": "Да",
+        "condition": "#if($c112 && $c112 == '1')",
+        "description": "Экран s65; Ответ квиза c112",
+        "processed": true
+      },
+      {
+        "id": "p223",
+        "name": "У ребёнка получателя услуги уже есть паспорт?",
+        "value": "Нет",
+        "condition": "#if($c112 && $c112 == '2')",
+        "description": "Экран s65; Ответ квиза c112",
+        "processed": true
+      },
+      {
+        "id": "p224",
+        "name": "Укажите реквизиты паспорта РФ ребёнка получателя услуги. Паспорт РФ. Серия",
+        "value": "$c114['series']",
+        "condition": "#if($c114['series'] && $c114['series'] != '' && $c114['series'] != $null)",
+        "description": "Экран s66; Поле документа c114.series",
+        "processed": true
+      },
+      {
+        "id": "p225",
+        "name": "Укажите реквизиты паспорта РФ ребёнка получателя услуги. Паспорт РФ. Номер",
+        "value": "$c114['number']",
+        "condition": "#if($c114['number'] && $c114['number'] != '' && $c114['number'] != $null)",
+        "description": "Экран s66; Поле документа c114.number",
+        "processed": true
+      },
+      {
+        "id": "p226",
+        "name": "Укажите реквизиты паспорта РФ ребёнка получателя услуги. Паспорт РФ. Дата выдачи",
+        "value": "$c114['date']",
+        "condition": "#if($c114['date'] && $c114['date'] != '' && $c114['date'] != $null)",
+        "description": "Экран s66; Поле документа c114.date",
+        "processed": true
+      },
+      {
+        "id": "p227",
+        "name": "Укажите реквизиты паспорта РФ ребёнка получателя услуги. Паспорт РФ. Кем выдан",
+        "value": "$c114['emitter']",
+        "condition": "#if($c114['emitter'] && $c114['emitter'] != '' && $c114['emitter'] != $null)",
+        "description": "Экран s66; Поле документа c114.emitter",
+        "processed": true
+      },
+      {
+        "id": "p228",
+        "name": "Укажите реквизиты паспорта РФ ребёнка получателя услуги. Паспорт РФ. Код подразделения",
+        "value": "$c114['issueId']",
+        "condition": "#if($c114['issueId'] && $c114['issueId'] != '' && $c114['issueId'] != $null)",
+        "description": "Экран s66; Поле документа c114.issueId",
+        "processed": true
+      },
+      {
+        "id": "p229",
+        "name": "Подопечный является совершеннолетним?",
+        "value": "Да",
+        "condition": "#if($c154 && $c154 == 'Да')",
+        "description": "Экран s82; Ответ квиза c154",
+        "processed": true
+      },
+      {
+        "id": "p230",
+        "name": "Подопечный является совершеннолетним?",
+        "value": "Нет",
+        "condition": "#if($c154 && $c154 == 'Нет')",
+        "description": "Экран s82; Ответ квиза c154",
+        "processed": true
+      },
+      {
+        "id": "p231",
+        "name": "Укажите сведения, запрошенные ведомством. Сведения",
+        "value": "$c155",
+        "condition": "#if($c155 && $c155 != '' && $c155 != $null)",
+        "description": "Экран s84; Компонент c155 (TextArea)",
+        "processed": true
+      },
+      {
+        "id": "p233",
+        "name": "Что вам нужно предоставить?",
+        "value": "Сведения и документы",
+        "condition": "#if($c171 && $c171 == '1')",
+        "description": "Экран s86; Ответ квиза c171",
+        "processed": true
+      },
+      {
+        "id": "p234",
+        "name": "Что вам нужно предоставить?",
+        "value": "Документы",
+        "condition": "#if($c171 && $c171 == '2')",
+        "description": "Экран s86; Ответ квиза c171",
+        "processed": true
+      },
+      {
+        "id": "p235",
+        "name": "Что вам нужно предоставить?",
+        "value": "Сведения",
+        "condition": "#if($c171 && $c171 == '3')",
+        "description": "Экран s86; Ответ квиза c171",
+        "processed": true
+      }
+    ],
+    "paramSets": [
+      {
+        "id": "set_applicant_1",
+        "name": "Applicant",
+        "value": "Сведения о заявителе",
+        "params": [
+          {
+            "id": "p310",
+            "name": "Фамилия",
+            "value": "$c8['storedValues']['lastName']",
+            "condition": "#if($c8['storedValues']['lastName'] && $c8['storedValues']['lastName'] != '' && $c8['storedValues']['lastName'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.lastName",
+            "processed": true
+          },
+          {
+            "id": "p311",
+            "name": "Имя",
+            "value": "$c8['storedValues']['firstName']",
+            "condition": "#if($c8['storedValues']['firstName'] && $c8['storedValues']['firstName'] != '' && $c8['storedValues']['firstName'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.firstName",
+            "processed": true
+          },
+          {
+            "id": "p312",
+            "name": "Отчество",
+            "value": "$c8['storedValues']['middleName']",
+            "condition": "#if($c8['storedValues']['middleName'] && $c8['storedValues']['middleName'] != '' && $c8['storedValues']['middleName'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.middleName",
+            "processed": true
+          },
+          {
+            "id": "p313",
+            "name": "Дата рождения",
+            "value": "$c8['storedValues']['birthDate']",
+            "condition": "#if($c8['storedValues']['birthDate'] && $c8['storedValues']['birthDate'] != '' && $c8['storedValues']['birthDate'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.birthDate",
+            "processed": true
+          },
+          {
+            "id": "p314",
+            "name": "СНИЛС",
+            "value": "$c8['storedValues']['snils']",
+            "condition": "#if($c8['storedValues']['snils'] && $c8['storedValues']['snils'] != '' && $c8['storedValues']['snils'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.snils",
+            "processed": true
+          },
+          {
+            "id": "p315",
+            "name": "Серия паспорта",
+            "value": "$c8['storedValues']['rfPasportSeries']",
+            "condition": "#if($c8['storedValues']['rfPasportSeries'] && $c8['storedValues']['rfPasportSeries'] != '' && $c8['storedValues']['rfPasportSeries'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.rfPasportSeries",
+            "processed": true
+          },
+          {
+            "id": "p316",
+            "name": "Номер паспорта",
+            "value": "$c8['storedValues']['rfPasportNumber']",
+            "condition": "#if($c8['storedValues']['rfPasportNumber'] && $c8['storedValues']['rfPasportNumber'] != '' && $c8['storedValues']['rfPasportNumber'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.rfPasportNumber",
+            "processed": true
+          },
+          {
+            "id": "p317",
+            "name": "Дата выдачи паспорта",
+            "value": "$c8['storedValues']['rfPasportIssueDate']",
+            "condition": "#if($c8['storedValues']['rfPasportIssueDate'] && $c8['storedValues']['rfPasportIssueDate'] != '' && $c8['storedValues']['rfPasportIssueDate'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.rfPasportIssueDate",
+            "processed": true
+          },
+          {
+            "id": "p318",
+            "name": "Кем выдан паспорт",
+            "value": "$c8['storedValues']['rfPasportIssuedBy']",
+            "condition": "#if($c8['storedValues']['rfPasportIssuedBy'] && $c8['storedValues']['rfPasportIssuedBy'] != '' && $c8['storedValues']['rfPasportIssuedBy'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.rfPasportIssuedBy",
+            "processed": true
+          },
+          {
+            "id": "p319",
+            "name": "Код подразделения",
+            "value": "$c8['storedValues']['rfPasportIssuedByIdFormatted']",
+            "condition": "#if($c8['storedValues']['rfPasportIssuedByIdFormatted'] && $c8['storedValues']['rfPasportIssuedByIdFormatted'] != '' && $c8['storedValues']['rfPasportIssuedByIdFormatted'] != $null)",
+            "description": "Экран s7; Поле персональных данных c8.rfPasportIssuedByIdFormatted",
+            "processed": true
+          },
+          {
+            "id": "p320",
+            "name": "Проверьте ваш телефон. Номер телефона",
+            "value": "$c9",
+            "condition": "#if($c9 && $c9 != '' && $c9 != $null)",
+            "description": "Экран s8; Компонент c9 (ConfirmContact)",
+            "processed": true
+          },
+          {
+            "id": "p321",
+            "name": "Проверьте вашу электронную почту. Электронная почта",
+            "value": "$c10",
+            "condition": "#if($c10 && $c10 != '' && $c10 != $null)",
+            "description": "Экран s9; Компонент c10 (ConfirmContact)",
+            "processed": true
+          },
+          {
+            "id": "p322",
+            "name": "Проверьте адрес постоянной регистрации. c12 Адрес регистрации",
+            "value": "$c12['fullAddress']",
+            "condition": "#if($c12['fullAddress'] && $c12['fullAddress'] != '' && $c12['fullAddress'] != $null)",
+            "description": "Экран s11; Компонент c12 (ConfirmAddress)",
+            "processed": true
+          },
+          {
+            "id": "p323",
+            "name": "Проверьте адрес временной регистрации. c13 Адрес временной регистрации заявителя",
+            "value": "$c13['fullAddress']",
+            "condition": "#if($c13['fullAddress'] && $c13['fullAddress'] != '' && $c13['fullAddress'] != $null)",
+            "description": "Экран s12; Компонент c13 (ConfirmAddress)",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c3 && $c3 == 'Заявитель')",
+        "loop": null
+      },
+      {
+        "id": "set1",
+        "name": "doc1",
+        "value": "c47 - Загрузите доверенность",
+        "params": [
+          {
+            "id": "p41",
+            "name": "Наименование файла",
+            "value": "$fi['fileName']",
+            "condition": null,
+            "description": "Файл из загрузчика",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c47 && $c47 != '')",
+        "loop": "#foreach($dev in $c47['uploads'])\n#foreach($fi in $dev['value'])"
+      },
+      {
+        "id": "set2",
+        "name": "doc2",
+        "value": "c49 - Загрузите документ, подтверждающий устранения обстоятельств, повлекших приостановление ежемесячной компенсации",
+        "params": [
+          {
+            "id": "p42",
+            "name": "Наименование файла",
+            "value": "$fi['fileName']",
+            "condition": null,
+            "description": "Файл из загрузчика",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c49 && $c49 != '')",
+        "loop": "#foreach($dev in $c49['uploads'])\n#foreach($fi in $dev['value'])"
+      },
+      {
+        "id": "set3",
+        "name": "doc3",
+        "value": "c31 - Загрузите доверенность",
+        "params": [
+          {
+            "id": "p51",
+            "name": "Наименование файла",
+            "value": "$fi['fileName']",
+            "condition": null,
+            "description": "Файл из загрузчика",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c31 && $c31 != '')",
+        "loop": "#foreach($dev in $c31['uploads'])\n#foreach($fi in $dev['value'])"
+      },
+      {
+        "id": "set_repeat_s46_4",
+        "name": "Var2",
+        "value": "Укажите данные членов семьи, проживающих с вами",
+        "params": [
+          {
+            "id": "p82",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Паспорт РФ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Паспорт РФ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p83",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Иной документ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Иной документ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p84",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Да",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Да')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p85",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Нет",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Нет')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p86",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Да",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Да')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          },
+          {
+            "id": "p87",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Нет",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Нет')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          }
+        ],
+        "condition": "#if(($c3 == 'Заявитель') && ($c97 && $c97 != '' && $c97 != $null))",
+        "loop": "#foreach($var1 in $c97)"
+      },
+      {
+        "id": "set_repeat_s46_5",
+        "name": "Var2",
+        "value": "Укажите данные членов семьи, проживающих с вами",
+        "params": [
+          {
+            "id": "p88",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Паспорт РФ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Паспорт РФ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p89",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Иной документ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Иной документ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p90",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Да",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Да')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p91",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Нет",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Нет')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p92",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Да",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Да')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          },
+          {
+            "id": "p93",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Нет",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Нет')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          }
+        ],
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '1') && ($c97 && $c97 != '' && $c97 != $null))",
+        "loop": "#foreach($var1 in $c97)"
+      },
+      {
+        "id": "set_repeat_s46_6",
+        "name": "Var2",
+        "value": "Укажите данные членов семьи, проживающих с вами",
+        "params": [
+          {
+            "id": "p94",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Паспорт РФ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Паспорт РФ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p95",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Иной документ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Иной документ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p96",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Да",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Да')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p97",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Нет",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Нет')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p98",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Да",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Да')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          },
+          {
+            "id": "p99",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Нет",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Нет')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          }
+        ],
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '2') && ($c97 && $c97 != '' && $c97 != $null))",
+        "loop": "#foreach($var1 in $c97)"
+      },
+      {
+        "id": "set_repeat_s46_7",
+        "name": "Var2",
+        "value": "Укажите данные членов семьи, проживающих с получателем услуги",
+        "params": [
+          {
+            "id": "p100",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Паспорт РФ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Паспорт РФ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p101",
+            "name": "Какой документ хотите указать для подтверждения личности члена вашей семьи?",
+            "value": "Иной документ",
+            "condition": "#if($var1['c90'] && $var1['c90'] == 'Иной документ')",
+            "description": "Repeatable screen s49; quiz answer c90",
+            "processed": true
+          },
+          {
+            "id": "p102",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Да",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Да')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p103",
+            "name": "У члена семьи уже есть паспорт?",
+            "value": "Нет",
+            "condition": "#if($var1['c135'] && $var1['c135'] == 'Нет')",
+            "description": "Repeatable screen s57; quiz answer c135",
+            "processed": true
+          },
+          {
+            "id": "p104",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Да",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Да')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          },
+          {
+            "id": "p105",
+            "name": "При регистрации рождения получали бумажное свидетельство?",
+            "value": "Нет",
+            "condition": "#if($var1['c124'] && $var1['c124'] == 'Нет')",
+            "description": "Repeatable screen s54; quiz answer c124",
+            "processed": true
+          }
+        ],
+        "condition": "#if(($c3 == 'Представитель' && $c57 == '3') && ($c97 && $c97 != '' && $c97 != $null))",
+        "loop": "#foreach($var1 in $c97)"
+      },
+      {
+        "id": "set_repeat_2",
+        "name": "Child",
+        "value": "Сведения о детях",
+        "params": [
+          {
+            "id": "p129",
+            "name": "Подтверждение данных ребенка. Фамилия",
+            "value": "$child['c139']['storedValues']['lastName']",
+            "condition": "#if($child['c139']['storedValues']['lastName'] && $child['c139']['storedValues']['lastName'] != '' && $child['c139']['storedValues']['lastName'] != $null)",
+            "description": "Repeatable child data s70; c139.lastName",
+            "processed": true
+          },
+          {
+            "id": "p130",
+            "name": "Подтверждение данных ребенка. Имя",
+            "value": "$child['c139']['storedValues']['firstName']",
+            "condition": "#if($child['c139']['storedValues']['firstName'] && $child['c139']['storedValues']['firstName'] != '' && $child['c139']['storedValues']['firstName'] != $null)",
+            "description": "Repeatable child data s70; c139.firstName",
+            "processed": true
+          },
+          {
+            "id": "p131",
+            "name": "Подтверждение данных ребенка. Отчество",
+            "value": "$child['c139']['storedValues']['middleName']",
+            "condition": "#if($child['c139']['storedValues']['middleName'] && $child['c139']['storedValues']['middleName'] != '' && $child['c139']['storedValues']['middleName'] != $null)",
+            "description": "Repeatable child data s70; c139.middleName",
+            "processed": true
+          },
+          {
+            "id": "p132",
+            "name": "Подтверждение данных ребенка. Дата рождения",
+            "value": "$child['c139']['storedValues']['birthDate']",
+            "condition": "#if($child['c139']['storedValues']['birthDate'] && $child['c139']['storedValues']['birthDate'] != '' && $child['c139']['storedValues']['birthDate'] != $null)",
+            "description": "Repeatable child data s70; c139.birthDate",
+            "processed": true
+          },
+          {
+            "id": "p133",
+            "name": "Подтверждение данных ребенка. СНИЛС",
+            "value": "$child['c139']['storedValues']['snils']",
+            "condition": "#if($child['c139']['storedValues']['snils'] && $child['c139']['storedValues']['snils'] != '' && $child['c139']['storedValues']['snils'] != $null)",
+            "description": "Repeatable child data s70; c139.snils",
+            "processed": true
+          },
+          {
+            "id": "p134",
+            "name": "Подтверждение данных ребенка. Серия свидетельства",
+            "value": "$child['c139']['storedValues']['rfBirthCertificateSeries']",
+            "condition": "#if($child['c139']['storedValues']['rfBirthCertificateSeries'] && $child['c139']['storedValues']['rfBirthCertificateSeries'] != '' && $child['c139']['storedValues']['rfBirthCertificateSeries'] != $null)",
+            "description": "Repeatable child data s70; c139.rfBirthCertificateSeries",
+            "processed": true
+          },
+          {
+            "id": "p135",
+            "name": "Подтверждение данных ребенка. Номер свидетельства",
+            "value": "$child['c139']['storedValues']['rfBirthCertificateNumber']",
+            "condition": "#if($child['c139']['storedValues']['rfBirthCertificateNumber'] && $child['c139']['storedValues']['rfBirthCertificateNumber'] != '' && $child['c139']['storedValues']['rfBirthCertificateNumber'] != $null)",
+            "description": "Repeatable child data s70; c139.rfBirthCertificateNumber",
+            "processed": true
+          },
+          {
+            "id": "p136",
+            "name": "Подтверждение данных ребенка. Дата выдачи свидетельства",
+            "value": "$child['c139']['storedValues']['rfBirthCertificateIssueDate']",
+            "condition": "#if($child['c139']['storedValues']['rfBirthCertificateIssueDate'] && $child['c139']['storedValues']['rfBirthCertificateIssueDate'] != '' && $child['c139']['storedValues']['rfBirthCertificateIssueDate'] != $null)",
+            "description": "Repeatable child data s70; c139.rfBirthCertificateIssueDate",
+            "processed": true
+          },
+          {
+            "id": "p137",
+            "name": "Подтверждение данных ребенка. Кем выдано свидетельство",
+            "value": "$child['c139']['storedValues']['rfBirthCertificateIssuedBy']",
+            "condition": "#if($child['c139']['storedValues']['rfBirthCertificateIssuedBy'] && $child['c139']['storedValues']['rfBirthCertificateIssuedBy'] != '' && $child['c139']['storedValues']['rfBirthCertificateIssuedBy'] != $null)",
+            "description": "Repeatable child data s70; c139.rfBirthCertificateIssuedBy",
+            "processed": true
+          },
+          {
+            "id": "p138",
+            "name": "Подтверждение данных ребенка. Актовая запись",
+            "value": "$child['c139']['storedValues']['rfBirthCertificateActNumber']",
+            "condition": "#if($child['c139']['storedValues']['rfBirthCertificateActNumber'] && $child['c139']['storedValues']['rfBirthCertificateActNumber'] != '' && $child['c139']['storedValues']['rfBirthCertificateActNumber'] != $null)",
+            "description": "Repeatable child data s70; c139.rfBirthCertificateActNumber",
+            "processed": true
+          },
+          {
+            "id": "p139",
+            "name": "Подтверждение данных ребенка. Дата актовой записи",
+            "value": "$child['c139']['storedValues']['actDate']",
+            "condition": "#if($child['c139']['storedValues']['actDate'] && $child['c139']['storedValues']['actDate'] != '' && $child['c139']['storedValues']['actDate'] != $null)",
+            "description": "Repeatable child data s70; c139.actDate",
+            "processed": true
+          },
+          {
+            "id": "p140",
+            "name": "Подтверждение данных ребенка. Фамилия",
+            "value": "$child['c141']['storedValues']['lastName']",
+            "condition": "#if($child['c141']['storedValues']['lastName'] && $child['c141']['storedValues']['lastName'] != '' && $child['c141']['storedValues']['lastName'] != $null)",
+            "description": "Repeatable child data s71; c141.lastName",
+            "processed": true
+          },
+          {
+            "id": "p141",
+            "name": "Подтверждение данных ребенка. Имя",
+            "value": "$child['c141']['storedValues']['firstName']",
+            "condition": "#if($child['c141']['storedValues']['firstName'] && $child['c141']['storedValues']['firstName'] != '' && $child['c141']['storedValues']['firstName'] != $null)",
+            "description": "Repeatable child data s71; c141.firstName",
+            "processed": true
+          },
+          {
+            "id": "p142",
+            "name": "Подтверждение данных ребенка. Отчество",
+            "value": "$child['c141']['storedValues']['middleName']",
+            "condition": "#if($child['c141']['storedValues']['middleName'] && $child['c141']['storedValues']['middleName'] != '' && $child['c141']['storedValues']['middleName'] != $null)",
+            "description": "Repeatable child data s71; c141.middleName",
+            "processed": true
+          },
+          {
+            "id": "p143",
+            "name": "Подтверждение данных ребенка. Дата рождения",
+            "value": "$child['c141']['storedValues']['birthDate']",
+            "condition": "#if($child['c141']['storedValues']['birthDate'] && $child['c141']['storedValues']['birthDate'] != '' && $child['c141']['storedValues']['birthDate'] != $null)",
+            "description": "Repeatable child data s71; c141.birthDate",
+            "processed": true
+          },
+          {
+            "id": "p144",
+            "name": "Подтверждение данных ребенка. СНИЛС",
+            "value": "$child['c141']['storedValues']['snils']",
+            "condition": "#if($child['c141']['storedValues']['snils'] && $child['c141']['storedValues']['snils'] != '' && $child['c141']['storedValues']['snils'] != $null)",
+            "description": "Repeatable child data s71; c141.snils",
+            "processed": true
+          },
+          {
+            "id": "p145",
+            "name": "Подтверждение данных ребенка. Серия свидетельства",
+            "value": "$child['c141']['storedValues']['rfBirthCertificateSeries']",
+            "condition": "#if($child['c141']['storedValues']['rfBirthCertificateSeries'] && $child['c141']['storedValues']['rfBirthCertificateSeries'] != '' && $child['c141']['storedValues']['rfBirthCertificateSeries'] != $null)",
+            "description": "Repeatable child data s71; c141.rfBirthCertificateSeries",
+            "processed": true
+          },
+          {
+            "id": "p146",
+            "name": "Подтверждение данных ребенка. Номер свидетельства",
+            "value": "$child['c141']['storedValues']['rfBirthCertificateNumber']",
+            "condition": "#if($child['c141']['storedValues']['rfBirthCertificateNumber'] && $child['c141']['storedValues']['rfBirthCertificateNumber'] != '' && $child['c141']['storedValues']['rfBirthCertificateNumber'] != $null)",
+            "description": "Repeatable child data s71; c141.rfBirthCertificateNumber",
+            "processed": true
+          },
+          {
+            "id": "p147",
+            "name": "Подтверждение данных ребенка. Дата выдачи свидетельства",
+            "value": "$child['c141']['storedValues']['rfBirthCertificateIssueDate']",
+            "condition": "#if($child['c141']['storedValues']['rfBirthCertificateIssueDate'] && $child['c141']['storedValues']['rfBirthCertificateIssueDate'] != '' && $child['c141']['storedValues']['rfBirthCertificateIssueDate'] != $null)",
+            "description": "Repeatable child data s71; c141.rfBirthCertificateIssueDate",
+            "processed": true
+          },
+          {
+            "id": "p148",
+            "name": "Подтверждение данных ребенка. Кем выдано свидетельство",
+            "value": "$child['c141']['storedValues']['rfBirthCertificateIssuedBy']",
+            "condition": "#if($child['c141']['storedValues']['rfBirthCertificateIssuedBy'] && $child['c141']['storedValues']['rfBirthCertificateIssuedBy'] != '' && $child['c141']['storedValues']['rfBirthCertificateIssuedBy'] != $null)",
+            "description": "Repeatable child data s71; c141.rfBirthCertificateIssuedBy",
+            "processed": true
+          },
+          {
+            "id": "p149",
+            "name": "Подтверждение данных ребенка. Актовая запись",
+            "value": "$child['c141']['storedValues']['rfBirthCertificateActNumber']",
+            "condition": "#if($child['c141']['storedValues']['rfBirthCertificateActNumber'] && $child['c141']['storedValues']['rfBirthCertificateActNumber'] != '' && $child['c141']['storedValues']['rfBirthCertificateActNumber'] != $null)",
+            "description": "Repeatable child data s71; c141.rfBirthCertificateActNumber",
+            "processed": true
+          },
+          {
+            "id": "p150",
+            "name": "Подтверждение данных ребенка. Дата актовой записи",
+            "value": "$child['c141']['storedValues']['actDate']",
+            "condition": "#if($child['c141']['storedValues']['actDate'] && $child['c141']['storedValues']['actDate'] != '' && $child['c141']['storedValues']['actDate'] != $null)",
+            "description": "Repeatable child data s71; c141.actDate",
+            "processed": true
+          },
+          {
+            "id": "p151",
+            "name": "Каким органом зарегистрировано рождение ребёнка?",
+            "value": "Российским",
+            "condition": "#if($child['c143'] && $child['c143'] == '1')",
+            "description": "Repeatable screen s72; quiz answer c143",
+            "processed": true
+          },
+          {
+            "id": "p152",
+            "name": "Каким органом зарегистрировано рождение ребёнка?",
+            "value": "Иностранным",
+            "condition": "#if($child['c143'] && $child['c143'] == '2')",
+            "description": "Repeatable screen s72; quiz answer c143",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c115 && $c115 != '' && $c115 != $null)",
+        "loop": "#foreach($child in $c115)"
+      },
+      {
+        "id": "set4",
+        "name": "doc4",
+        "value": "Загрузите документы",
+        "params": [
+          {
+            "id": "p200",
+            "name": "Наименование файла",
+            "value": "$fi['fileName']",
+            "condition": null,
+            "description": "Файл из загрузчика",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c44 && $c44 != '')",
+        "loop": "#foreach($dev in $c44['uploads'])\n#foreach($fi in $dev['value'])"
+      },
+      {
+        "id": "set5",
+        "name": "doc5",
+        "value": "c164 - Загрузчик",
+        "params": [
+          {
+            "id": "p232",
+            "name": "Наименование файла",
+            "value": "$fi['fileName']",
+            "condition": null,
+            "description": "Файл из загрузчика",
+            "processed": true
+          }
+        ],
+        "condition": "#if($c164 && $c164 != '')",
+        "loop": "#foreach($dev in $c164['uploads'])\n#foreach($fi in $dev['value'])"
+      }
+    ]
+  }
+}

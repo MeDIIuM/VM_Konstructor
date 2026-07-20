@@ -1,0 +1,56 @@
+{
+  "service": "demo",
+  "serviceName": "Демо услуга",
+  "screens": [
+    {
+      "id": "s1",
+      "type": "QUESTION",
+      "header": "За кого подаете заявление?",
+      "components": ["c1"]
+    },
+    {
+      "id": "s2",
+      "type": "CUSTOM",
+      "header": "Укажите данные получателя услуги",
+      "components": ["c2", "c3", "c4"]
+    },
+    {
+      "id": "s3",
+      "type": "UNIQUE",
+      "header": "Загрузите документы",
+      "components": ["c5"]
+    }
+  ],
+  "applicationFields": [
+    {
+      "id": "c1",
+      "type": "QuestionScr",
+      "attrs": {
+        "answers": [
+          { "label": "За себя", "value": "Заявитель" },
+          { "label": "За другого человека", "value": "Представитель" }
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "type": "StringInput",
+      "label": "<p>Фамилия</p>"
+    },
+    {
+      "id": "c3",
+      "type": "DateInput",
+      "label": "Дата рождения"
+    },
+    {
+      "id": "c4",
+      "type": "AddressInput",
+      "label": "Адрес регистрации"
+    },
+    {
+      "id": "c5",
+      "type": "FileUploadComponent",
+      "label": "Документ, подтверждающий право"
+    }
+  ]
+}
