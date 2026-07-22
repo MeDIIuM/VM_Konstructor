@@ -1,99 +1,211 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-B2M4lWfW.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index--7DFzdNm.js",
+      "PackagePath": "staticwebassets\\assets\\index--7DFzdNm.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-9ePtDlxV.js",
+      "PackagePath": "staticwebassets\\assets\\index-9ePtDlxV.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-B2M4lWfW.css",
       "PackagePath": "staticwebassets\\assets\\index-B2M4lWfW.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-B88sW6Mh.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-B88sW6Mh.js",
       "PackagePath": "staticwebassets\\assets\\index-B88sW6Mh.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BJ8WJcJG.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-B8o77q_5.css",
+      "PackagePath": "staticwebassets\\assets\\index-B8o77q_5.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BI-1RzkB.js",
+      "PackagePath": "staticwebassets\\assets\\index-BI-1RzkB.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BJ8WJcJG.js",
       "PackagePath": "staticwebassets\\assets\\index-BJ8WJcJG.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BNXqiqGq.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BNXqiqGq.css",
       "PackagePath": "staticwebassets\\assets\\index-BNXqiqGq.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BV-kDXxc.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BV-kDXxc.js",
       "PackagePath": "staticwebassets\\assets\\index-BV-kDXxc.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-BW23fRxX.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BW23fRxX.css",
       "PackagePath": "staticwebassets\\assets\\index-BW23fRxX.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-Bt8qGdIq.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BoyG2UPr.js",
+      "PackagePath": "staticwebassets\\assets\\index-BoyG2UPr.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BqhkWeje.css",
+      "PackagePath": "staticwebassets\\assets\\index-BqhkWeje.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Bt8qGdIq.js",
       "PackagePath": "staticwebassets\\assets\\index-Bt8qGdIq.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-CV5OgefO.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BuhQZXes.css",
+      "PackagePath": "staticwebassets\\assets\\index-BuhQZXes.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Bvvha6hD.js",
+      "PackagePath": "staticwebassets\\assets\\index-Bvvha6hD.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-By8kxhgq.js",
+      "PackagePath": "staticwebassets\\assets\\index-By8kxhgq.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-BzReM7bP.js",
+      "PackagePath": "staticwebassets\\assets\\index-BzReM7bP.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-C9sGzRus.js",
+      "PackagePath": "staticwebassets\\assets\\index-C9sGzRus.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CQFa80LU.js",
+      "PackagePath": "staticwebassets\\assets\\index-CQFa80LU.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CV5OgefO.css",
       "PackagePath": "staticwebassets\\assets\\index-CV5OgefO.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-CYvniQBo.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CXTB4S60.css",
+      "PackagePath": "staticwebassets\\assets\\index-CXTB4S60.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CYvniQBo.js",
       "PackagePath": "staticwebassets\\assets\\index-CYvniQBo.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-C_2MnQdd.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-C_2MnQdd.css",
       "PackagePath": "staticwebassets\\assets\\index-C_2MnQdd.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-Cj3SYdjO.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Cj3SYdjO.css",
       "PackagePath": "staticwebassets\\assets\\index-Cj3SYdjO.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-DBcJzz5i.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CrV6Eitf.js",
+      "PackagePath": "staticwebassets\\assets\\index-CrV6Eitf.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CvByBxt5.css",
+      "PackagePath": "staticwebassets\\assets\\index-CvByBxt5.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CwZ6K5w2.js",
+      "PackagePath": "staticwebassets\\assets\\index-CwZ6K5w2.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-D7crhguS.css",
+      "PackagePath": "staticwebassets\\assets\\index-D7crhguS.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DBcJzz5i.js",
       "PackagePath": "staticwebassets\\assets\\index-DBcJzz5i.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-DcerL5sE.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DE_ELrek.css",
+      "PackagePath": "staticwebassets\\assets\\index-DE_ELrek.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DEf8_YTV.css",
+      "PackagePath": "staticwebassets\\assets\\index-DEf8_YTV.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DcerL5sE.js",
       "PackagePath": "staticwebassets\\assets\\index-DcerL5sE.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-Dk1LHvcG.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Dk1LHvcG.css",
       "PackagePath": "staticwebassets\\assets\\index-Dk1LHvcG.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-DuoKDcms.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DuoKDcms.js",
       "PackagePath": "staticwebassets\\assets\\index-DuoKDcms.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-NmHasMY6.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Dx_bZ5J2.js",
+      "PackagePath": "staticwebassets\\assets\\index-Dx_bZ5J2.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DybrlFeg.js",
+      "PackagePath": "staticwebassets\\assets\\index-DybrlFeg.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DykJfCS1.css",
+      "PackagePath": "staticwebassets\\assets\\index-DykJfCS1.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-J_C0sdeg.js",
+      "PackagePath": "staticwebassets\\assets\\index-J_C0sdeg.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-NmHasMY6.js",
       "PackagePath": "staticwebassets\\assets\\index-NmHasMY6.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-SrpBDgWr.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-OY8E_qbG.js",
+      "PackagePath": "staticwebassets\\assets\\index-OY8E_qbG.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-SrpBDgWr.css",
       "PackagePath": "staticwebassets\\assets\\index-SrpBDgWr.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-gbRF6-Hk.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-enCXlZit.js",
+      "PackagePath": "staticwebassets\\assets\\index-enCXlZit.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-gbRF6-Hk.js",
       "PackagePath": "staticwebassets\\assets\\index-gbRF6-Hk.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-h46P3v4Y.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-h46P3v4Y.css",
       "PackagePath": "staticwebassets\\assets\\index-h46P3v4Y.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-j5ati7W9.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-hwgU4oU7.js",
+      "PackagePath": "staticwebassets\\assets\\index-hwgU4oU7.js"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-j5ati7W9.js",
       "PackagePath": "staticwebassets\\assets\\index-j5ati7W9.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-ldvOQ87A.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-jRxz2ojm.css",
+      "PackagePath": "staticwebassets\\assets\\index-jRxz2ojm.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-ldvOQ87A.css",
       "PackagePath": "staticwebassets\\assets\\index-ldvOQ87A.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-neja-5Hn.css",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-neja-5Hn.css",
       "PackagePath": "staticwebassets\\assets\\index-neja-5Hn.css"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\assets\\index-zgIf0odW.js",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-vNlHgevB.css",
+      "PackagePath": "staticwebassets\\assets\\index-vNlHgevB.css"
+    },
+    {
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-zgIf0odW.js",
       "PackagePath": "staticwebassets\\assets\\index-zgIf0odW.js"
     },
     {
-      "Id": "C:\\Users\\Пользователь\\ВМ шаблоны\\backend\\wwwroot\\index.html",
+      "Id": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\index.html",
       "PackagePath": "staticwebassets\\index.html"
     },
     {

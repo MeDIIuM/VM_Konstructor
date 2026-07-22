@@ -867,3 +867,112 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* Clear visual hierarchy for VM node types and mouse drag affordance. */
+.typeBadge {
+  border-radius: 999px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font: 700 10px/1 system-ui, sans-serif;
+  letter-spacing: .05em;
+  padding: 5px 7px;
+  text-transform: uppercase;
+}
+.paramBadge {
+  background: #e8f2ff;
+  border: 1px solid #9bc6ff;
+  color: #175cd3;
+}
+.setBadge {
+  background: #f3e8ff;
+  border: 1px solid #c9a7f5;
+  color: #7e22ce;
+}
+.setSummary {
+  background: #fcf9ff;
+  border-color: #c9a7f5;
+  border-left: 4px solid #9333ea;
+}
+.templateParam {
+  background: #f8fbff;
+  border-color: #9bc6ff;
+  border-left: 4px solid #2f80ed;
+}
+.dragHandle {
+  color: #64748b;
+  cursor: grab;
+  font-size: 20px;
+  line-height: 1;
+  user-select: none;
+}
+.templateParam:active .dragHandle,
+.draggableSet:active {
+  cursor: grabbing;
+}
+.setNestedBody:empty::after {
+  border: 2px dashed #c9a7f5;
+  border-radius: 8px;
+  color: #7e22ce;
+  content: "Перетащите Param сюда";
+  display: block;
+  padding: 18px;
+  text-align: center;
+}.emptySetDrop {
+  background: #faf5ff;
+  border: 2px dashed #c9a7f5;
+  border-radius: 8px;
+  color: #7e22ce;
+  margin-top: 10px;
+  padding: 18px;
+  text-align: center;
+}
+.requiredHint,
+.requiredValue {
+  color: #b42318 !important;
+}
+.requiredHint {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.requiredField input,
+input[aria-invalid="true"] {
+  border-color: #d92d20;
+  box-shadow: 0 0 0 2px rgba(217, 45, 32, 0.1);
+}
+.orderedBlock {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.orderedBlock:has(.blockDragHandle:active) {
+  border-color: #4f46e5;
+  opacity: 0.82;
+}
+
+.blockDragHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 26px;
+  margin-bottom: 4px;
+  border: 1px dashed #b9c2d0;
+  border-radius: 7px;
+  color: #667085;
+  background: #f8fafc;
+  cursor: grab;
+  font-size: 12px;
+  user-select: none;
+}
+
+.blockDragHandle:hover {
+  color: #3730a3;
+  border-color: #818cf8;
+  background: #eef2ff;
+}
+
+.blockDragHandle:active {
+  cursor: grabbing;
+}

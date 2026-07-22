@@ -1,0 +1,6039 @@
+{
+  "service": "Внесение сведений в реестр парковочных разрешений для электромобилей",
+  "serviceName": "Внесение сведений в реестр парковочных разрешений для электромобилей",
+  "ordersLimit": 1,
+  "orderBehaviourType": "ORDER_AND_DRAFT",
+  "orderType": "ORDER",
+  "screens": [
+    {
+      "id": "s1",
+      "name": "Экран s1-информация об услуге",
+      "type": "INFO",
+      "header": "Внесение сведений в реестр парковочных разрешений для электромобилей",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": true,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": "info-screen--start",
+      "isFirstScreen": true,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s1-0",
+          "label": "Начать",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c1",
+        "c31"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s7",
+      "name": "s7- ФЛ за кого подаете",
+      "type": "QUESTION",
+      "header": "За кого подаёте заявление?",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": [
+        {
+          "fieldType": null,
+          "predicate": null,
+          "args": null,
+          "field": "c8",
+          "protectedField": null,
+          "variable": null,
+          "visited": true,
+          "value": null
+        }
+      ],
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c8"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s19",
+      "name": "s19 Укажите цель",
+      "type": "QUESTION",
+      "header": "Что хотите сделать?",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c30"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s21",
+      "name": "s21 Сведения о ТС",
+      "type": "CUSTOM",
+      "header": "${a}",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s21-0",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "false",
+                "relatedRel": "c27",
+                "path": "arguments.button102",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        },
+        {
+          "id": "s21-1",
+          "label": "Отправить заявление",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "true",
+                "relatedRel": "c27",
+                "path": "arguments.button102",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": [
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "a",
+          "source": "c30",
+          "jsonPath": null,
+          "expressions": [
+            {
+              "when": "Получение",
+              "then": "Укажите сведения о транспортном средстве",
+              "field": null
+            },
+            {
+              "when": "Изменение",
+              "then": "Укажите сведения о новом транспортном средстве",
+              "field": null
+            },
+            {
+              "when": "Аннулирование",
+              "then": "Укажите сведения о транспортном средстве, на которое было выдано разрешение",
+              "field": null
+            }
+          ],
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": null,
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        }
+      ],
+      "syncHashValues": false,
+      "components": [
+        "c39",
+        "c16",
+        "c22"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s15",
+      "name": "s15 - ТУПИК Возрастные ограничения",
+      "type": "INFO",
+      "header": null,
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": true,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": false,
+      "cssClass": "info-screen--deadlock",
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s15-0",
+          "label": "На главную",
+          "value": null,
+          "type": "home",
+          "action": null,
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c43"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s24",
+      "name": "s24 Услуга недостпуна сотрудникам",
+      "type": "INFO",
+      "header": null,
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": true,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": false,
+      "cssClass": "info-screen--deadlock",
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s24-0",
+          "label": "На главную",
+          "value": null,
+          "type": "home",
+          "action": null,
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c46"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s13",
+      "name": "solutionscreen1Список 1 сценарий",
+      "type": "INFO",
+      "header": "Что нужно для подачи заявления",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": "gray-theme info-screen--solution-page",
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s13-0",
+          "label": "Перейти к заявлению",
+          "value": "",
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c14"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s4",
+      "name": "s3Персональные данные",
+      "type": "UNIQUE",
+      "header": "Проверьте ваши данные",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": null,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": null,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s4-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c3"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s2",
+      "name": "s2 Подтверждение телефона ФЛ",
+      "type": "UNIQUE",
+      "header": "Проверьте ваш телефон",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s2-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c2"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s3",
+      "name": "s3 Электронная почта ФЛ",
+      "type": "UNIQUE",
+      "header": "Проверьте вашу электронную почту",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s3-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c4"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s5",
+      "name": "s5 Адрес представителя ФЛ",
+      "type": "UNIQUE",
+      "header": "Проверьте адрес постоянной регистрации",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s5-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c5"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s6",
+      "name": "s14 Тупик сц. нет адреса",
+      "type": "INFO",
+      "header": null,
+      "subHeader": null,
+      "isTerminal": true,
+      "hideBackButton": true,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": "info-screen--deadlock",
+      "isFirstScreen": false,
+      "isImpasse": true,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s6-0",
+          "label": "На главную",
+          "value": "На главную",
+          "type": "home",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c6"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s8",
+      "name": "s8  Данные получателя ЮЛ",
+      "type": "CUSTOM",
+      "header": "Укажите данные получателя услуги",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s8-0",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c7",
+        "c10",
+        "c9",
+        "c11",
+        "c12"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s9",
+      "name": "s9 - Адрес постоянной регистрации юл получателя",
+      "type": "CUSTOM",
+      "header": "Укажите юридический адрес получателя услуги",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s9-0",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c13"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s10",
+      "name": "s10 Тупик сц. нет адреса ЮЛ",
+      "type": "INFO",
+      "header": null,
+      "subHeader": null,
+      "isTerminal": true,
+      "hideBackButton": true,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": "info-screen--deadlock",
+      "isFirstScreen": false,
+      "isImpasse": true,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s10-0",
+          "label": "На главную",
+          "value": "На главную",
+          "type": "home",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c15"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s11",
+      "name": "s11 Подтверждение персональных данных ЮЛ",
+      "type": "UNIQUE",
+      "header": "Проверьте данные организации",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s11-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c17"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s12",
+      "name": "s12 Подтверждение Телефона ЮЛ",
+      "type": "UNIQUE",
+      "header": "Проверьте телефон организации",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s12-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c18"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s14",
+      "name": "s14 Электронная почта ЮЛ (заяв)",
+      "type": "UNIQUE",
+      "header": "Проверьте электронную почту организации",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s14-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c19"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s16",
+      "name": "s16 ЮЛ юридический адрес",
+      "type": "UNIQUE",
+      "header": "Проверьте юридический адрес организации",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s16-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c20"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s17",
+      "name": "s17 - доверенность",
+      "type": "UNIQUE",
+      "header": "Загрузите документы",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s17-0",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "Получение",
+                "relatedRel": "c30",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        },
+        {
+          "id": "s17-1",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "Изменение",
+                "relatedRel": "c30",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        },
+        {
+          "id": "s17-2",
+          "label": "Отправить заявление",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "Аннулирование",
+                "relatedRel": "c30",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c21"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s18",
+      "name": "s18 -СТС",
+      "type": "UNIQUE",
+      "header": "Загрузите документы",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s18-0",
+          "label": "Отправить заявление",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "ПТС",
+                "relatedRel": "c28",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        },
+        {
+          "id": "s18-1",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "СТС",
+                "relatedRel": "c28",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c23"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s20",
+      "name": "s10 Финал",
+      "type": "INFO",
+      "header": "Заявление отправлено",
+      "subHeader": null,
+      "isTerminal": true,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": false,
+      "cssClass": "info-screen--status",
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s20-0",
+          "label": "В личный кабинет",
+          "value": null,
+          "type": "redirectToLK",
+          "action": "redirectToLKAccount",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c24"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s22",
+      "name": "s14 ПД ФЛ ЮЛ",
+      "type": "UNIQUE",
+      "header": "Проверьте ваши данные",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s22-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c25"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s23",
+      "name": "s102 - Redirect",
+      "type": "EMPTY",
+      "header": null,
+      "subHeader": null,
+      "isTerminal": null,
+      "hideBackButton": null,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": null,
+      "notSendToSp": null,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": null,
+      "cssClass": null,
+      "isFirstScreen": null,
+      "isImpasse": null,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": null,
+      "changeStageWithDraft": null,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c26"
+      ],
+      "logicComponents": [
+        "c27"
+      ],
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s25",
+      "name": "s25 Тип документа",
+      "type": "QUESTION",
+      "header": "Какой документ хотите приложить?",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c28"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s26",
+      "name": "s26 -выписка из ПТС",
+      "type": "UNIQUE",
+      "header": "Загрузите документы",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s26-0",
+          "label": "Отправить заявление",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c29"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s27",
+      "name": "s27 - 14 статус",
+      "type": "QUESTION",
+      "header": "Что вам нужно предоставить?",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": true,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c32"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s28",
+      "name": "s28- Сведения 1",
+      "type": "CUSTOM",
+      "header": "Укажите сведения, запрошенные ведомством",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s28-0",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "relatedRel": "c32",
+                "val": "3",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        },
+        {
+          "id": "s28-1",
+          "label": "Отправить заявление",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "relatedRel": "c32",
+                "val": "1",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c33"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s29",
+      "name": "s29 - Загрузчик 14 статус",
+      "type": "UNIQUE",
+      "header": "Загрузите документы",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s29-0",
+          "label": "Отправить заявление",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c34"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s30",
+      "name": "s10 Финал копия",
+      "type": "INFO",
+      "header": "Заявление отправлено",
+      "subHeader": null,
+      "isTerminal": true,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": false,
+      "cssClass": "info-screen--status",
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s30-0",
+          "label": "В личный кабинет",
+          "value": null,
+          "type": "redirectToLK",
+          "action": "redirectToLKAccount",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c35"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s31",
+      "name": "s31 Сведения о старом ТС",
+      "type": "CUSTOM",
+      "header": "Укажите сведения о транспортном средстве, на которое было выдано разрешение",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s31-0",
+          "label": "Продолжить",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "false",
+                "relatedRel": "c27",
+                "path": "arguments.button102",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        },
+        {
+          "id": "s31-1",
+          "label": "Отправить заявление",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": {
+            "stepsBack": null,
+            "screenId": null,
+            "showOnOS": null,
+            "hidden": null,
+            "ref": [
+              {
+                "val": "true",
+                "relatedRel": "c27",
+                "path": "arguments.button102",
+                "relation": "displayOn"
+              }
+            ]
+          },
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c38",
+        "c36",
+        "c37"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s32",
+      "name": "s32 Услуга недостпуна сотрудникам копия",
+      "type": "INFO",
+      "header": null,
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": true,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": false,
+      "cssClass": "info-screen--deadlock",
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s32-0",
+          "label": "На главную",
+          "value": null,
+          "type": "home",
+          "action": null,
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c40"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s33",
+      "name": "sq1 копия",
+      "type": "QUESTION",
+      "header": "По какому адресу проживаете?",
+      "subHeader": {
+        "text": " ",
+        "clarifications": null
+      },
+      "isTerminal": null,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": false,
+      "notSendToSp": null,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": false,
+      "cssClass": "info-screen--quiz",
+      "isFirstScreen": false,
+      "isImpasse": null,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c41"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s34",
+      "name": "s34 Адрес постоянной регистрации",
+      "type": "UNIQUE",
+      "header": "Проверьте адрес постоянной регистрации",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s34-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": "gosblue",
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c42"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s35",
+      "name": "s35 Проверьте адрес временной регистрации",
+      "type": "UNIQUE",
+      "header": "Проверьте адрес временной регистрации",
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": null,
+      "forceDeliriumCall": false,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": true,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": false,
+      "changeStageWithDraft": false,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [
+        {
+          "id": "s35-0",
+          "label": "Верно",
+          "value": null,
+          "type": "nextStep",
+          "action": "getNextScreen",
+          "color": null,
+          "height": "",
+          "deliriumAction": null,
+          "attrs": null,
+          "multipleAnswers": null,
+          "queryParams": null
+        }
+      ],
+      "attrs": null,
+      "suggestion": {
+        "groupId": "reg_address_tr",
+        "saveGroupDataCheckboxId": null,
+        "groupNameFieldId": null
+      },
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c44"
+      ],
+      "logicComponents": null,
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    },
+    {
+      "id": "s36",
+      "name": "s36EMPTY",
+      "type": "EMPTY",
+      "header": null,
+      "subHeader": null,
+      "isTerminal": false,
+      "hideBackButton": false,
+      "backButtonUrl": null,
+      "ignoreSmevSend": false,
+      "forceDeliriumCall": null,
+      "notSendToSp": false,
+      "checkSendPermission": false,
+      "needToUpdateAdditionalParameters": false,
+      "isAccepted": null,
+      "cssClass": null,
+      "isFirstScreen": false,
+      "isImpasse": false,
+      "forceSendToSuggestions": false,
+      "skipConditions": null,
+      "preloadComponents": null,
+      "cancelCalcStage": false,
+      "changeStage": null,
+      "changeStageWithDraft": null,
+      "initStages": [],
+      "infoComponents": [],
+      "buttons": [],
+      "attrs": null,
+      "suggestion": null,
+      "confirmations": null,
+      "computedAnswers": null,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "linkedValues": null,
+      "syncHashValues": false,
+      "components": [
+        "c45"
+      ],
+      "logicComponents": [
+        "c47"
+      ],
+      "logicAfterValidationComponents": [],
+      "afterOrderCreatedComponents": null
+    }
+  ],
+  "externalScreenIds": [],
+  "applicationFields": [
+    {
+      "id": "c1",
+      "name": "с1-стартовый экран",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Услуга поможет собственникам электромобилей подать заявление:\n<ul class='dashed only-list'>\n<li>на получение парковочного разрешения</li>\n<li>изменение сведений, внесённых в реестр парковочных разрешений</li>\n<li>аннулирование действия паркового разрешения</li>\n</ul>\n</p>\n<p>Услуга предоставляется гражданам, имеющим постоянную или временную регистрацию на территории городского округа Белгород, и организациям, зарегистрированным на этой территории</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hideSocialShare": false,
+        "interpolationEnabled": true
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c8",
+      "name": "c8 ФЛ За кого подаете",
+      "type": "QuestionScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "",
+      "skipValidation": false,
+      "attrs": {
+        "answers": [
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "underConstruction": false,
+            "label": "За себя",
+            "value": "Заявитель ФЛ",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "disabled": false
+          },
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "underConstruction": false,
+            "label": "За организацию",
+            "value": "Представитель ФЛ за ЮЛ",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "disabled": false
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c30",
+      "name": "c30 цель услуги",
+      "type": "QuestionScr",
+      "createOrder": true,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "",
+      "skipValidation": false,
+      "attrs": {
+        "answers": [
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "underConstruction": false,
+            "label": "Получить парковочное разрешение",
+            "value": "Получение",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "disabled": false
+          },
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "underConstruction": false,
+            "label": "Изменить данные парковочного разрешения",
+            "value": "Изменение",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "disabled": false
+          },
+          {
+            "disabled": false,
+            "attrs": {
+              "hasCustomContent": false,
+              "vkuRadio": "3"
+            },
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "underConstruction": false,
+            "label": "Аннулировать парковочное разрешение",
+            "value": "Аннулирование"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c22",
+      "name": "c22 ГРЗ",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Государственный номер</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "showMaskSymbols": false,
+        "mask": [
+          "/[АВЕКМНОРСТУХ]/i",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/[АВЕКМНОРСТУХ]/i",
+          "/[АВЕКМНОРСТУХ]/i",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/"
+        ],
+        "revertCheckbox": false,
+        "hint": "Например:  А111АА111",
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "fstuc": "uppercase",
+        "validation": [
+          {
+            "VKUtypicalOrManual": "manual",
+            "VKUvalidation": "nameLastname",
+            "type": "RegExp",
+            "value": "^[АВЕКМНОРСТУХ]\\d{3}[АВЕКМНОРСТУХ]{2}\\d{2,4}$",
+            "errorMsg": "Укажите в формате А111АА11",
+            "updateOn": "change"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c31",
+      "name": "Компонент c31",
+      "type": "CuratorInfo",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {},
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c43",
+      "name": "c2",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p><h3><center>Возрастные ограничения</center></h3></p>\n<font color=\"grey\"><center><p>Услуга доступна для лиц от 18 лет. Воспользуйтесь помощью старших. При экстренной ситуации звоните 112</p>",
+      "skipValidation": false,
+      "attrs": {
+        "interpolationEnabled": true,
+        "image": {
+          "src": "https://gu-st.ru/content/catalog/new/marriage_5_not_yet_18.svg"
+        }
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c46",
+      "name": "c46",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p><h3><center>Услуга доступна для граждан и руководителей организаций</center></h3></p>\n<font color=\"grey\"><center><p>Чтобы получить услугу, смените учётную запись\n</p>\n",
+      "skipValidation": false,
+      "attrs": {
+        "interpolationEnabled": true,
+        "image": {
+          "src": "https://gu-st.ru/content/catalog/new/move_to.svg"
+        }
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c14",
+      "name": "d1Страница решения 1",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<ul>\n${applicant}\n<li>Сведения о транспортном средстве</li>\n${ctc}\n${dov}\n</ul>\n<p> </p>\n<h5>Срок оказания услуги</h5>\n<p>7 рабочих дней </p>\n<p> </p>\n<h5>Результат</h5>\n<p>${result}</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hideSocialShare": true,
+        "interpolationEnabled": true
+      },
+      "linkedValues": [
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "applicant",
+          "source": null,
+          "jsonPath": null,
+          "expressions": null,
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c8.value",
+                      "Заявитель ФЛ"
+                    ]
+                  }
+                ]
+              },
+              "<li>Ваши данные</li>",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c8.value",
+                      "Представитель ФЛ за ЮЛ"
+                    ]
+                  }
+                ]
+              },
+              "<li>Ваши данные</li><li>Данные получателя услуги</li>",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "protected.orgType",
+                      "LEGAL"
+                    ]
+                  }
+                ]
+              },
+              "<li>Данные вашей организации</li><li>Ваши данные</li>"
+            ]
+          },
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        },
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "result",
+          "source": "c30",
+          "jsonPath": null,
+          "expressions": [
+            {
+              "when": "Получение",
+              "then": "Уведомление о получении парковочного разрешения придёт в личный кабинет",
+              "field": null
+            },
+            {
+              "when": "Изменение",
+              "then": "Уведомление о внесении изменений в парковочное разрешение придёт в личный кабинет",
+              "field": null
+            },
+            {
+              "when": "Аннулирование",
+              "then": "Уведомление об аннулировании парковочного разрешения придёт в личный кабинет",
+              "field": null
+            }
+          ],
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": null,
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        },
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "dov",
+          "source": null,
+          "jsonPath": null,
+          "expressions": null,
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c8.value",
+                      "Заявитель ФЛ"
+                    ]
+                  }
+                ]
+              },
+              "",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c8.value",
+                      "Представитель ФЛ за ЮЛ"
+                    ]
+                  }
+                ]
+              },
+              "<li>Фото или скан документа, подтверждающего полномочия представителя</li>",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "protected.orgType",
+                      "LEGAL"
+                    ]
+                  }
+                ]
+              },
+              ""
+            ]
+          },
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        },
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "ctc",
+          "source": null,
+          "jsonPath": null,
+          "expressions": null,
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c30.value",
+                      "Получение"
+                    ]
+                  },
+                  {
+                    "==": [
+                      "answer.c28.value",
+                      "ПТС"
+                    ]
+                  }
+                ]
+              },
+              "<li>Фото или скан паспорта транспортного средства</li>",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c30.value",
+                      "Изменение"
+                    ]
+                  },
+                  {
+                    "==": [
+                      "answer.c28.value",
+                      "ПТС"
+                    ]
+                  }
+                ]
+              },
+              "<li>Фото или скан паспорта транспортного средства</li>",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c30.value",
+                      "Получение"
+                    ]
+                  },
+                  {
+                    "==": [
+                      "answer.c28.value",
+                      "СТС"
+                    ]
+                  }
+                ]
+              },
+              "<li>Фото или скан свидетельства о регистрации транспортного средства</li><li>Фото или скан выписки из электронного паспорта транспортного средства</li>",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c30.value",
+                      "Изменение"
+                    ]
+                  },
+                  {
+                    "==": [
+                      "answer.c28.value",
+                      "СТС"
+                    ]
+                  }
+                ]
+              },
+              "<li>Фото или скан свидетельства о регистрации транспортного средства</li><li>Фото или скан выписки из электронного паспорта транспортного средства</li>",
+              {
+                "and": [
+                  {
+                    "==": [
+                      "answer.c30.value",
+                      "Аннулирование"
+                    ]
+                  }
+                ]
+              },
+              ""
+            ]
+          },
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        }
+      ],
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c3",
+      "name": "c3",
+      "type": "ConfirmPersonalUserData",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "",
+      "skipValidation": false,
+      "attrs": {
+        "separateProcessing": {
+          "type": "",
+          "name": "PERSONAL_DATA"
+        },
+        "actions": [
+          {
+            "label": "Редактировать",
+            "value": "",
+            "color": "white",
+            "type": "redirectToLKAccount",
+            "action": "redirectToLKAccount"
+          }
+        ],
+        "fieldGroups": [
+          {
+            "groupName": "${lastName} ${firstName} ${middleName}",
+            "fields": [
+              {
+                "label": "Дата рождения",
+                "value": "${birthDate}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "СНИЛС",
+                "value": "${snils}",
+                "hideEmptyValue": false
+              }
+            ],
+            "needDivider": false
+          },
+          {
+            "groupName": "Паспорт РФ",
+            "fields": [
+              {
+                "label": "Серия и номер",
+                "value": "${rfPasportSeries} ${rfPasportNumber}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "Дата выдачи",
+                "value": "${rfPasportIssueDate}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "Кем выдан",
+                "value": "${rfPasportIssuedBy}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "Код подразделения",
+                "value": "${rfPasportIssuedByIdFormatted}",
+                "hideEmptyValue": false
+              }
+            ],
+            "needDivider": false
+          }
+        ],
+        "fields": [
+          {
+            "fieldName": "firstName",
+            "label": "Имя",
+            "required": "true",
+            "attrs": {
+              "validation": [
+                {
+                  "type": "RegExp",
+                  "value": "^.{1,50}$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Имя' может содержать не более 50 символов",
+                  "errorDesc": "Нажмите 'Редактировать' и измените данные в Личном Кабинете"
+                },
+                {
+                  "type": "RegExp",
+                  "value": "^[А-Яа-яЁё]{1}[а-яА-ЯёЁ\\d\\sIVXLCDM\\-.',()—/]*$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Имя' содержит недопустимые символы",
+                  "errorDesc": "Допустимы русские буквы, арабские и римские цифры, между ними символы: дефис, тире, пробел, апостроф, точка, запятая, круглые скобки, слэш"
+                }
+              ]
+            }
+          },
+          {
+            "fieldName": "lastName",
+            "label": "Фамилия",
+            "required": "true",
+            "attrs": {
+              "validation": [
+                {
+                  "type": "RegExp",
+                  "value": "^.{1,50}$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Фамилия' может содержать не более 50 символов",
+                  "errorDesc": "Нажмите 'Редактировать' и измените данные в Личном Кабинете"
+                },
+                {
+                  "type": "RegExp",
+                  "value": "^[А-Яа-яЁё]{1}[а-яА-ЯёЁ\\d\\sIVXLCDM\\-.',()—/]*$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Фамилия' содержит недопустимые символы",
+                  "errorDesc": "Допустимы русские буквы, арабские и римские цифры, между ними символы: дефис, тире, пробел, апостроф, точка, запятая, круглые скобки, слэш"
+                }
+              ]
+            }
+          },
+          {
+            "fieldName": "middleName",
+            "label": "Отчество",
+            "required": "false",
+            "attrs": {
+              "validation": [
+                {
+                  "type": "RegExp",
+                  "value": "^.{0,50}$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Отчество' может содержать не более 50 символов",
+                  "errorDesc": "Нажмите 'Редактировать' и измените данные в Личном Кабинете"
+                },
+                {
+                  "type": "RegExp",
+                  "value": "^[А-Яа-яЁё]{1}[а-яА-ЯёЁ\\d\\sIVXLCDM\\-.',()—/]*$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Отчество' содержит недопустимые символы",
+                  "errorDesc": "Допустимы русские буквы, арабские и римские цифры, между ними символы: дефис, тире, пробел, апостроф, точка, запятая, круглые скобки, слэш"
+                }
+              ]
+            }
+          },
+          {
+            "fieldName": "birthDate",
+            "label": "Дата рождения",
+            "required": "true",
+            "attrs": {}
+          },
+          {
+            "fieldName": "rfPasportSeries",
+            "label": "Серия паспорта",
+            "required": "true",
+            "attrs": {
+              "validation": [
+                {
+                  "type": "RegExp",
+                  "value": "^[0-9]{4}$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Серия' должно содержать 4 цифры",
+                  "errorDesc": "Нажмите 'Редактировать' и измените данные в Личном Кабинете"
+                }
+              ]
+            }
+          },
+          {
+            "fieldName": "rfPasportNumber",
+            "label": "Номер паспорта",
+            "required": "true",
+            "attrs": {
+              "validation": [
+                {
+                  "type": "RegExp",
+                  "value": "^[0-9]{6}$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Номер' должно содержать 6 цифр",
+                  "errorDesc": "Нажмите 'Редактировать' и измените данные в Личном Кабинете"
+                }
+              ]
+            }
+          },
+          {
+            "fieldName": "rfPasportIssueDate",
+            "label": "Дата выдачи",
+            "required": "true",
+            "attrs": {}
+          },
+          {
+            "fieldName": "rfPasportIssuedBy",
+            "label": "Кем выдан",
+            "required": "true",
+            "attrs": {
+              "validation": [
+                {
+                  "type": "RegExp",
+                  "value": "^.{1,250}$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Кем выдан' может содержать не более 250 символов",
+                  "errorDesc": "Нажмите 'Редактировать' и измените данные в Личном Кабинете"
+                },
+                {
+                  "type": "RegExp",
+                  "value": "^[а-яА-ЯёЁ\\s\\d\\-—_№.',:;\"\\„\\”\\«\\»()/]*$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Кем выдан' содержит недопустимые символы",
+                  "errorDesc": "Допустимы русские буквы, арабские цифры, между ними символы: дефис, тире, нижнее подчёркивание, пробел, номер, апостроф, точка, запятая, точка с запятой, двоеточие, кавычки, круглые скобки, слэш"
+                }
+              ]
+            }
+          },
+          {
+            "fieldName": "rfPasportIssuedById",
+            "label": "Код подразделения",
+            "required": "true",
+            "attrs": {
+              "validation": [
+                {
+                  "type": "RegExp",
+                  "value": "^[0-9]{6}$",
+                  "ref": "",
+                  "dataType": "",
+                  "condition": "",
+                  "errorMsg": "Поле 'Код подразделения' должно содержать 6 цифр",
+                  "errorDesc": "Нажмите 'Редактировать' и измените данные в Личном Кабинете"
+                }
+              ]
+            }
+          },
+          {
+            "fieldName": "rfPasportIssuedByIdFormatted",
+            "label": "Код подразделения",
+            "required": "true",
+            "attrs": {}
+          },
+          {
+            "label": "",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "snils"
+          }
+        ],
+        "checkFRGN": false,
+        "skipCheckRf": false,
+        "isWarnUsed": "Нет",
+        "vkuCheckFRGN": false,
+        "vkuSkipCheckRf": false,
+        "docMustBeVerified": false,
+        "keepVariables": false,
+        "vkuFields": "old"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c2",
+      "name": "c2 Подтверждение телефона",
+      "type": "ConfirmContact",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "Номер телефона",
+      "skipValidation": false,
+      "attrs": {
+        "actions": [
+          {
+            "value": "",
+            "type": "redirectToLKAccount",
+            "label": "Редактировать",
+            "action": "redirectToLKAccount"
+          }
+        ],
+        "contactType": "personalphone"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c4",
+      "name": "c4 ЭлПочта ФЛ",
+      "type": "ConfirmContact",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "Электронная почта",
+      "skipValidation": false,
+      "attrs": {
+        "contactType": "personalemail",
+        "actions": [
+          {
+            "value": "",
+            "type": "redirectToLKAccount",
+            "label": "Редактировать",
+            "action": "redirectToLKAccount"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c5",
+      "name": "c5 Адрес заявителя ФЛ",
+      "type": "ConfirmAddress",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "actions": [
+          {
+            "value": "",
+            "type": "nextStepModal",
+            "label": "Редактировать",
+            "action": "service/actions/editUserAddress/permanentRegistry"
+          }
+        ],
+        "addrType": "permanentRegistry",
+        "vkuRegData": false,
+        "fullAddressShowFrom": "fallback",
+        "needNormalize": true,
+        "letterRoomEnabled": false,
+        "verifyInGar": false
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c6",
+      "name": "c25 <h3>Отсутсвует адрес временной регистрации</h3><p class='text-color--text-helper text-alignment'>Если у вас нет адреса постоянной или временной регистрации - вы не можете получить услугу</p><p class='text-color--text-helper text-alignment'>Если у вас есть адрес постоянной или временной регистации, то вернитесь назад</p> копия",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p><h3><center>Нет регистрации в городе Белгород</center></h3></p><font color=\"grey\"><center><p>Услугу могут получить только граждане, имеющие постоянную или временную регистрацию в городе Белгород</p>",
+      "skipValidation": false,
+      "attrs": {
+        "image": {
+          "src": "https://gu-st.ru/content/catalog/new/geo_deny.svg"
+        },
+        "interpolationEnabled": true
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c7",
+      "name": "c7 Полное наименование ЮЛ",
+      "type": "TextArea",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Полное наименование</p>",
+      "skipValidation": false,
+      "attrs": {
+        "readonly": false,
+        "testReadOnly": "no",
+        "charsAmount": 1000
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c9",
+      "name": "c9 ИНН ЮЛ",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>ИНН</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "validation": [
+          {
+            "type": "validation-fn-inn",
+            "errorMsg": "Должно быть 10 цифр",
+            "updateOn": "change",
+            "validationOwnValue": false,
+            "VKUtypicalOrManual": "manual",
+            "VKUvalidation": "nameLastname"
+          }
+        ],
+        "mask": [
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/"
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c10",
+      "name": "c10 ОГРН ЮЛ",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>ОГРН</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "validation": [
+          {
+            "type": "validation-fn-ogrn",
+            "errorMsg": "Должно быть 13 цифр. Первая цифра — 1 или 5",
+            "updateOn": "change",
+            "validationOwnValue": false,
+            "VKUtypicalOrManual": "manual",
+            "VKUvalidation": "nameLastname"
+          }
+        ],
+        "mask": [
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/"
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c11",
+      "name": "c11Телефон заявителя ЮЛ",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Номер телефона</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "mask": [
+          "+",
+          "7",
+          " ",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          " ",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "-",
+          "/\\d/",
+          "/\\d/",
+          "-",
+          "/\\d/",
+          "/\\d/"
+        ],
+        "validation": [
+          {
+            "VKUtypicalOrManual": "manual",
+            "VKUvalidation": "nameLastname",
+            "type": "RegExp",
+            "value": "^(8|(\\+7)) \\d{3} \\d{3}\\-\\d{2}\\-\\d{2}$",
+            "errorMsg": "Укажите номер без +7",
+            "updateOn": "change"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c12",
+      "name": "c12 Электронная почта заявителя ЮЛ",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Электронная почта</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "validation": [
+          {
+            "type": "RegExp",
+            "errorMsg": "Должно быть не больше 30 символов в формате example@electropochta.ru",
+            "updateOn": "change",
+            "value": "^(|(([A-Za-z0-9]+_+)|([A-Za-z0-9]+\\-+)|([A-Za-z0-9]+\\.+)|([A-Za-z0-9]+\\++))*[A-Za-z0-9]+@((\\w+\\-+)|(\\w+\\.))*\\w{1,63}\\.[a-zA-Z]{2,6})$",
+            "VKUtypicalOrManual": "manual",
+            "VKUvalidation": "nameLastname"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c13",
+      "name": "c13- Адрес постоянной регистрации получателя",
+      "type": "AddressInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Населённый пункт, улица, дом и помещение<p>",
+      "skipValidation": false,
+      "attrs": {
+        "addr": "noValueAddress",
+        "selectHouseCheckbox": false,
+        "selectApartmentCheckbox": false,
+        "hideApartmentCheckbox": false,
+        "hideHouseCheckbox": false,
+        "hideSpecifyAddress": false,
+        "normalizeOnInit": true,
+        "skipValidation": false,
+        "testReadOnly": "no",
+        "disable": false,
+        "addrVKU": "noValueAddress",
+        "letterRoomEnabled": false,
+        "VKUselectApartmentCheckbox": "no",
+        "verifyInGar": false,
+        "disabled": false
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c15",
+      "name": "c15Тупик ЮЛ",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p><h3><center>Нет регистрации в городе Белгород</center></h3></p><font color=\"grey\"><center><p>Услугу могут получить только организации, зарегистрированные в городе Белгород</p>",
+      "skipValidation": false,
+      "attrs": {
+        "image": {
+          "src": "https://gu-st.ru/content/catalog/new/geo_deny.svg"
+        },
+        "interpolationEnabled": true
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c16",
+      "name": "c16 Модель",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Модель</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "hint": "Например: i-PRO"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c17",
+      "name": "c45 Подтверждение персональных данных ЮЛ",
+      "type": "ConfirmLegalData",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "",
+      "skipValidation": false,
+      "attrs": {
+        "clarifications": {
+          "ref-up": {
+            "title": "Откуда данные и&nbsp;как исправить ошибку",
+            "text": "<p>Данные указаны при регистрации профиля организации на Госуслугах. Они сверены с реестрами в ФНС</p><p>Если в данных ошибка, их следует актуализировать. Для этого руководителю&nbsp;организации нужно зайти <a href=\"https://esia.gosuslugi.ru/login/\" target=\"_blank\">в личный кабинет</a> и нажать <strong>«</strong>Обновить<strong>»</strong></p><p>Если ошибка осталась, руководителю нужно обратиться <a href=\"https://service.nalog.ru/addrno.do\"target=\"_blank\">в налоговую инспекцию</a> по месту регистрации и <a href=\"https://service.nalog.ru/gosreg/intro.html?sfrd=13014\"target=\"_blank\">внести изменения в ЕГРЮЛ</a></p><p>Когда данные в ЕГРЮЛ будут исправлены, в личном кабинете нужно нажать&nbsp;«Обновить» ещё раз</p>"
+          }
+        },
+        "keepVariables": true,
+        "hint": "<a href='' id='ref-up'>Откуда эти данные и как исправить ошибку</a>",
+        "fieldGroups": [
+          {
+            "needDivider": true,
+            "fields": [
+              {
+                "label": "Сокращённое наименование",
+                "value": "${shortName}"
+              },
+              {
+                "label": "ОГРН",
+                "value": "${ogrn}"
+              },
+              {
+                "label": "ИНН",
+                "value": "${inn}"
+              },
+              {
+                "label": "КПП",
+                "value": "${kpp}"
+              }
+            ],
+            "groupName": "${fullName}"
+          }
+        ],
+        "fields": [
+          {
+            "required": false,
+            "fieldName": "fullName",
+            "label": "Полное наименование"
+          },
+          {
+            "required": false,
+            "fieldName": "shortName",
+            "label": "Сокращённое наименование"
+          },
+          {
+            "required": false,
+            "fieldName": "ogrn",
+            "label": "ОГРН"
+          },
+          {
+            "required": false,
+            "fieldName": "inn",
+            "label": "ИНН"
+          },
+          {
+            "required": false,
+            "fieldName": "kpp",
+            "label": "КПП"
+          },
+          {
+            "required": false,
+            "fieldName": "chiefLastName",
+            "label": "Фамилия руководителя организации"
+          },
+          {
+            "required": false,
+            "fieldName": "chiefFirstName",
+            "label": "Имя руководителя организации"
+          },
+          {
+            "required": false,
+            "fieldName": "chiefMiddleName",
+            "label": "Отчество руководителя организации"
+          }
+        ],
+        "style": {
+          "label": "mb-4",
+          "group": "mb-24",
+          "groupTitle": "mb-8",
+          "field": "mb-12",
+          "divider": "mb-24"
+        },
+        "vkuIsBranch": "no",
+        "isBranch": false
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c18",
+      "name": "c18  Подтверждение телефона",
+      "type": "ConfirmContact",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "Номер телефона",
+      "skipValidation": false,
+      "attrs": {
+        "actions": [
+          {
+            "value": "",
+            "type": "profileEdit",
+            "label": "Редактировать",
+            "action": "editLegalPhone"
+          }
+        ],
+        "contactType": "legalphone"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c19",
+      "name": "c19 Подтверждение почты ЮЛ (заяв)",
+      "type": "ConfirmContact",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "Электронная почта",
+      "skipValidation": false,
+      "attrs": {
+        "actions": [
+          {
+            "value": "",
+            "type": "profileEdit",
+            "label": "Редактировать",
+            "action": "editLegalPhone"
+          }
+        ],
+        "contactType": "legalemail"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c20",
+      "name": "c20 ЮЛ Юридический адрес",
+      "type": "ConfirmAddress",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "addrType": "legalAddress",
+        "clarifications": {
+          "ref-up": {
+            "title": "Откуда данные и&nbsp;как исправить ошибку",
+            "text": "<p>Данные указаны при регистрации профиля организации на Госуслугах. Они сверены с реестрами в ФНС</p><p>Если в данных ошибка, их следует актуализировать. Для этого руководителю&nbsp;организации нужно зайти <a href=\"https://esia.gosuslugi.ru/login/\" target=\"_blank\">в личный кабинет</a> и нажать <strong>«</strong>Обновить<strong>»</strong></p><p>Если ошибка осталась, руководителю нужно обратиться <a href=\"https://service.nalog.ru/addrno.do\"target=\"_blank\">в налоговую инспекцию</a> по месту регистрации и <a href=\"https://service.nalog.ru/gosreg/intro.html?sfrd=13014\"target=\"_blank\">внести изменения в ЕГРЮЛ</a></p><p>Когда данные в ЕГРЮЛ будут исправлены, в личном кабинете нужно нажать&nbsp;«Обновить» ещё раз</p>"
+          }
+        },
+        "hint": "<a href='' id='ref-up'>Откуда эти данные и как исправить ошибку</a>",
+        "fieldLabels": {
+          "addressLabel": "Адрес"
+        },
+        "fullAddressShowFrom": "fallback",
+        "needNormalize": true,
+        "letterRoomEnabled": false,
+        "verifyInGar": false
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c21",
+      "name": "c21 - Загрузите доверенность",
+      "type": "FileUploadComponent",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "hideTotalAvailableSize": false,
+        "hideTotalAvailableCount": false,
+        "isCycledComponent": false,
+        "uploads": [
+          {
+            "fileType": [
+              "JPG",
+              "JPEG",
+              "PDF",
+              "RAR",
+              "ZIP"
+            ],
+            "minSize": 1,
+            "notCompression": false,
+            "readonly": false,
+            "required": true,
+            "uploadId": "power_of_attorney",
+            "title": "Документ, подтверждающий полномочия представителя",
+            "label": "<p>Нотариально заверенная доверенность, подтверждающая право на обращение за получением услуги</p><p>Добавьте архив, скан или фото с документами</p><p><h6 class='explanation-blue'>\nПроверьте качество фото или скана<span>Убедитесь, что страницы хорошо видны, данные не прикрыты пальцами и не обрезаны. Это важно, чтобы заявление приняли</span></h6></p>",
+            "VKUpdfFileNameCheckBox": false,
+            "VKUtestReadOnly": "no",
+            "maxFileCount": 10,
+            "maxSize": "241172480"
+          },
+          {
+            "required": true,
+            "VKUpdfFileNameCheckBox": false,
+            "minSize": 1,
+            "notCompression": false,
+            "VKUtestReadOnly": "no",
+            "maxSize": "10000000",
+            "maxFileCount": 1,
+            "uploadId": "sig",
+            "title": "Электронная подпись",
+            "label": "<p>Откреплённая усиленная квалифицированная электронная подпись нотариуса в формате sig, rar или zip</p>",
+            "fileType": [
+              "RAR",
+              "SIG",
+              "ZIP"
+            ],
+            "readonly": false
+          }
+        ],
+        "maxSize": "241172480",
+        "maxFileCount": 10
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c23",
+      "name": "c23 ПТС или СТС",
+      "type": "FileUploadComponent",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Загрузить документ, подтверждающий согласие органа, создавшего соответствующее юридическое лицо, или иного действующего от имени учредителя органа на отказ от права постоянного (бессрочного) пользования земельным участком </p>",
+      "skipValidation": false,
+      "attrs": {
+        "hideTotalAvailableSize": false,
+        "hideTotalAvailableCount": false,
+        "isCycledComponent": false,
+        "maxSize": "104857598",
+        "maxFileCount": 10,
+        "uploads": [
+          {
+            "fileType": [
+              "JPG",
+              "JPEG",
+              "PDF",
+              "PNG",
+              "RAR",
+              "ZIP"
+            ],
+            "minSize": 1,
+            "notCompression": false,
+            "readonly": false,
+            "required": true,
+            "uploadId": "doc1",
+            "title": "${doc1}",
+            "label": "<p>Добавьте архив, скан или фото с документами</p><p><h6 class='explanation-blue'>\nПроверьте качество фото или скана<span>Убедитесь, что страницы хорошо видны, данные не прикрыты пальцами и не обрезаны. Это важно, чтобы заявление приняли</span></h6></p>",
+            "maxSize": "104857594",
+            "maxFileCount": 10,
+            "VKUpdfFileNameCheckBox": false,
+            "VKUtestReadOnly": "no"
+          }
+        ]
+      },
+      "linkedValues": [
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "doc1",
+          "source": "c28",
+          "jsonPath": null,
+          "expressions": [
+            {
+              "when": "СТС",
+              "then": "Свидетельство о регистрации транспортного средства",
+              "field": null
+            },
+            {
+              "when": "ПТС",
+              "then": "Паспорт транспортного средства",
+              "field": null
+            }
+          ],
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": null,
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        }
+      ],
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c24",
+      "name": "финал",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": " <div class='block--with-icon'> <img src='{staticDomainAssetsPath}/assets/icons/svg/house.svg'>\n<span style=\"clear: both\"><b>МКУ \"Белгородское парковочное пространство\"</b>\n<br><a href='https://yandex.ru/maps/4/belgorod/house/vokzalnaya_ulitsa_33a/Z08YcAdlQE0OQFtqfXl4eH9kYw==/?ll=36.605989%2C50.599377&z=17.06' target=\"_blank\">308001, г. Белгород, ул. Вокзальная, д. 33а</a></span></div>\n<div class='block--with-icon'>\n<img src='{staticDomainAssetsPath}/assets/icons/svg/clock.svg'>\n<span>Срок оказания услуги — до 7 рабочих дней</span>\n</div> \n<h5 class='mt-24 mb-12'>Что дальше </h5>\n${result}",
+      "skipValidation": false,
+      "attrs": {
+        "interpolationEnabled": true
+      },
+      "linkedValues": [
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "result",
+          "source": "c30",
+          "jsonPath": null,
+          "expressions": [
+            {
+              "when": "Получение",
+              "then": "Уведомление о получении парковочного разрешения придёт в личный кабинет",
+              "field": null
+            },
+            {
+              "when": "Изменение",
+              "then": "Уведомление о внесении изменений в парковочное разрешение придёт в личный кабинет",
+              "field": null
+            },
+            {
+              "when": "Аннулирование",
+              "then": "Уведомление об аннулировании парковочного разрешения придёт в личный кабинет",
+              "field": null
+            }
+          ],
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": null,
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        }
+      ],
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c25",
+      "name": "c12 ПД ФЛ ЮЛ",
+      "type": "ConfirmPersonalUserData",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "checkFRGN": false,
+        "skipCheckRf": false,
+        "isWarnUsed": "Нет",
+        "fields": [
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "lastName"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "firstName"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "middleName"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "rfPasportSeries"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "rfPasportNumber"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "rfPasportIssueDate"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "rfPasportIssuedBy"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "rfPasportIssuedById"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "birthPlace"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "snils"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "birthDate"
+          },
+          {
+            "label": "Не влияет на отображение на экране",
+            "required": "true",
+            "attrs": {},
+            "fieldName": "rfPasportIssuedByIdFormatted"
+          }
+        ],
+        "fieldGroups": [
+          {
+            "needDivider": false,
+            "fields": [
+              {
+                "label": "<p style=\"color: gray\">Дата рождения</p>",
+                "value": "${birthDate}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "<p style=\"color: gray\">СНИЛС</p>",
+                "value": "${snils}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "<p><h5 style=\"color: rgb(11, 31, 51)\">Паспорт РФ</h5></p><p style=\"color: gray\">Серия и номер</p>",
+                "value": "${rfPasportSeries} ${rfPasportNumber}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "<p style=\"color: gray\">Дата выдачи</p>",
+                "value": "${rfPasportIssueDate}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "<p style=\"color: gray\">Кем выдан</p>",
+                "value": "${rfPasportIssuedBy}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "<p style=\"color: gray\">Код подразделения</p>",
+                "value": "${rfPasportIssuedByIdFormatted}",
+                "hideEmptyValue": false
+              },
+              {
+                "label": "<p style=\"color: gray\">Место рождения</p>",
+                "value": "${birthPlace}",
+                "hideEmptyValue": false
+              }
+            ],
+            "groupName": "<h5>${lastName} ${firstName} ${middleName}</h5>"
+          }
+        ],
+        "validateBeforeSend": false,
+        "actions": [
+          {
+            "value": "",
+            "type": "profileEdit",
+            "label": "Редактировать",
+            "action": "editPassportData"
+          }
+        ],
+        "vkuCheckFRGN": false,
+        "vkuSkipCheckRf": false,
+        "docMustBeVerified": false,
+        "keepVariables": false
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c26",
+      "name": "c153 - Redirect",
+      "type": "Redirect",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "act": "Перенаправление по action",
+        "actions": [
+          {
+            "label": "Переход на следующий шаг",
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "attrs": {}
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c27",
+      "name": "c27ValueCalculator102",
+      "type": "ValueCalculator",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {},
+      "linkedValues": [
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "button102",
+          "source": null,
+          "jsonPath": null,
+          "expressions": null,
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": {
+            "if": [
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "==": [
+                          "answer.c8.value",
+                          "Заявитель ФЛ"
+                        ]
+                      },
+                      {
+                        "==": [
+                          "answer.c30.value",
+                          "Аннулирование"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "==": [
+                          "answer.c30.value",
+                          "Аннулирование"
+                        ]
+                      },
+                      {
+                        "==": [
+                          "protected.orgType",
+                          "LEGAL"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "true",
+              "false"
+            ]
+          },
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        }
+      ],
+      "arguments": {},
+      "value": null,
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c28",
+      "name": "c28 какой док?",
+      "type": "QuestionScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "",
+      "skipValidation": false,
+      "attrs": {
+        "answers": [
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "underConstruction": false,
+            "label": "Бумажный ПТС",
+            "value": "ПТС",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "disabled": false
+          },
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "underConstruction": false,
+            "label": "СТС и выписку из электронного ПТС",
+            "value": "СТС",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "disabled": false
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c29",
+      "name": "c29 выписка ПТС",
+      "type": "FileUploadComponent",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Загрузить документ, подтверждающий согласие органа, создавшего соответствующее юридическое лицо, или иного действующего от имени учредителя органа на отказ от права постоянного (бессрочного) пользования земельным участком </p>",
+      "skipValidation": false,
+      "attrs": {
+        "hideTotalAvailableSize": false,
+        "hideTotalAvailableCount": false,
+        "isCycledComponent": false,
+        "maxSize": "104857598",
+        "maxFileCount": "10",
+        "uploads": [
+          {
+            "fileType": [
+              "JPG",
+              "PDF",
+              "PNG",
+              "RAR",
+              "ZIP",
+              "JPEG"
+            ],
+            "minSize": 1,
+            "notCompression": false,
+            "readonly": false,
+            "required": true,
+            "uploadId": "doc2",
+            "title": "Выписка из электронного паспорта транспортного средства",
+            "label": "<p>Добавьте архив, скан или фото с документами</p><p><h6 class='explanation-blue'>\nПроверьте качество фото или скана<span>Убедитесь, что страницы хорошо видны, данные не прикрыты пальцами и не обрезаны. Это важно, чтобы заявление приняли</span></h6></p>",
+            "maxSize": "104857594",
+            "maxFileCount": "10",
+            "VKUpdfFileNameCheckBox": false,
+            "VKUtestReadOnly": "no"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c32",
+      "name": "c32 - Что у вас запрашивают?",
+      "type": "QuestionScr",
+      "createOrder": true,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "answers": [
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "underConstruction": false,
+            "label": "Сведения",
+            "value": "1",
+            "disabled": false
+          },
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "underConstruction": false,
+            "label": "Документы",
+            "value": "2",
+            "disabled": false
+          },
+          {
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "attrs": {
+              "hasCustomContent": false,
+              "pathToArray": "",
+              "vkuRadio": "3"
+            },
+            "underConstruction": false,
+            "label": "Сведения и документы",
+            "value": "3",
+            "disabled": false
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c33",
+      "name": "c33- Комментарий",
+      "type": "TextArea",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Сведения</p>",
+      "skipValidation": false,
+      "attrs": {
+        "readonly": false,
+        "charsAmount": 1000,
+        "testReadOnly": "no"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c34",
+      "name": "c34 - Запрошенные документы",
+      "type": "FileUploadComponent",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "hideTotalAvailableSize": false,
+        "hideTotalAvailableCount": false,
+        "isCycledComponent": false,
+        "uploads": [
+          {
+            "fileType": [
+              "JPG",
+              "JPEG",
+              "PDF",
+              "PNG",
+              "RAR",
+              "ZIP"
+            ],
+            "minSize": 1,
+            "notCompression": false,
+            "readonly": false,
+            "required": true,
+            "uploadId": "doc_14",
+            "maxFileCount": 10,
+            "label": "<p>Фото, скан или архив с документами</p><p><h6 class='explanation-blue'>\nПроверьте качество фото или скана<span>Убедитесь, что страницы хорошо видны, номер документа не прикрыт пальцами или не обрезан. Это важно, чтобы заявление приняли</span></h6></p>",
+            "title": "Документы, запрошенные ведомством",
+            "VKUpdfFileNameCheckBox": false,
+            "VKUtestReadOnly": "no"
+          }
+        ],
+        "maxSize": "268435456",
+        "maxFileCount": "10"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c35",
+      "name": "финал",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<div class='block--with-icon'> \n<img src='{staticDomainAssetsPath}/assets/icons/svg/house.svg'> <span style=\"clear: both\"><b>МКУ \"Белгородское парковочное пространство\"</b></span> \n</div>\n\n<p style=\"margin: 0px 0px 0px 37px\">308001, г. Белгород, ул. Вокзальная, д. 33а</p>\n\n<div class='block--with-icon'> \n</div>\n<div class='block--with-icon'> \n<img src='{staticDomainAssetsPath}/assets/icons/svg/clock.svg'>\n<span>Срок оказания услуги — до 7 рабочих дней</span>\n</div> \n<h5 class='mt-24 mb-12'>Что дальше </h5>\n${result}",
+      "skipValidation": false,
+      "attrs": {
+        "interpolationEnabled": true
+      },
+      "linkedValues": [
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "result",
+          "source": "c30",
+          "jsonPath": null,
+          "expressions": [
+            {
+              "when": "Получение",
+              "then": "Уведомление о получении парковочного разрешения придёт в личный кабинет",
+              "field": null
+            },
+            {
+              "when": "Изменение",
+              "then": "Уведомление о внесении изменений в парковочное разрешение придёт в личный кабинет",
+              "field": null
+            },
+            {
+              "when": "Аннулирование",
+              "then": "Уведомление об аннулировании парковочного разрешения придёт в личный кабинет",
+              "field": null
+            }
+          ],
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": null,
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        }
+      ],
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c36",
+      "name": "c36 Модель",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Модель</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "hint": "Например: i-PRO"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c37",
+      "name": "c37 ГРЗ",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Государственный номер</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "showMaskSymbols": false,
+        "mask": [
+          "/[АВЕКМНОРСТУХ]/i",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/",
+          "/[АВЕКМНОРСТУХ]/i",
+          "/[АВЕКМНОРСТУХ]/i",
+          "/\\d/",
+          "/\\d/",
+          "/\\d/"
+        ],
+        "revertCheckbox": false,
+        "hint": "Например:  А111АА111",
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "fstuc": "uppercase",
+        "validation": [
+          {
+            "VKUtypicalOrManual": "manual",
+            "type": "RegExp",
+            "value": "^[АВЕКМНОРСТУХ]\\d{3}[АВЕКМНОРСТУХ]{2}\\d{2,4}$",
+            "errorMsg": "Укажите в формате А111АА11",
+            "updateOn": "change",
+            "VKUvalidation": "nameLastname"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c38",
+      "name": "c38 Марка",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Марка</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "hint": "Например: Evolute"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c39",
+      "name": "c39 Марка",
+      "type": "StringInput",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p>Марка</p>",
+      "skipValidation": false,
+      "attrs": {
+        "hidden": false,
+        "showPlaceholderOnFocus": false,
+        "rank": false,
+        "revertCheckbox": false,
+        "isHalfWidth": false,
+        "testReadOnly": "no",
+        "readonly": false,
+        "hint": "Например: Evolute"
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c40",
+      "name": "c46",
+      "type": "InfoScr",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "<p><h3><center>Услуга доступна для граждан и руководителей организаций</center></h3></p>\n<font color=\"grey\"><center><p>Чтобы получить услугу, смените учётную запись\n</p>\n<p>Органы власти не могут быть получателями услуги согласно \n<a href=\"http://pravo.gov.ru/proxy/ips/?docbody=&nd=102140498\" target=\"_blank\">Федеральному закону от 27.07.2010 № 210-ФЗ</a>\n</p>\n",
+      "skipValidation": false,
+      "attrs": {
+        "interpolationEnabled": true,
+        "image": {
+          "src": "https://gu-st.ru/content/catalog/new/move_to.svg"
+        }
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c41",
+      "name": "c41",
+      "type": "QuestionScr",
+      "createOrder": true,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "",
+      "skipValidation": false,
+      "attrs": {
+        "answers": [
+          {
+            "label": "По адресу постоянной регистрации",
+            "value": "Постоянная",
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "attrs": {
+              "vkuRadio": "3",
+              "hasCustomContent": false
+            },
+            "disabled": false,
+            "underConstruction": false
+          },
+          {
+            "label": "По адресу временной регистрации",
+            "value": "Временная",
+            "type": "nextStep",
+            "action": "getNextScreen",
+            "disabled": false,
+            "attrs": {
+              "hasCustomContent": false,
+              "vkuRadio": "3"
+            },
+            "underConstruction": false
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c42",
+      "name": "c42- постоянная регистрация заявитель",
+      "type": "ConfirmAddress",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "fieldLabels": {
+          "addressLabel": "Адрес"
+        },
+        "actions": [
+          {
+            "value": "",
+            "type": "nextStepModal",
+            "label": "Редактировать",
+            "action": "service/actions/editUserAddress/permanentRegistry"
+          }
+        ],
+        "addrType": "permanentRegistry",
+        "fullAddressShowFrom": "fallback",
+        "vkuRegData": false,
+        "needNormalize": true,
+        "letterRoomEnabled": false,
+        "verifyInGar": false
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c44",
+      "name": "c44 Адрес временной регистрации",
+      "type": "ConfirmAddress",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": "",
+      "skipValidation": false,
+      "attrs": {
+        "fieldLabels": {
+          "addressLabel": "Адрес",
+          "registrationDateLabel": "Период пребывания"
+        },
+        "addrType": "tempAddress",
+        "actions": [
+          {
+            "label": "Редактировать",
+            "value": "",
+            "type": "nextStepModal",
+            "action": "service/actions/editUserAddress/tempAddress"
+          }
+        ],
+        "vkuRegData": false,
+        "fullAddressShowFrom": "fallback",
+        "needNormalize": true,
+        "letterRoomEnabled": false,
+        "verifyInGar": false
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": "reg_address_temp",
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c45",
+      "name": "Redirect",
+      "type": "Redirect",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {
+        "act": "Перенаправление по action",
+        "actions": [
+          {
+            "label": "dalee",
+            "action": "getNextScreen",
+            "type": "nextStep"
+          }
+        ]
+      },
+      "linkedValues": null,
+      "arguments": {},
+      "value": "",
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    },
+    {
+      "id": "c47",
+      "name": "ValueCalculator s20",
+      "type": "ValueCalculator",
+      "createOrder": false,
+      "checkForDuplicate": false,
+      "fieldsForCheck": null,
+      "clearCacheForComponentIds": [],
+      "label": null,
+      "skipValidation": false,
+      "attrs": {},
+      "linkedValues": [
+        {
+          "version": 1,
+          "definition": null,
+          "argument": "nextStep",
+          "source": null,
+          "jsonPath": null,
+          "expressions": null,
+          "defaultValue": null,
+          "activeOnly": null,
+          "activeCheckType": null,
+          "attrs": null,
+          "jsonLogic": {
+            "if": [
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "==": [
+                          "answer.c41.value",
+                          "Постоянная"
+                        ]
+                      },
+                      {
+                        "==": [
+                          "answer.c42.value.address.city",
+                          "Белгород"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "==": [
+                          "answer.c41.value",
+                          "Временная"
+                        ]
+                      },
+                      {
+                        "==": [
+                          "answer.c42.value.address.city",
+                          "Белгород"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "==": [
+                          "answer.c41.value",
+                          "Временная"
+                        ]
+                      },
+                      {
+                        "==": [
+                          "answer.c44.value.address.city",
+                          "Белгород"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "qviz",
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "==": [
+                          "answer.c41.value",
+                          "Постоянная"
+                        ]
+                      },
+                      {
+                        "!=": [
+                          "answer.c42.value.address.city",
+                          "Белгород"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "==": [
+                          "answer.c41.value",
+                          "Временная"
+                        ]
+                      },
+                      {
+                        "!=": [
+                          "answer.c42.value.address.city",
+                          "Белгород"
+                        ]
+                      },
+                      {
+                        "!=": [
+                          "answer.c44.value.address.city",
+                          "Белгород"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "end"
+            ]
+          },
+          "function": null,
+          "converterSettings": null,
+          "jsonSource": false
+        }
+      ],
+      "arguments": {},
+      "value": null,
+      "required": true,
+      "suggestionId": null,
+      "analyticsTag": null,
+      "sendAnalytics": false,
+      "pronounceText": null,
+      "pronounceTextType": null,
+      "businessEntity": null,
+      "notUseInVm": false
+    }
+  ],
+  "initScreens": null,
+  "stageRules": {},
+  "screenRules": {
+    "s1": [
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "isNull",
+            "args": null,
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          },
+          {
+            "fieldType": "Date",
+            "predicate": "after",
+            "args": [
+              {
+                "value": "birthDate",
+                "type": "ProtectedField"
+              },
+              {
+                "value": "day",
+                "type": "UserConst"
+              },
+              {
+                "value": "{\"year\": 18, \"month\": 0, \"day\": 0}",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": null,
+            "variable": "today",
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s7",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "isNull",
+            "args": null,
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          },
+          {
+            "fieldType": "Date",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "birthDate",
+                "type": "ProtectedField"
+              },
+              {
+                "value": "day",
+                "type": "UserConst"
+              },
+              {
+                "value": "{\"year\": 18, \"month\": 0, \"day\": 0}",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": null,
+            "variable": "today",
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s7",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "LEGAL",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          },
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "true",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "userRole",
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s19",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "Date",
+            "predicate": "before",
+            "args": [
+              {
+                "value": "birthDate",
+                "type": "ProtectedField"
+              },
+              {
+                "value": "day",
+                "type": "UserConst"
+              },
+              {
+                "value": "{\"year\": 18, \"month\": 0, \"day\": 0}",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": null,
+            "variable": "today",
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s15",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "false",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "userRole",
+            "variable": null,
+            "visited": null,
+            "value": null
+          },
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "LEGAL",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s24",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "AGENCY",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s32",
+        "cycleInitializer": false
+      }
+    ],
+    "s7": [
+      {
+        "conditions": [],
+        "nextDisplay": "s19",
+        "cycleInitializer": false
+      }
+    ],
+    "s19": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Получение"
+          }
+        ],
+        "nextDisplay": "s25",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Изменение"
+          }
+        ],
+        "nextDisplay": "s25",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Аннулирование"
+          }
+        ],
+        "nextDisplay": "s13",
+        "cycleInitializer": false
+      }
+    ],
+    "s21": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c8",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Представитель ФЛ за ЮЛ"
+          }
+        ],
+        "nextDisplay": "s17",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c8",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Заявитель ФЛ"
+          },
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Получение"
+          }
+        ],
+        "nextDisplay": "s18",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c8",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Заявитель ФЛ"
+          },
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Изменение"
+          }
+        ],
+        "nextDisplay": "s18",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "LEGAL",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          },
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Получение"
+          }
+        ],
+        "nextDisplay": "s18",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "LEGAL",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          },
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Изменение"
+          }
+        ],
+        "nextDisplay": "s18",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c8",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Заявитель ФЛ"
+          },
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Аннулирование"
+          }
+        ],
+        "nextDisplay": "s20",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "LEGAL",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          },
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Аннулирование"
+          }
+        ],
+        "nextDisplay": "s20",
+        "cycleInitializer": false
+      }
+    ],
+    "s13": [
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "isNull",
+            "args": null,
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s4",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "LEGAL",
+                "type": "UserConst"
+              }
+            ],
+            "field": null,
+            "protectedField": "orgType",
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s11",
+        "cycleInitializer": false
+      }
+    ],
+    "s4": [
+      {
+        "conditions": [],
+        "nextDisplay": "s2",
+        "cycleInitializer": false
+      }
+    ],
+    "s2": [
+      {
+        "conditions": [],
+        "nextDisplay": "s3",
+        "cycleInitializer": false
+      }
+    ],
+    "s3": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c8",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Представитель ФЛ за ЮЛ"
+          }
+        ],
+        "nextDisplay": "s5",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [],
+        "nextDisplay": "s33",
+        "cycleInitializer": false
+      }
+    ],
+    "s5": [
+      {
+        "conditions": [],
+        "nextDisplay": "s8",
+        "cycleInitializer": false
+      }
+    ],
+    "s8": [
+      {
+        "conditions": [],
+        "nextDisplay": "s9",
+        "cycleInitializer": false
+      }
+    ],
+    "s9": [
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "notEquals",
+            "args": [
+              {
+                "value": "Белгород",
+                "type": "UserConst"
+              }
+            ],
+            "field": "c13.value.city",
+            "protectedField": null,
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s10",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "Белгород",
+                "type": "UserConst"
+              }
+            ],
+            "field": "c13.value.city",
+            "protectedField": null,
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s23",
+        "cycleInitializer": false
+      }
+    ],
+    "s11": [
+      {
+        "conditions": [],
+        "nextDisplay": "s12",
+        "cycleInitializer": false
+      }
+    ],
+    "s12": [
+      {
+        "conditions": [],
+        "nextDisplay": "s14",
+        "cycleInitializer": false
+      }
+    ],
+    "s14": [
+      {
+        "conditions": [],
+        "nextDisplay": "s16",
+        "cycleInitializer": false
+      }
+    ],
+    "s16": [
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "Белгород",
+                "type": "UserConst"
+              }
+            ],
+            "field": "c20.value.address.city",
+            "protectedField": null,
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s22",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "notEquals",
+            "args": [
+              {
+                "value": "Белгород",
+                "type": "UserConst"
+              }
+            ],
+            "field": "c20.value.address.city",
+            "protectedField": null,
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s10",
+        "cycleInitializer": false
+      }
+    ],
+    "s17": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Получение"
+          }
+        ],
+        "nextDisplay": "s18",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Изменение"
+          }
+        ],
+        "nextDisplay": "s18",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Аннулирование"
+          }
+        ],
+        "nextDisplay": "s20",
+        "cycleInitializer": false
+      }
+    ],
+    "s18": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c28",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "ПТС"
+          }
+        ],
+        "nextDisplay": "s20",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c28",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "СТС"
+          }
+        ],
+        "nextDisplay": "s26",
+        "cycleInitializer": false
+      }
+    ],
+    "s22": [
+      {
+        "conditions": [],
+        "nextDisplay": "s23",
+        "cycleInitializer": false
+      }
+    ],
+    "s23": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Получение"
+          }
+        ],
+        "nextDisplay": "s21",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Аннулирование"
+          }
+        ],
+        "nextDisplay": "s21",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c30",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Изменение"
+          }
+        ],
+        "nextDisplay": "s31",
+        "cycleInitializer": false
+      }
+    ],
+    "s25": [
+      {
+        "conditions": [],
+        "nextDisplay": "s13",
+        "cycleInitializer": false
+      }
+    ],
+    "s26": [
+      {
+        "conditions": [],
+        "nextDisplay": "s20",
+        "cycleInitializer": false
+      }
+    ],
+    "s27": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c32",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "1"
+          }
+        ],
+        "nextDisplay": "s28",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c32",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "3"
+          }
+        ],
+        "nextDisplay": "s28",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c32",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "2"
+          }
+        ],
+        "nextDisplay": "s29",
+        "cycleInitializer": false
+      }
+    ],
+    "s28": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c32",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "1"
+          }
+        ],
+        "nextDisplay": "s30",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c32",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "3"
+          }
+        ],
+        "nextDisplay": "s29",
+        "cycleInitializer": false
+      }
+    ],
+    "s29": [
+      {
+        "conditions": [],
+        "nextDisplay": "s30",
+        "cycleInitializer": false
+      }
+    ],
+    "s31": [
+      {
+        "conditions": [],
+        "nextDisplay": "s21",
+        "cycleInitializer": false
+      }
+    ],
+    "s33": [
+      {
+        "conditions": [],
+        "nextDisplay": "s34",
+        "cycleInitializer": false
+      }
+    ],
+    "s34": [
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c41",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Временная"
+          }
+        ],
+        "nextDisplay": "s35",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": null,
+            "predicate": null,
+            "args": null,
+            "field": "c41",
+            "protectedField": null,
+            "variable": null,
+            "visited": true,
+            "value": "Постоянная"
+          }
+        ],
+        "nextDisplay": "s36",
+        "cycleInitializer": false
+      }
+    ],
+    "s35": [
+      {
+        "conditions": [],
+        "nextDisplay": "s36",
+        "cycleInitializer": false
+      }
+    ],
+    "s36": [
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "end",
+                "type": "UserConst"
+              }
+            ],
+            "field": "c47.value.arguments.nextStep",
+            "protectedField": null,
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s6",
+        "cycleInitializer": false
+      },
+      {
+        "conditions": [
+          {
+            "fieldType": "String",
+            "predicate": "equals",
+            "args": [
+              {
+                "value": "qviz",
+                "type": "UserConst"
+              }
+            ],
+            "field": "c47.value.arguments.nextStep",
+            "protectedField": null,
+            "variable": null,
+            "visited": null,
+            "value": null
+          }
+        ],
+        "nextDisplay": "s23",
+        "cycleInitializer": false
+      }
+    ]
+  },
+  "cycledScreenRules": {},
+  "overrideSubServiceAttrs": [],
+  "init": "s1",
+  "draftTtl": 90,
+  "orderTtl": null,
+  "closedByCookie": false,
+  "valueClosingCookie": null,
+  "alwaysContinueScenario": false,
+  "serviceIds": null,
+  "targetIds": {
+    "defaultTargetId": "-60077405",
+    "defaultFrgu3ServiceCardNumber": null,
+    "defaultFrgu3SubServiceNumber": null,
+    "ids": [],
+    "frgu3ids": null
+  },
+  "smevEnv": null,
+  "multipleOrders": true,
+  "clarifications": null,
+  "highloadParameters": null,
+  "rateLimits": null,
+  "statusTransformationRules": {
+    "14": [
+      {
+        "operation": "setCurrentScreen",
+        "spec": {
+          "screen": "s27",
+          "cleanApplicantAnswers": []
+        }
+      }
+    ]
+  },
+  "transformation": null,
+  "saveDraftsAtScreens": [],
+  "suggestionRoles": null,
+  "bookingInfo": null,
+  "answerServicePrefix": null,
+  "parameters": null,
+  "smevOrderStatuses": [],
+  "sendToServiceTopic": false,
+  "analyticsTags": [],
+  "compareRegions": false,
+  "acceptCookies": [],
+  "version": 1,
+  "sentTimeFormat": null,
+  "modalWindowOnError": {},
+  "cancelCalcStage": false,
+  "catalog": {
+    "epguCode": "1",
+    "passCode": "677405"
+  },
+  "spConfig": null,
+  "spConfigV2": null,
+  "multilanguageEnabled": false,
+  "agencyNotLegal": true,
+  "reuseDraftTransformationRules": {
+    "enabled": false,
+    "cleanApplicantAnswers": []
+  },
+  "versionChangedProperties": {
+    "deleteDraftOnVersionChangedIn15Status": false
+  },
+  "requiredTags": {
+    "noRegion": true,
+    "implementerRegion": null
+  },
+  "versionOrDefault": 1,
+  "availableOrderStatuses": [
+    0,
+    14,
+    15,
+    25,
+    91,
+    93,
+    98
+  ]
+}

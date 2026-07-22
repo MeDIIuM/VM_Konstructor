@@ -66,6 +66,7 @@ type VmParamSet = {
   params: VmParam[];
   condition?: string;
   loop?: string;
+  innerLoop?: string;
 };
 
 type AnalysisResponse = {
@@ -84,6 +85,7 @@ type AnalysisResponse = {
     serviceFields: ServiceField[];
     params: VmParam[];
     paramSets: VmParamSet[];
+    blockOrder?: string[];
   };
 };
 
@@ -109,6 +111,8 @@ export function App() {
   const [settings, setSettings] = useState<VmDocumentSettings | null>(null);
   const [params, setParams] = useState<VmParam[]>([]);
   const [paramSets, setParamSets] = useState<VmParamSet[]>([]);
+  const [blockOrder, setBlockOrder] = useState<string[]>([]);
+  const [draggedBlockIds, setDraggedBlockIds] = useState<string[]>([]);
   const [draggedParamIds, setDraggedParamIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>("");
@@ -127,11 +131,31 @@ export function App() {
   const excludedNestedItems = useMemo(() => groupTemplateItems(excludedNestedParams), [excludedNestedParams]);
   const includedSetItems = useMemo(() => groupParamSetItems(includedParamSets), [includedParamSets]);
   const excludedSetItems = useMemo(() => groupParamSetItems(excludedParamSets), [excludedParamSets]);
-  const includedSetCount = useMemo(
+  const orderIndex = useMemo(() => new Map(blockOrder.map((id, index) => [id, index])), [blockOrder]);
+  const orderItems = <T extends { ids: string[] },>(items: T[]) => [...items].sort((left, right) => {
+    const leftIndex = Math.min(...left.ids.map((id) => orderIndex.get(id) ?? Number.MAX_SAFE_INTEGER));
+    const rightIndex = Math.min(...right.ids.map((id) => orderIndex.get(id) ?? Number.MAX_SAFE_INTEGER));
+    return leftIndex - rightIndex;
+  });
+  const includedBlocks = orderItems([
+    ...includedSetItems.map((item) => ({ kind: "set" as const, key: `set-${item.key}`, ids: item.kind === "set" ? [item.set.id] : item.sets.map((set) => set.id), item })),
+    ...includedItems.map((item) => ({ kind: "param" as const, key: `param-${item.key}`, ids: item.kind === "param" ? [item.param.id] : item.params.map((param) => param.id), item }))
+  ]);
+  const excludedBlocks = orderItems([
+    ...excludedSetItems.map((item) => ({ kind: "set" as const, key: `set-${item.key}`, ids: item.kind === "set" ? [item.set.id] : item.sets.map((set) => set.id), item })),
+    ...excludedItems.map((item) => ({ kind: "param" as const, key: `param-${item.key}`, ids: item.kind === "param" ? [item.param.id] : item.params.map((param) => param.id), item }))
+  ]);  const includedSetCount = useMemo(
     () => paramSets.reduce((total, set) => total + set.params.filter((param) => param.processed).length, 0),
     [paramSets]
   );
   const excludedSetCount = excludedNestedParams.length;
+  const requiredFieldNames = ["ServiceCode", "srguDepartmentName"];
+  const missingRequiredFields = requiredFieldNames.filter((name) =>
+    !serviceFields.find((field) => field.name === name)?.value.trim()
+  );
+const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?.value.trim() ?? "";
+  const srguDepartmentName = serviceFields.find((field) => field.name === "srguDepartmentName")?.value.trim() ?? "";
+  const canGenerate = missingRequiredFields.length === 0 && !busy;
 
   async function analyze() {
     if (!jsonFile || !xsdFile) {
@@ -161,6 +185,10 @@ export function App() {
       setServiceFields(result.draft.serviceFields);
       setParams(result.draft.params);
       setParamSets(result.draft.paramSets);
+      setBlockOrder(result.draft.blockOrder ?? [
+        ...result.draft.paramSets.map((set) => set.id),
+        ...result.draft.params.map((param) => param.id)
+      ]);
       setStep("mapping");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Неизвестная ошибка анализа.");
@@ -170,6 +198,10 @@ export function App() {
   }
 
   async function generateVm() {
+    if (missingRequiredFields.length > 0) {
+      setError(`Заполните обязательные поля: ${missingRequiredFields.join(", ")}.`);
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -181,12 +213,14 @@ export function App() {
           settings,
           serviceFields,
           params,
-          paramSets
+          paramSets,
+          blockOrder
         })
       });
 
       if (!response.ok) {
-        throw new Error("Не удалось сформировать VM-шаблон.");
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.error ?? "Не удалось сформировать VM-шаблон.");
       }
 
       const blob = await response.blob();
@@ -234,10 +268,12 @@ export function App() {
   }
 
   function moveParam(id: string, direction: -1 | 1) {
+    moveBlockIds([id], direction);
     setParams((current) => moveById(current, id, direction));
   }
 
   function moveParamSetBlock(ids: string[], direction: -1 | 1) {
+    moveBlockIds(ids, direction);
     const selected = new Set(ids);
     setParamSets((current) => {
       const moving = current.filter((set) => selected.has(set.id));
@@ -282,9 +318,51 @@ export function App() {
     });
   }
 
+  function moveBlockIds(ids: string[], direction: -1 | 1) {
+    const selected = new Set(ids);
+    setBlockOrder((current) => {
+      const moving = current.filter((id) => selected.has(id));
+      if (moving.length === 0) return current;
+      const rest = current.filter((id) => !selected.has(id));
+      const firstIndex = current.findIndex((id) => selected.has(id));
+      const previousId = [...current.slice(0, firstIndex)].reverse().find((id) => !selected.has(id));
+      const lastIndex = Math.max(...ids.map((id) => current.indexOf(id)));
+      const nextId = current.slice(lastIndex + 1).find((id) => !selected.has(id));
+      let insertAt = direction < 0
+        ? (previousId ? rest.indexOf(previousId) : 0)
+        : (nextId ? rest.indexOf(nextId) + 1 : rest.length);
+      insertAt = Math.max(0, Math.min(rest.length, insertAt));
+      const next = [...rest];
+      next.splice(insertAt, 0, ...moving);
+      return next;
+    });
+  }
+  function moveBlocksBefore(ids: string[], targetId: string) {
+    const selected = new Set(ids);
+    if (selected.size === 0 || selected.has(targetId)) return;
+    setBlockOrder((current) => {
+      const moving = current.filter((id) => selected.has(id));
+      const rest = current.filter((id) => !selected.has(id));
+      const targetIndex = rest.indexOf(targetId);
+      if (moving.length === 0 || targetIndex < 0) return current;
+      const next = [...rest];
+      next.splice(targetIndex, 0, ...moving);
+      return next;
+    });
+  }
+
+  function beginBlockDrag(ids: string[]) {
+    setDraggedBlockIds(ids);
+  }
+
+  function dropBlocksBefore(targetId: string, ids = draggedBlockIds) {
+    moveBlocksBefore(ids, targetId);
+    setDraggedBlockIds([]);
+  }
   function createParamSet() {
     const index = paramSets.length + 1;
     const id = `manual_set_${Date.now()}`;
+    setBlockOrder((current) => [...current, id]);
     setParamSets((current) => [
       ...current,
       {
@@ -307,6 +385,22 @@ export function App() {
     setDraggedParamIds([]);
   }
 
+  function moveDraggedParamsToSet(setId: string) {
+    if (draggedParamIds.length === 0) return;
+    const selected = new Set(draggedParamIds);
+    const moving = [
+      ...params.filter((param) => selected.has(param.id)),
+      ...paramSets.flatMap((set) => set.params.filter((param) => selected.has(param.id)))
+    ].filter((param, index, items) => items.findIndex((item) => item.id === param.id) === index)
+      .map((param) => ({ ...param, processed: true }));
+    setParams((current) => current.filter((param) => !selected.has(param.id)));
+    setBlockOrder((current) => current.filter((id) => !selected.has(id)));
+    setParamSets((current) => current.map((set) => ({
+      ...set,
+      params: set.id === setId ? [...set.params.filter((param) => !selected.has(param.id)), ...moving] : set.params.filter((param) => !selected.has(param.id))
+    })));
+    setDraggedParamIds([]);
+  }
   function removeFromSet(setId: string, paramId: string) {
     const owner = paramSets.find((set) => set.id === setId);
     const param = owner?.params.find((item) => item.id === paramId);
@@ -322,6 +416,7 @@ export function App() {
       )
     );
     setParams((current) => [...current, param]);
+    setBlockOrder((current) => current.includes(param.id) ? current : [...current, param.id]);
   }
 
   return (
@@ -428,14 +523,16 @@ export function App() {
             <div>
               <h2>Настройка VM-шаблона</h2>
               <p>Соберите состав шаблона: добавьте нужные пункты, уберите лишние и сформируйте VM-файл.</p>
+              {missingRequiredFields.length > 0 && <p className="requiredHint">Заполните обязательные поля: {missingRequiredFields.join(", ")}.</p>}
             </div>
-            <button className="primary" onClick={generateVm} disabled={busy}>
+            <button className="primary" onClick={generateVm} disabled={!canGenerate} title={missingRequiredFields.length > 0 ? `Заполните: ${missingRequiredFields.join(", ")}` : undefined}>
               {busy ? "Формирование..." : "Сформировать VM-шаблон"}
             </button>
           </div>
 
           <div className="summaryGrid">
-            <div><strong>{serviceFields.find((field) => field.name === "ServiceCode")?.value ?? "-"}</strong><span>Код услуги</span></div>
+            <div><strong className={!serviceCode ? "requiredValue" : undefined}>{serviceCode || "Не заполнен"}</strong><span>Код услуги</span></div>
+            <div><strong className={!srguDepartmentName ? "requiredValue" : undefined}>{srguDepartmentName || "Не заполнен"}</strong><span>Наименование ведомства</span></div>
             <div><strong>{includedParams.length + includedSetCount}</strong><span>Пунктов в шаблоне</span></div>
             <div><strong>{excludedParams.length + excludedSetCount}</strong><span>Не добавлены</span></div>
             <div><strong>{pendingMappings.length}</strong><span>Требуют внимания</span></div>
@@ -445,10 +542,12 @@ export function App() {
             <summary>Реквизиты XML-запроса</summary>
             <div className="fieldGrid compactGrid">
               {serviceFields.map((field, index) => (
-                <label className="compactField" key={field.name}>
+                <label className={requiredFieldNames.includes(field.name) && !field.value.trim() ? "compactField requiredField" : "compactField"} key={field.name}>
                   <span>{field.name}</span>
                   <input
                     value={field.value}
+                    required={requiredFieldNames.includes(field.name)}
+                    aria-invalid={requiredFieldNames.includes(field.name) && !field.value.trim()}
                     onChange={(event) => setServiceFields((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, value: event.target.value } : item))}
                   />
                 </label>
@@ -530,6 +629,7 @@ export function App() {
                       onDragStart={setDraggedParamIds}
                       onMoveBlock={moveParamSetBlock}
                       onSetDrop={moveParamSetBlockBefore}
+                      onParamDropToSet={moveDraggedParamsToSet}
                       upDisabled={index === 0}
                       downDisabled={index === excludedSetItems.length - 1}
                     />
@@ -572,69 +672,65 @@ export function App() {
                 </header>
                 <div className="sectionHint">Пункты из этого списка попадут в итоговый файл.</div>
                 <div className="templateList">
-                  {includedSetItems.map((item, index) => (
-                    <ParamSetItemCard
-                      key={item.key}
-                      item={item}
-                      onChangeSet={updateParamSet}
-                      onChangeParam={updateParam}
-                      onChangeParams={updateParams}
-                      onDragStart={setDraggedParamIds}
-                      onMoveBlock={moveParamSetBlock}
-                      onSetDrop={moveParamSetBlockBefore}
-                      upDisabled={index === 0}
-                      downDisabled={index === includedSetItems.length - 1}
-                    />
-                  ))}
-                  {false && paramSets.map((set) => (
-                    <details className="setSummary" key={set.id}>
-                      <summary>
-                        <strong>{set.value}</strong>
-                        <span>{set.params.filter((param) => param.processed).length} Param</span>
-                      </summary>
-                      <div className="setSummaryFields">
-                        <label>
-                          <span>Техническое имя</span>
-                          <input value={set.name} onChange={(event) => updateParamSet(set.id, { name: event.target.value })} />
-                        </label>
-                        <label>
-                          <span>Название блока</span>
-                          <input value={set.value} onChange={(event) => updateParamSet(set.id, { value: event.target.value })} />
-                        </label>
+                  {includedBlocks.map((block, index) => (
+                    <div className="orderedBlock" key={block.key}>
+                      <div
+                        className="blockDragHandle"
+                        draggable
+                        title="Зажмите и перетащите блок"
+                        onDragStart={(event) => {
+                          beginBlockDrag(block.ids);
+                          event.dataTransfer.setData("application/x-vm-block-ids", JSON.stringify(block.ids));
+                          event.dataTransfer.effectAllowed = "move";
+                          if (block.kind === "param") {
+                            setDraggedParamIds(block.ids);
+                          } else {
+                            writeDraggedSetIds(event, block.ids);
+                          }
+                        }}
+                        onDragOver={(event) => event.preventDefault()}
+                        onDrop={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          const transferred = event.dataTransfer.getData("application/x-vm-block-ids");
+                          const ids = transferred ? JSON.parse(transferred) as string[] : draggedBlockIds;
+                          dropBlocksBefore(block.ids[0], ids);
+                        }}
+                      >
+                        <span aria-hidden="true">⠿</span>
+                        <span>Перетащить блок</span>
                       </div>
-                      {set.params.map((param) => (
-                        <ParamCard
-                          key={param.id}
-                          param={param}
-                          compact
-                          onChange={(patch) => updateParam(param.id, patch)}
-                          onDragStart={() => setDraggedParamIds([param.id])}
-                          onMoveUp={() => undefined}
-                          onMoveDown={() => undefined}
-                          upDisabled
-                          downDisabled
+                      {block.kind === "set" ? (
+                        <ParamSetItemCard
+                          item={block.item}
+                          onChangeSet={updateParamSet}
+                          onChangeParam={updateParam}
+                          onChangeParams={updateParams}
+                          onDragStart={setDraggedParamIds}
+                          onMoveBlock={moveParamSetBlock}
+                          onSetDrop={moveParamSetBlockBefore}
+                          onParamDropToSet={moveDraggedParamsToSet}
+                          upDisabled={index === 0}
+                          downDisabled={index === includedBlocks.length - 1}
                         />
-                      ))}
-                    </details>
-                  ))}
-                  {includedItems.map((item, index) => (
-                    <TemplateItemCard
-                      key={item.key}
-                      item={item}
-                      onChangeParam={updateParam}
-                      onChangeParams={updateParams}
-                      onDragStart={setDraggedParamIds}
-                      onMoveParam={moveParam}
-                      upDisabled={index === 0}
-                      downDisabled={index === includedItems.length - 1}
-                    />
-                  ))}
-                </div>
+                      ) : (
+                        <TemplateItemCard
+                          item={block.item}
+                          onChangeParam={updateParam}
+                          onChangeParams={updateParams}
+                          onDragStart={setDraggedParamIds}
+                          onMoveParam={moveParam}
+                          upDisabled={index === 0}
+                          downDisabled={index === includedBlocks.length - 1}
+                        />
+                      )}
+                    </div>
+                  ))}                </div>
               </section>
             </div>
             <footer className="panelFooter">
               <button onClick={createParamSet}>Создать ParamSet</button>
-              <button className="primary" onClick={generateVm} disabled={busy}>
+              <button className="primary" onClick={generateVm} disabled={!canGenerate} title={missingRequiredFields.length > 0 ? `Заполните: ${missingRequiredFields.join(", ")}` : undefined}>
                 {busy ? "Формирование..." : "Сформировать VM-шаблон"}
               </button>
             </footer>
@@ -705,6 +801,7 @@ function ParamSetItemCard(props: {
   onDragStart: (ids: string[]) => void;
   onMoveBlock: (ids: string[], direction: -1 | 1) => void;
   onSetDrop: (ids: string[], targetId: string) => void;
+  onParamDropToSet: (setId: string) => void;
   upDisabled: boolean;
   downDisabled: boolean;
 }) {
@@ -718,6 +815,7 @@ function ParamSetItemCard(props: {
         onDragStart={props.onDragStart}
         onMoveBlock={props.onMoveBlock}
         onSetDrop={props.onSetDrop}
+        onParamDropToSet={props.onParamDropToSet}
         upDisabled={props.upDisabled}
         downDisabled={props.downDisabled}
       />
@@ -733,7 +831,7 @@ function ParamSetItemCard(props: {
     <details
       className="setSummary setGroup draggableSet"
       draggable
-      onDragStart={(event) => writeDraggedSetIds(event, groupSets.map((set) => set.id))}
+      onDragStart={(event) => { if (!(event.target as HTMLElement).closest(".templateParam")) writeDraggedSetIds(event, groupSets.map((set) => set.id)); }}
       onDragOver={(event) => event.preventDefault()}
       onDrop={(event) => {
         event.preventDefault();
@@ -749,6 +847,7 @@ function ParamSetItemCard(props: {
           />
           <span>Добавить</span>
         </label>
+        <span className="dragHandle setDragHandle" title="Перетащить ParamSet" aria-hidden="true">⠿</span><span className="typeBadge setBadge">ParamSet</span>
         <strong>{props.item.value}</strong>
         <span>{props.item.sets.length} условий / {paramCount} Param</span>
       </summary>
@@ -773,6 +872,7 @@ function ParamSetItemCard(props: {
               onDragStart={props.onDragStart}
               onMoveBlock={props.onMoveBlock}
               onSetDrop={props.onSetDrop}
+              onParamDropToSet={props.onParamDropToSet}
               upDisabled
               downDisabled
             />
@@ -792,6 +892,7 @@ function ParamSetSummary(props: {
   onDragStart: (ids: string[]) => void;
   onMoveBlock: (ids: string[], direction: -1 | 1) => void;
   onSetDrop: (ids: string[], targetId: string) => void;
+  onParamDropToSet: (setId: string) => void;
   upDisabled: boolean;
   downDisabled: boolean;
 }) {
@@ -811,6 +912,7 @@ function ParamSetSummary(props: {
           <input value={props.set.value} onChange={(event) => props.onChangeSet(props.set.id, { value: event.target.value })} />
         </label>
       </div>
+      {props.set.params.length === 0 && <div className="emptySetDrop">Перетащите Param в этот ParamSet</div>}
       {props.set.params.map((param) => (
         <ParamCard
           key={param.id}
@@ -828,19 +930,23 @@ function ParamSetSummary(props: {
   );
 
   if (props.nested) {
-    return <div className="setNestedBody">{content}</div>;
+    return <div className="setNestedBody" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); event.stopPropagation(); props.onParamDropToSet(props.set.id); }}>{content}</div>;
   }
 
   return (
     <details
       className={props.nested ? "setSummary" : "setSummary draggableSet"}
       draggable={!props.nested}
-      onDragStart={(event) => !props.nested && writeDraggedSetIds(event, [props.set.id])}
+      onDragStart={(event) => { if (!props.nested && !(event.target as HTMLElement).closest(".templateParam")) writeDraggedSetIds(event, [props.set.id]); }}
       onDragOver={(event) => !props.nested && event.preventDefault()}
       onDrop={(event) => {
-        if (!props.nested) {
-          event.preventDefault();
-          props.onSetDrop(readDraggedSetIds(event), props.set.id);
+        event.preventDefault();
+        event.stopPropagation();
+        const setIds = readDraggedSetIds(event);
+        if (!props.nested && setIds.length > 0) {
+          props.onSetDrop(setIds, props.set.id);
+        } else {
+          props.onParamDropToSet(props.set.id);
         }
       }}
     >
@@ -853,6 +959,7 @@ function ParamSetSummary(props: {
           />
           <span>Добавить</span>
         </label>
+        <span className="dragHandle setDragHandle" title="Перетащить ParamSet" aria-hidden="true">⠿</span><span className="typeBadge setBadge">ParamSet</span>
         <strong>{props.set.value}</strong>
         <span>{processedCount} Param</span>
         {!props.nested && (
@@ -917,7 +1024,7 @@ function ParamGroupCard(props: {
   const allChecked = checkedCount === props.params.length;
 
   return (
-    <article className="param templateParam paramGroup" draggable onDragStart={props.onDragStart}>
+    <article className="param templateParam paramGroup">
       <div className="paramCompactRow groupRow">
         <label className="inline includeToggle">
           <input
@@ -932,6 +1039,8 @@ function ParamGroupCard(props: {
           />
           <span>Добавить</span>
         </label>
+        <span className="dragHandle" title="Перетащить" aria-hidden="true">⠿</span>
+        <span className="typeBadge paramBadge">Param</span>
         <div className="paramCompactText">
           <strong>{props.name}</strong>
           <span>{props.params.length} вариантов ответа</span>
@@ -974,7 +1083,7 @@ function ParamCard(props: {
   return (
     <article
       className={props.compact ? "param compact templateParam" : "param templateParam"}
-      draggable
+      draggable={Boolean(props.compact)}
       onDragStart={props.onDragStart}
     >
       <div className="paramCompactRow">
@@ -986,6 +1095,8 @@ function ParamCard(props: {
           />
           <span>Добавить</span>
         </label>
+        <span className="dragHandle" title="Перетащить" aria-hidden="true">⠿</span>
+        <span className="typeBadge paramBadge">Param</span>
         <div className="paramCompactText">
           <strong>{props.param.name}</strong>
           <span>{props.param.value}</span>

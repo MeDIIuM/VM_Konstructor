@@ -22,3 +22,32 @@ C:\Users\Пользователь\ВМ шаблоны\backend\obj\Debug\net8.0\V
 C:\Users\Пользователь\ВМ шаблоны\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.genruntimeconfig.cache
 C:\Users\Пользователь\ВМ шаблоны\backend\obj\Debug\net8.0\ref\VmTemplateBuilder.Api.dll
 C:\Users\Пользователь\ВМ шаблоны\backend\bin\Debug\net8.0\VmTemplateBuilder.Api.staticwebassets.runtime.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.pdb
+C:\Users\v.pozdeeva\VM_Konstructor\backend\bin\Debug\net8.0\VmTemplateBuilder.Api.staticwebassets.runtime.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\bin\Debug\net8.0\VmTemplateBuilder.Api.deps.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\bin\Debug\net8.0\VmTemplateBuilder.Api.runtimeconfig.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\bin\Debug\net8.0\VmTemplateBuilder.Api.dll
+C:\Users\v.pozdeeva\VM_Konstructor\backend\bin\Debug\net8.0\VmTemplateBuilder.Api.pdb
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.AssemblyInfoInputs.cache
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.AssemblyInfo.cs
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.csproj.CoreCompileInputs.cache
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.sourcelink.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\staticwebassets\msbuild.VmTemplateBuilder.Api.Microsoft.AspNetCore.StaticWebAssets.props
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\staticwebassets\msbuild.build.VmTemplateBuilder.Api.props
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.VmTemplateBuilder.Api.props
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.VmTemplateBuilder.Api.props
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\staticwebassets.pack.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\scopedcss\bundle\VmTemplateBuilder.Api.styles.css
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.dll
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\refint\VmTemplateBuilder.Api.dll
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\VmTemplateBuilder.Api.genruntimeconfig.cache
+C:\Users\v.pozdeeva\VM_Konstructor\backend\obj\Debug\net8.0\ref\VmTemplateBuilder.Api.dll
+C:\Users\v.pozdeeva\VM_Konstructor\backend\.verify-build\VmTemplateBuilder.Api.staticwebassets.runtime.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\.verify-build\VmTemplateBuilder.Api.deps.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\.verify-build\VmTemplateBuilder.Api.runtimeconfig.json
+C:\Users\v.pozdeeva\VM_Konstructor\backend\.verify-build\VmTemplateBuilder.Api.dll
+C:\Users\v.pozdeeva\VM_Konstructor\backend\.verify-build\VmTemplateBuilder.Api.pdb

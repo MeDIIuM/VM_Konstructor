@@ -42,20 +42,40 @@ app.MapPost("/api/analyze", async (HttpRequest request) =>
         return Results.BadRequest(new { error = "Загрузите один JSON формы и один XSD файл." });
     }
 
-    await using var jsonStream = jsonFile.OpenReadStream();
-    using var json = await JsonDocument.ParseAsync(jsonStream, new JsonDocumentOptions { AllowTrailingCommas = true });
+    try
+    {
+        await using var jsonStream = jsonFile.OpenReadStream();
+        using var json = await JsonDocument.ParseAsync(jsonStream, new JsonDocumentOptions { AllowTrailingCommas = true });
 
-    await using var xsdStream = xsdFile.OpenReadStream();
-    var xsd = await XDocument.LoadAsync(xsdStream, LoadOptions.None, CancellationToken.None);
+        await using var xsdStream = xsdFile.OpenReadStream();
+        var xsd = await XDocument.LoadAsync(xsdStream, LoadOptions.None, CancellationToken.None);
 
-    var analyzer = new FormAnalyzer();
-    var response = analyzer.Analyze(json.RootElement, xsd);
+        var analyzer = new FormAnalyzer();
+        var response = analyzer.Analyze(json.RootElement, xsd);
 
-    return Results.Ok(response);
+        return Results.Ok(response);
+    }
+    catch (JsonException exception)
+    {
+        return Results.BadRequest(new { error = $"Некорректный JSON формы: {exception.Message}" });
+    }
+    catch (System.Xml.XmlException exception)
+    {
+        return Results.BadRequest(new { error = $"Некорректная XSD-схема: {exception.Message}" });
+    }
 }).DisableAntiforgery();
 
 app.MapPost("/api/generate", (GenerateVmRequest request) =>
 {
+    var requiredFields = new[] { "ServiceCode", "srguDepartmentName" };
+    var missingFields = requiredFields.Where(requiredName =>
+        string.IsNullOrWhiteSpace(request.ServiceFields.FirstOrDefault(field =>
+            string.Equals(field.Name, requiredName, StringComparison.OrdinalIgnoreCase))?.Value)).ToArray();
+    if (missingFields.Length > 0)
+    {
+        return Results.BadRequest(new { error = $"Заполните обязательные поля: {string.Join(", ", missingFields)}." });
+    }
+
     var generator = new VmGenerator();
     var xml = generator.Generate(request);
     return Results.File(Encoding.UTF8.GetBytes(xml), "application/xml", "vm-template.xml");
@@ -114,7 +134,8 @@ public sealed record VmDraft(
     VmDocumentSettings Settings,
     List<ServiceField> ServiceFields,
     List<VmParam> Params,
-    List<VmParamSet> ParamSets);
+    List<VmParamSet> ParamSets,
+    List<string>? BlockOrder);
 
 public sealed record VmDocumentSettings(
     string RootElement,
@@ -138,14 +159,16 @@ public sealed record VmParamSet(
     string Value,
     List<VmParam> Params,
     string? Condition,
-    string? Loop);
+    string? Loop,
+    string? InnerLoop = null);
 
 public sealed record GenerateVmRequest(
     string? ServiceName,
     VmDocumentSettings? Settings,
     List<ServiceField> ServiceFields,
     List<VmParam> Params,
-    List<VmParamSet> ParamSets);
+    List<VmParamSet> ParamSets,
+    List<string>? BlockOrder);
 
 public sealed class FormAnalyzer
 {
@@ -219,7 +242,7 @@ public sealed class FormAnalyzer
                         id,
                         type,
                         CleanLabel(ReadString(component, "label") ?? ReadString(component, "name") ?? ""),
-                        IgnoredTypes.Contains(type) || ReadBool(component, "notUseInVm"),
+                        IgnoredTypes.Contains(type) || ReadBool(component, "notUseInVm") || IsComponentHidden(component),
                         ReadFields(component)));
                 }
             }
@@ -333,11 +356,11 @@ public sealed class FormAnalyzer
         var fields = new List<ServiceField>
         {
             new("OrderId", "$orderId"),
-            new("ServiceCode", ReadFirstScalar(root, "serviceIds") ?? InferServiceCode(root) ?? "$serviceCode"),
+            new("ServiceCode", ""),
             new("Name", serviceName ?? "$serviceName"),
             new("OKATO", "0"),
             new("srguDepartmentId", "0"),
-            new("srguDepartmentName", "$departmentName"),
+            new("srguDepartmentName", ""),
             new("srguServiceId", "$targetId"),
             new("srguServiceName", serviceName ?? "$serviceName"),
             new("srguServicePassportId", "$serviceId"),
@@ -375,22 +398,55 @@ public sealed class FormAnalyzer
                         break;
                     case "StringInput":
                     case "TextArea":
+                        var stringValue = $"${component.Id}.replace('&quot;','''')";
+                        var stringName = screen.Type.Equals("CUSTOM", StringComparison.OrdinalIgnoreCase) &&
+                                         screen.Header.Equals("Укажите данные получателя услуги", StringComparison.OrdinalIgnoreCase)
+                            ? component.Label
+                            : JoinName(screen.Header, component.Label);
+                        parameters.Add(new VmParam(
+                            $"p{paramId++}",
+                            stringName,
+                            stringValue,
+                            FilledCondition($"${component.Id}"),
+                            $"Экран {screen.Id}; Компонент {component.Id} ({component.Type})",
+                            true));
+                        break;
                     case "RadioInput":
-                        parameters.Add(SimpleParam(ref paramId, screen, component, $"${component.Id}"));
+                        foreach (var option in ReadSupportedValues(root, component.Id))
+                        {
+                            parameters.Add(new VmParam(
+                                $"p{paramId++}",
+                                JoinName(screen.Header, component.Label),
+                                option.Label,
+                                $"#if(${component.Id} && ${component.Id} == '{EscapeVelocity(option.Value)}')",
+                                $"Экран {screen.Id}; Вариант RadioInput {component.Id}",
+                                true));
+                        }
                         break;
                     case "DropDown":
-                    case "Lookup":
                         parameters.Add(SimpleParam(ref paramId, screen, component, $"${component.Id}['text']", $"${component.Id}"));
+                        break;
+                    case "Lookup":
+                        parameters.Add(SimpleParam(ref paramId, screen, component, $"${component.Id}"));
                         break;
                     case "DateInput":
                         parameters.Add(SimpleParam(ref paramId, screen, component, $"$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',${component.Id}))"));
                         break;
                     case "AddressInput":
-                    case "ConfirmAddress":
                         parameters.Add(SimpleParam(ref paramId, screen, component, $"${component.Id}['fullAddress']", $"${component.Id}['fullAddress']"));
                         break;
+                    case "ConfirmAddress":
+                        var addressValue = $"${component.Id}['address']['fullAddress']";
+                        parameters.Add(new VmParam(
+                            $"p{paramId++}",
+                            InferAddressName(root, component.Id),
+                            addressValue,
+                            FilledCondition(addressValue),
+                            $"Экран {screen.Id}; Компонент {component.Id} ({component.Type})",
+                            true));
+                        break;
                     case "ConfirmContact":
-                        var contactName = component.Label.Length > 0 ? component.Label : InferContactName(root, component.Id);
+                        var contactName = InferContactName(root, component.Id);
                         parameters.Add(new VmParam(
                             $"p{paramId++}",
                             JoinName(screen.Header, contactName),
@@ -409,6 +465,22 @@ public sealed class FormAnalyzer
                                 value,
                                 FilledCondition(value),
                                 $"Экран {screen.Id}; Поле персональных данных {component.Id}.{field.Key}",
+                                true));
+                        }
+                        break;
+                    case "ConfirmLegalData":
+                        foreach (var field in LegalDataFields(screen.Header))
+                        {
+                            var conditionValue = $"${component.Id}['storedValues']['{field.Key}']";
+                            var value = field.Key == "fullName"
+                                ? $"{conditionValue}.replace('&quot;','''')"
+                                : conditionValue;
+                            parameters.Add(new VmParam(
+                                $"p{paramId++}",
+                                field.Label,
+                                value,
+                                FilledCondition(conditionValue),
+                                $"Экран {screen.Id}; Поле данных организации {component.Id}.{field.Key}",
                                 true));
                         }
                         break;
@@ -439,16 +511,31 @@ public sealed class FormAnalyzer
                         }
                         break;
                     case "FileUploadComponent":
-                        sets.Add(new VmParamSet(
-                            $"set{docId}",
-                            $"doc{docId}",
-                            component.Label.Length > 0 ? component.Label : $"Документ {docId}",
-                            [
-                                new VmParam($"p{paramId++}", "Наименование файла", "$fi['fileName']", null, "Файл из загрузчика", true)
-                            ],
-                            $"#if(${component.Id} && ${component.Id} != '')",
-                            $"#foreach($dev in ${component.Id}['uploads'])\n#foreach($fi in $dev['value'])"));
-                        docId++;
+                        if (!screen.Type.Equals("UNIQUE", StringComparison.OrdinalIgnoreCase))
+                        {
+                            break;
+                        }
+
+                        foreach (var upload in ReadFileUploads(root, component.Id))
+                        {
+                            var uploadCondition = $"#if($dev['uploadId'] == \"{EscapeVelocity(upload.UploadId)}\")";
+                            var uploadSetCondition = $"#if(${component.Id} && ${component.Id} != '')";
+                            if (!string.IsNullOrWhiteSpace(upload.Condition))
+                            {
+                                uploadSetCondition = CombineConditions(upload.Condition, uploadSetCondition);
+                            }
+                            sets.Add(new VmParamSet(
+                                $"set{docId}",
+                                $"doc{docId}",
+                                upload.Title,
+                                [
+                                    new VmParam($"p{paramId++}", "Наименование файла", "$fi['fileName']", uploadCondition, $"Файл {component.Id}; uploadId {upload.UploadId}", true)
+                                ],
+                                uploadSetCondition,
+                                null,
+                                $"#foreach($dev in ${component.Id}['uploads'])\n#foreach($fi in $dev['value'])"));
+                            docId++;
+                        }
                         break;
                     case "RepeatableFields":
                     case "ChildrenList":
@@ -510,30 +597,17 @@ public sealed class FormAnalyzer
             }
         }
 
-        parameters = ExpandLinkedValueParams(root, parameters, ref paramId);
+        parameters = ExpandLinkedValueParams(root, screens, parameters, ref paramId);
 
-        var applicantComponentIds = screens
-            .SelectMany(s => s.Components)
-            .Where(c => c.Type is "ConfirmPersonalUserData" or "ConfirmContact" or "ConfirmAddress")
-            .Select(c => c.Id)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        if (applicantComponentIds.Count > 0)
+        var applicantSets = BuildApplicantParamSets(root, screens, parameters, ref paramId, out var groupedApplicantParamIds);
+        if (applicantSets.Count > 0)
         {
-            var applicantParams = parameters
-                .Where(p => applicantComponentIds.Any(id => DescriptionHasComponentId(p.Description, id)))
-                .ToList();
-
-            var applicantSets = BuildApplicantParamSets(root, screens, applicantParams, ref paramId);
-            if (applicantSets.Count > 0)
-            {
-                parameters.RemoveAll(p => applicantComponentIds.Any(id => DescriptionHasComponentId(p.Description, id)));
-                sets.InsertRange(0, applicantSets);
-            }
+            parameters.RemoveAll(param => groupedApplicantParamIds.Contains(param.Id));
+            sets.InsertRange(0, applicantSets);
         }
 
-        return new VmDraft(serviceName, settings, fields, parameters, sets);
+        return new VmDraft(serviceName, settings, fields, parameters, sets,
+            [.. sets.Select(set => set.Id), .. parameters.Select(param => param.Id)]);
     }
 
     private static VmDocumentSettings ReadDocumentSettings(XDocument xsd)
@@ -574,41 +648,171 @@ public sealed class FormAnalyzer
             true);
     }
 
-    private static List<VmParam> ExpandLinkedValueParams(JsonElement root, List<VmParam> parameters, ref int paramId)
+    private static List<VmParamSet> BuildApplicantParamSets(JsonElement root, List<FormScreen> screens, List<VmParam> parameters, ref int paramId, out HashSet<string> groupedParamIds)
     {
-        var result = new List<VmParam>();
-        foreach (var param in parameters)
+        groupedParamIds = new(StringComparer.OrdinalIgnoreCase);
+        var question = screens.FirstOrDefault(screen => screen.Type.Equals("QUESTION", StringComparison.OrdinalIgnoreCase) && screen.Header.Contains("За кого пода", StringComparison.OrdinalIgnoreCase));
+        var quiz = question?.Components.FirstOrDefault(component => component.Type.Equals("QuestionScr", StringComparison.OrdinalIgnoreCase));
+        if (question is null || quiz is null) return [];
+
+        var components = screens.SelectMany(screen => screen.Components).GroupBy(component => component.Id, StringComparer.OrdinalIgnoreCase).ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
+        var recipientScreens = screens.Where(screen => screen.Header.Contains("Укажите данные получателя услуги", StringComparison.OrdinalIgnoreCase)).Select(screen => screen.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var result = new List<VmParamSet>();
+        var setIndex = 1;
+
+        foreach (var answer in ReadQuestionAnswers(root, quiz.Id))
         {
-            var variableMatch = Regex.Match(param.Name, @"\$\{([^}]+)\}");
-            var screenMatch = Regex.Match(param.Description ?? "", @"Экран ([^;]+)");
-            if (!variableMatch.Success || !screenMatch.Success)
-            {
-                result.Add(param);
-                continue;
-            }
+            var representative = answer.Label.Contains("друг", StringComparison.OrdinalIgnoreCase) || answer.Label.Contains("работаю", StringComparison.OrdinalIgnoreCase) || answer.Label.Equals("За организацию", StringComparison.OrdinalIgnoreCase) || answer.Label.Equals("За ИП", StringComparison.OrdinalIgnoreCase);
+            var legal = answer.Label.Contains("организац", StringComparison.OrdinalIgnoreCase) || answer.Label.Contains("ИП", StringComparison.OrdinalIgnoreCase);
+            var selected = parameters.Where(param => IsApplicantParam(root, param, components, recipientScreens, representative, legal)).ToList();
+            if (selected.Count == 0) continue;
 
-            var variants = ReadLinkedValueVariants(root, screenMatch.Groups[1].Value, variableMatch.Groups[1].Value);
-            if (variants.Count == 0)
+            foreach (var param in selected) groupedParamIds.Add(param.Id);
+            var cloned = new List<VmParam>();
+            foreach (var param in selected)
             {
-                result.Add(param);
-                continue;
+                cloned.Add(param with { Id = $"p{paramId++}" });
             }
-
-            foreach (var variant in variants)
-            {
-                result.Add(param with
-                {
-                    Id = $"p{paramId++}",
-                    Name = param.Name.Replace(variableMatch.Value, variant.Text),
-                    Condition = CombineConditions(variant.Condition, param.Condition)
-                });
-            }
+            result.Add(new VmParamSet($"set_applicant_{setIndex++}", "Applicant", "Сведения о заявителе", cloned, $"#if(${quiz.Id} && ${quiz.Id} == '{EscapeVelocity(answer.Value)}')", null));
         }
 
         return result;
     }
 
-    private static List<(string Condition, string Text)> ReadLinkedValueVariants(JsonElement root, string screenId, string argument)
+    private static bool IsApplicantParam(JsonElement root, VmParam param, Dictionary<string, FormComponent> components, HashSet<string> recipientScreens, bool representative, bool legal)
+    {
+        var description = param.Description ?? "";
+        if (representative)
+        {
+            var screenMatch = Regex.Match(description, @"Экран ([^;]+)");
+            return screenMatch.Success && recipientScreens.Contains(screenMatch.Groups[1].Value) && components.Values.Any(component => component.Type is "StringInput" or "TextArea" && DescriptionHasComponentId(description, component.Id));
+        }
+
+        foreach (var component in components.Values.Where(component => DescriptionHasComponentId(description, component.Id)))
+        {
+            if (!legal && component.Type.Equals("ConfirmPersonalUserData", StringComparison.OrdinalIgnoreCase)) return true;
+            if (legal && component.Type.Equals("ConfirmLegalData", StringComparison.OrdinalIgnoreCase)) return true;
+            if (component.Type is "ConfirmContact" or "ConfirmAddress") return IsApplicantSupplement(root, component.Id, legal);
+        }
+        return false;
+    }
+
+    private static bool IsApplicantSupplement(JsonElement root, string componentId, bool legal)
+    {
+        var component = ReadComponents(root).GetValueOrDefault(componentId);
+        if (component.ValueKind != JsonValueKind.Object || !component.TryGetProperty("attrs", out var attrs)) return !legal;
+        var contactType = ReadString(attrs, "contactType");
+        if (!string.IsNullOrWhiteSpace(contactType)) return legal ? contactType.StartsWith("legal", StringComparison.OrdinalIgnoreCase) : contactType.StartsWith("personal", StringComparison.OrdinalIgnoreCase);
+        var addressType = ReadString(attrs, "addrType");
+        return legal ? addressType?.Equals("legalAddress", StringComparison.OrdinalIgnoreCase) == true : addressType?.Equals("legalAddress", StringComparison.OrdinalIgnoreCase) != true;
+    }
+private static List<VmParam> ExpandLinkedValueParams(
+        JsonElement root,
+        List<FormScreen> screens,
+        List<VmParam> parameters,
+        ref int paramId)
+    {
+        var result = new List<VmParam>();
+        foreach (var param in parameters)
+        {
+            result.AddRange(ExpandLinkedValueParam(root, screens, param, ref paramId, 0));
+        }
+
+        return result;
+    }
+
+    private static List<VmParam> ExpandLinkedValueParam(
+        JsonElement root,
+        List<FormScreen> screens,
+        VmParam param,
+        ref int paramId,
+        int depth)
+    {
+        if (depth >= 10)
+        {
+            return [param];
+        }
+
+        var variableMatch = Regex.Match(param.Name, @"\$\{([^}]+)\}");
+        if (!variableMatch.Success)
+        {
+            variableMatch = Regex.Match(param.Value, @"\$\{([^}]+)\}");
+        }
+
+        var screenMatch = Regex.Match(param.Description ?? "", @"Экран ([^;]+)");
+        if (!variableMatch.Success || !screenMatch.Success)
+        {
+            return [param];
+        }
+
+        var screen = screens.FirstOrDefault(item =>
+            item.Id.Equals(screenMatch.Groups[1].Value, StringComparison.OrdinalIgnoreCase));
+        if (screen is null)
+        {
+            return [param];
+        }
+
+        var token = variableMatch.Value;
+        var argument = variableMatch.Groups[1].Value;
+        var component = screen.Components.FirstOrDefault(item =>
+            DescriptionHasComponentId(param.Description, item.Id));
+
+        List<(string Condition, string Text)> variants;
+        if (screen.Header.Contains(token, StringComparison.Ordinal))
+        {
+            variants = ReadLinkedValueVariants(root, screen.Id, argument);
+        }
+        else if (component is not null && component.Label.Contains(token, StringComparison.Ordinal))
+        {
+            variants = ReadComponentLinkedValueVariants(root, component.Id, argument);
+        }
+        else
+        {
+            variants = component is null
+                ? []
+                : ReadComponentLinkedValueVariants(root, component.Id, argument);
+            if (variants.Count == 0)
+            {
+                variants = ReadLinkedValueVariants(root, screen.Id, argument);
+            }
+        }
+
+        if (variants.Count == 0)
+        {
+            return [param];
+        }
+
+        var result = new List<VmParam>();
+        foreach (var variant in variants)
+        {
+            var expanded = param with
+            {
+                Id = $"p{paramId++}",
+                Name = param.Name.Replace(token, variant.Text, StringComparison.Ordinal),
+                Value = param.Value.Replace(token, variant.Text, StringComparison.Ordinal),
+                Condition = CombineConditions(variant.Condition, param.Condition)
+            };
+            result.AddRange(ExpandLinkedValueParam(root, screens, expanded, ref paramId, depth + 1));
+        }
+
+        return result;
+    }
+
+    private static List<(string Condition, string Text)> ReadComponentLinkedValueVariants(
+        JsonElement root,
+        string componentId,
+        string argument)
+    {
+        var component = ReadComponents(root).GetValueOrDefault(componentId);
+        return component.ValueKind == JsonValueKind.Object
+            ? ReadLinkedValueVariants(component, argument)
+            : [];
+    }
+
+    private static List<(string Condition, string Text)> ReadLinkedValueVariants(
+        JsonElement root,
+        string screenId,
+        string argument)
     {
         if (!TryGetArray(root, "screens", out var screens))
         {
@@ -617,35 +821,76 @@ public sealed class FormAnalyzer
 
         foreach (var screen in screens.EnumerateArray())
         {
-            if (!string.Equals(ReadString(screen, "id"), screenId, StringComparison.OrdinalIgnoreCase) ||
-                !TryGetArray(screen, "linkedValues", out var linkedValues))
+            if (string.Equals(ReadString(screen, "id"), screenId, StringComparison.OrdinalIgnoreCase))
+            {
+                return ReadLinkedValueVariants(screen, argument);
+            }
+        }
+
+        return [];
+    }
+
+    private static List<(string Condition, string Text)> ReadLinkedValueVariants(
+        JsonElement owner,
+        string argument)
+    {
+        if (!TryGetArray(owner, "linkedValues", out var linkedValues))
+        {
+            return [];
+        }
+
+        foreach (var linkedValue in linkedValues.EnumerateArray())
+        {
+            if (linkedValue.ValueKind != JsonValueKind.Object ||
+                !string.Equals(ReadString(linkedValue, "argument"), argument, StringComparison.OrdinalIgnoreCase))
             {
                 continue;
             }
 
-            foreach (var linkedValue in linkedValues.EnumerateArray())
+            if (linkedValue.TryGetProperty("jsonLogic", out var jsonLogic) &&
+                jsonLogic.ValueKind == JsonValueKind.Object &&
+                TryGetArray(jsonLogic, "if", out var ifArray))
             {
-                if (!string.Equals(ReadString(linkedValue, "argument"), argument, StringComparison.OrdinalIgnoreCase) ||
-                    !linkedValue.TryGetProperty("jsonLogic", out var jsonLogic) ||
-                    !TryGetArray(jsonLogic, "if", out var ifArray))
+                var result = new List<(string Condition, string Text)>();
+                var items = ifArray.EnumerateArray().ToList();
+                for (var i = 0; i + 1 < items.Count; i += 2)
+                {
+                    var text = ReadScalarValue(items[i + 1]);
+                    var condition = JsonLogicToVelocity(items[i]);
+                    if (!string.IsNullOrWhiteSpace(text) && !string.IsNullOrWhiteSpace(condition))
+                    {
+                        result.Add((condition, CleanLabel(text)));
+                    }
+                }
+
+                if (result.Count > 0)
+                {
+                    return result;
+                }
+            }
+
+            if (TryGetArray(linkedValue, "expressions", out var expressions))
+            {
+                var source = ReadString(linkedValue, "source");
+                if (string.IsNullOrWhiteSpace(source))
                 {
                     continue;
                 }
 
                 var result = new List<(string Condition, string Text)>();
-                var items = ifArray.EnumerateArray().ToList();
-                for (var i = 0; i + 1 < items.Count; i += 2)
+                foreach (var expression in expressions.EnumerateArray())
                 {
-                    var text = items[i + 1].ValueKind == JsonValueKind.String ? CleanLabel(items[i + 1].GetString() ?? "") : "";
-                    if (string.IsNullOrWhiteSpace(text))
+                    var when = ReadString(expression, "when");
+                    var then = ReadString(expression, "then");
+                    if (string.IsNullOrWhiteSpace(when) || string.IsNullOrWhiteSpace(then))
                     {
                         continue;
                     }
 
-                    var condition = JsonLogicToVelocity(items[i]);
-                    if (!string.IsNullOrWhiteSpace(condition))
+                    var operand = LinkedValueSourceToVelocity(source, ReadString(expression, "field"));
+                    if (!string.IsNullOrWhiteSpace(operand))
                     {
-                        result.Add((condition, text));
+                        result.Add(($"{operand} == '{EscapeVelocity(when)}'", CleanLabel(then)));
                     }
                 }
 
@@ -656,6 +901,44 @@ public sealed class FormAnalyzer
         return [];
     }
 
+    private static string ReadScalarValue(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.String => value.GetString() ?? "",
+        JsonValueKind.Number or JsonValueKind.True or JsonValueKind.False => value.GetRawText(),
+        _ => ""
+    };
+
+    private static string LinkedValueSourceToVelocity(string source, string? field)
+    {
+        var value = source.Trim();
+        if (value.StartsWith("answer.", StringComparison.OrdinalIgnoreCase))
+        {
+            value = value["answer.".Length..];
+        }
+        else if (value.StartsWith("protected.", StringComparison.OrdinalIgnoreCase))
+        {
+            value = value["protected.".Length..];
+        }
+
+        var parts = value.Split('.', StringSplitOptions.RemoveEmptyEntries).ToList();
+        if (parts.Count == 0)
+        {
+            return "";
+        }
+
+        var variable = parts[0].TrimStart('$');
+        parts.RemoveAt(0);
+        if (parts.Count > 0 && parts[0].Equals("value", StringComparison.OrdinalIgnoreCase))
+        {
+            parts.RemoveAt(0);
+        }
+        if (!string.IsNullOrWhiteSpace(field))
+        {
+            parts.AddRange(field.Split('.', StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        return $"${variable}{string.Concat(parts.Select(part => $"['{EscapeVelocity(part)}']"))}";
+    }
     private static string ResolveLinkedText(JsonElement root, string screenId, string text)
     {
         return Regex.Replace(text, @"\$\{([^}]+)\}", match =>
@@ -708,6 +991,13 @@ public sealed class FormAnalyzer
         if (operand.ValueKind == JsonValueKind.String)
         {
             var value = operand.GetString() ?? "";
+            var protectedMatch = Regex.Match(value, @"^protected\.([A-Za-z_][A-Za-z0-9_]*)(?:\.(.+))?$");
+            if (protectedMatch.Success)
+            {
+                var variable = protectedMatch.Groups[1].Value;
+                var path = protectedMatch.Groups[2].Success ? protectedMatch.Groups[2].Value : "";
+                return $"${variable}{string.Concat(path.Split('.', StringSplitOptions.RemoveEmptyEntries).Select(part => $"['{part}']"))}";
+            }
             var match = Regex.Match(value, @"^answer\.(c\d+)\.value(?:\.(.+))?$");
             if (match.Success)
             {
@@ -735,7 +1025,7 @@ public sealed class FormAnalyzer
             return $"#if({left})";
         }
 
-        return $"#if(({left}) && ({rightInner}))";
+        return $"#if({left} && {rightInner})";
     }
 
     private static string IfInner(string? condition)
@@ -808,6 +1098,24 @@ public sealed class FormAnalyzer
 
         switch (component.Type)
         {
+            case "StringInput":
+            case "TextArea":
+                var stringValue = $"${variable}['{component.Id}']";
+                result.Add(ScopedParam(ref paramId, screenHeader, screen, component, variable, $"{stringValue}.replace('&quot;','''')", stringValue));
+                break;
+            case "RadioInput":
+                foreach (var option in ReadSupportedValues(root, component.Id))
+                {
+                    var radioValue = $"${variable}['{component.Id}']";
+                    result.Add(new VmParam(
+                        $"p{paramId++}",
+                        JoinName(screenHeader, component.Label),
+                        option.Label,
+                        $"#if({radioValue} && {radioValue} == '{EscapeVelocity(option.Value)}')",
+                        $"Repeatable RadioInput {screen.Id}; {component.Id}",
+                        true));
+                }
+                break;
             case "QuestionScr":
                 foreach (var answer in ReadQuestionAnswers(root, component.Id))
                 {
@@ -821,15 +1129,26 @@ public sealed class FormAnalyzer
                 }
                 break;
             case "DropDown":
-            case "Lookup":
                 result.Add(ScopedParam(ref paramId, screenHeader, screen, component, variable, $"${variable}['{component.Id}']['text']", $"${variable}['{component.Id}']"));
+                break;
+            case "Lookup":
+                result.Add(ScopedParam(ref paramId, screenHeader, screen, component, variable, $"${variable}['{component.Id}']"));
                 break;
             case "DateInput":
                 result.Add(ScopedParam(ref paramId, screenHeader, screen, component, variable, $"$dateTool.format('dd.MM.yyyy',$dateTool.toDate('yyyy-MM-dd',${variable}['{component.Id}']))"));
                 break;
             case "AddressInput":
-            case "ConfirmAddress":
                 result.Add(ScopedParam(ref paramId, screenHeader, screen, component, variable, $"${variable}['{component.Id}']['fullAddress']", $"${variable}['{component.Id}']['fullAddress']"));
+                break;
+            case "ConfirmAddress":
+                var addressValue = $"${variable}['{component.Id}']['address']['fullAddress']";
+                result.Add(new VmParam(
+                    $"p{paramId++}",
+                    InferAddressName(root, component.Id),
+                    addressValue,
+                    FilledCondition(addressValue),
+                    $"Repeatable address {screen.Id}; {component.Id}",
+                    true));
                 break;
             case "DocInput":
                 foreach (var field in component.Fields)
@@ -845,7 +1164,14 @@ public sealed class FormAnalyzer
                     result.Add(new VmParam($"p{paramId++}", field.Label, value, FilledCondition(value), $"Repeatable personal data {screen.Id}; {component.Id}.{field.Key}", true));
                 }
                 break;
-            case "ConfirmChildData":
+            case "ConfirmLegalData":
+                foreach (var field in LegalDataFields(screenHeader))
+                {
+                    var conditionValue = $"${variable}['{component.Id}']['storedValues']['{field.Key}']";
+                    var value = field.Key == "fullName" ? $"{conditionValue}.replace('&quot;','''')" : conditionValue;
+                    result.Add(new VmParam($"p{paramId++}", field.Label, value, FilledCondition(conditionValue), $"Repeatable legal data {screen.Id}; {component.Id}.{field.Key}", true));
+                }
+                break;            case "ConfirmChildData":
                 foreach (var field in ChildDataFields())
                 {
                     var value = $"${variable}['{component.Id}']['storedValues']['{field.Key}']";
@@ -925,94 +1251,23 @@ public sealed class FormAnalyzer
         return result;
     }
 
-    private static List<VmParamSet> BuildApplicantParamSets(
-        JsonElement root,
-        List<FormScreen> screens,
-        List<VmParam> applicantParams,
-        ref int paramId)
-    {
-        if (applicantParams.Count == 0)
-        {
-            return [];
-        }
-
-        var applicantQuestion = screens.FirstOrDefault(screen =>
-            screen.Type.Equals("QUESTION", StringComparison.OrdinalIgnoreCase) &&
-            CleanLabel(screen.Header).Equals("За кого подаёте заявление?", StringComparison.OrdinalIgnoreCase));
-
-        var questionComponent = applicantQuestion?.Components.FirstOrDefault(c =>
-            c.Type.Equals("QuestionScr", StringComparison.OrdinalIgnoreCase));
-
-        if (questionComponent is null)
-        {
-            return
-            [
-                new VmParamSet(
-                    "set_applicant",
-                    "Applicant",
-                    "Сведения о заявителе",
-                    CloneParams(applicantParams, ref paramId),
-                    null,
-                    null)
-            ];
-        }
-
-        var result = new List<VmParamSet>();
-        foreach (var answer in ReadQuestionAnswers(root, questionComponent.Id))
-        {
-            if (!IsApplicantAnswer(answer.Label))
-            {
-                continue;
-            }
-
-            result.Add(new VmParamSet(
-                $"set_applicant_{result.Count + 1}",
-                "Applicant",
-                "Сведения о заявителе",
-                CloneParams(applicantParams, ref paramId),
-                $"#if(${questionComponent.Id} && ${questionComponent.Id} == '{EscapeVelocity(answer.Value)}')",
-                null));
-        }
-
-        if (result.Count == 0)
-        {
-            result.Add(new VmParamSet(
-                "set_applicant",
-                "Applicant",
-                "Сведения о заявителе",
-                CloneParams(applicantParams, ref paramId),
-                null,
-                null));
-        }
-
-        return result;
-    }
-
-    private static List<VmParam> CloneParams(List<VmParam> source, ref int paramId)
-    {
-        var result = new List<VmParam>();
-        foreach (var param in source)
-        {
-            result.Add(param with { Id = $"p{paramId++}" });
-        }
-
-        return result;
-    }
-
-    private static bool IsApplicantAnswer(string label)
-    {
-        var normalized = CleanLabel(label);
-        return normalized.Equals("За себя", StringComparison.OrdinalIgnoreCase) ||
-               normalized.Equals("За свою организацию", StringComparison.OrdinalIgnoreCase) ||
-               normalized.Equals("За себя как ИП", StringComparison.OrdinalIgnoreCase) ||
-               normalized.Equals("За ИП, у которого работаю", StringComparison.OrdinalIgnoreCase) ||
-               normalized.Equals("За организацию, в которой работаю", StringComparison.OrdinalIgnoreCase);
-    }
-
     private static bool DescriptionHasComponentId(string? description, string componentId) =>
         !string.IsNullOrWhiteSpace(description) &&
         Regex.IsMatch(description, $@"(?<![A-Za-z0-9]){Regex.Escape(componentId)}(?![A-Za-z0-9])", RegexOptions.IgnoreCase);
 
+    private static bool IsComponentHidden(JsonElement component) =>
+        component.ValueKind == JsonValueKind.Object &&
+        component.TryGetProperty("attrs", out var attrs) &&
+        ReadBool(attrs, "hidden");
+
+    private static IEnumerable<(string Key, string Label)> LegalDataFields(string screenHeader)
+    {
+        var isBusiness = screenHeader.Contains("ИП", StringComparison.OrdinalIgnoreCase);
+        var prefix = isBusiness ? "Подтверждение персональных данных ИП" : "Подтверждение данных организации";
+        yield return ("fullName", $"{prefix}. {(isBusiness ? "Наименование ИП" : "Полное наименование организации")}");
+        yield return ("inn", $"{prefix}. ИНН");
+        yield return ("ogrn", $"{prefix}. ОГРН");
+    }
     private static IEnumerable<(string Key, string Label)> PersonalDataFields()
     {
         yield return ("lastName", "Фамилия");
@@ -1042,6 +1297,23 @@ public sealed class FormAnalyzer
         yield return ("actDate", "Подтверждение данных ребенка. Дата актовой записи");
     }
 
+    private static string InferAddressName(JsonElement root, string componentId)
+    {
+        var component = ReadComponents(root).GetValueOrDefault(componentId);
+        if (component.ValueKind == JsonValueKind.Object &&
+            component.TryGetProperty("attrs", out var attrs))
+        {
+            return ReadString(attrs, "addrType") switch
+            {
+                "permanentRegistry" => "Адрес постоянной регистрации",
+                "tempAddress" => "Адрес временной регистрации",
+                "legalAddress" => "Юридический адрес",
+                _ => "Адрес"
+            };
+        }
+
+        return "Адрес";
+    }
     private static string InferContactName(JsonElement root, string componentId)
     {
         var component = ReadComponents(root).GetValueOrDefault(componentId);
@@ -1049,20 +1321,106 @@ public sealed class FormAnalyzer
             component.TryGetProperty("attrs", out var attrs))
         {
             var type = ReadString(attrs, "contactType");
-            if (type?.Contains("phone", StringComparison.OrdinalIgnoreCase) == true)
+            return type?.ToLowerInvariant() switch
             {
-                return "Телефон";
-            }
-
-            if (type?.Contains("email", StringComparison.OrdinalIgnoreCase) == true)
-            {
-                return "Электронная почта";
-            }
+                "personalphone" => "Номер телефона",
+                "legalphone" => "Номер телефона ИП/организации",
+                "personalemail" => "Электронная почта",
+                "legalemail" => "Электронная почта ИП/организации",
+                _ => "Контактные данные"
+            };
         }
 
         return "Контактные данные";
     }
 
+    private static List<(string UploadId, string Title, string Condition)> ReadFileUploads(JsonElement root, string componentId)
+    {
+        var component = ReadComponents(root).GetValueOrDefault(componentId);
+        if (component.ValueKind != JsonValueKind.Object ||
+            !component.TryGetProperty("attrs", out var attrs) ||
+            !TryGetArray(attrs, "uploads", out var uploads))
+        {
+            return [];
+        }
+
+        var result = new List<(string UploadId, string Title, string Condition)>();
+        foreach (var upload in uploads.EnumerateArray().Where(upload => upload.ValueKind == JsonValueKind.Object))
+        {
+            var uploadId = ReadString(upload, "uploadId") ?? "";
+            if (string.IsNullOrWhiteSpace(uploadId))
+            {
+                continue;
+            }
+
+            var title = ReadString(upload, "title") ?? "";
+            foreach (var variant in ExpandLinkedTextVariants(component, title, 0))
+            {
+                result.Add((
+                    uploadId,
+                    string.IsNullOrWhiteSpace(variant.Text) ? $"Документ {uploadId}" : variant.Text,
+                    variant.Condition));
+            }
+        }
+
+        return result;
+    }
+
+    private static List<(string Condition, string Text)> ExpandLinkedTextVariants(
+        JsonElement owner,
+        string text,
+        int depth)
+    {
+        if (depth >= 10)
+        {
+            return [("", CleanLabel(text))];
+        }
+
+        var match = Regex.Match(text, @"\$\{([^}]+)\}");
+        if (!match.Success)
+        {
+            return [("", CleanLabel(text))];
+        }
+
+        var variants = ReadLinkedValueVariants(owner, match.Groups[1].Value);
+        if (variants.Count == 0)
+        {
+            return [("", CleanLabel(text))];
+        }
+
+        var result = new List<(string Condition, string Text)>();
+        foreach (var variant in variants)
+        {
+            var nested = ExpandLinkedTextVariants(
+                owner,
+                text.Replace(match.Value, variant.Text, StringComparison.Ordinal),
+                depth + 1);
+            foreach (var item in nested)
+            {
+                var condition = string.IsNullOrWhiteSpace(item.Condition)
+                    ? variant.Condition
+                    : $"({variant.Condition}) && ({item.Condition})";
+                result.Add((condition, item.Text));
+            }
+        }
+
+        return result;
+    }
+    private static List<(string Label, string Value)> ReadSupportedValues(JsonElement root, string componentId)
+    {
+        var component = ReadComponents(root).GetValueOrDefault(componentId);
+        if (component.ValueKind != JsonValueKind.Object ||
+            !component.TryGetProperty("attrs", out var attrs) ||
+            !TryGetArray(attrs, "supportedValues", out var values))
+        {
+            return [];
+        }
+
+        return values.EnumerateArray()
+            .Select(value => (CleanLabel(ReadString(value, "label") ?? ""), ReadString(value, "value") ?? ""))
+            .Where(value => !string.IsNullOrWhiteSpace(value.Item1) || !string.IsNullOrWhiteSpace(value.Item2))
+            .ToList();
+    }
     private static List<(string Label, string Value)> ReadQuestionAnswers(JsonElement root, string componentId)
     {
         var component = ReadComponents(root).GetValueOrDefault(componentId);
@@ -1137,7 +1495,9 @@ public sealed class FormAnalyzer
 
     private static bool TryGetArray(JsonElement element, string property, out JsonElement array)
     {
-        if (element.TryGetProperty(property, out array) && array.ValueKind == JsonValueKind.Array)
+        if (element.ValueKind == JsonValueKind.Object &&
+            element.TryGetProperty(property, out array) &&
+            array.ValueKind == JsonValueKind.Array)
         {
             return true;
         }
@@ -1148,7 +1508,8 @@ public sealed class FormAnalyzer
 
     private static string? ReadString(JsonElement element, string property)
     {
-        if (!element.TryGetProperty(property, out var value))
+        if (element.ValueKind != JsonValueKind.Object ||
+            !element.TryGetProperty(property, out var value))
         {
             return null;
         }
@@ -1164,13 +1525,15 @@ public sealed class FormAnalyzer
     }
 
     private static bool ReadBool(JsonElement element, string property) =>
+        element.ValueKind == JsonValueKind.Object &&
         element.TryGetProperty(property, out var value) &&
         (value.ValueKind == JsonValueKind.True ||
          value.ValueKind == JsonValueKind.String && bool.TryParse(value.GetString(), out var parsed) && parsed);
 
     private static string? ReadFirstScalar(JsonElement element, string property)
     {
-        if (!element.TryGetProperty(property, out var value))
+        if (element.ValueKind != JsonValueKind.Object ||
+            !element.TryGetProperty(property, out var value))
         {
             return null;
         }
@@ -1252,12 +1615,35 @@ public sealed class VmGenerator
         }
 
         sb.AppendLine($"  <{Qualify("Params", qualifiedChildPrefix)}>");
-        foreach (var param in request.Params.Where(p => p.Processed))
+        var paramsById = request.Params.Where(param => param.Processed)
+            .ToDictionary(param => param.Id, StringComparer.OrdinalIgnoreCase);
+        var setsById = request.ParamSets
+            .ToDictionary(set => set.Id, StringComparer.OrdinalIgnoreCase);
+        var written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var id in request.BlockOrder ?? [])
+        {
+            if (!written.Add(id))
+            {
+                continue;
+            }
+
+            if (paramsById.TryGetValue(id, out var param))
+            {
+                WriteParam(sb, param, 4, qualifiedChildPrefix);
+            }
+            else if (setsById.TryGetValue(id, out var set))
+            {
+                WriteParamSet(sb, set, 4, qualifiedChildPrefix);
+            }
+        }
+
+        foreach (var param in request.Params.Where(param => param.Processed && written.Add(param.Id)))
         {
             WriteParam(sb, param, 4, qualifiedChildPrefix);
         }
 
-        foreach (var set in request.ParamSets)
+        foreach (var set in request.ParamSets.Where(set => written.Add(set.Id)))
         {
             WriteParamSet(sb, set, 4, qualifiedChildPrefix);
         }
@@ -1320,10 +1706,28 @@ public sealed class VmGenerator
         }
 
         sb.AppendLine($"{pad}<{Qualify("ParamSet", prefix)} name=\"{EscapeXml(set.Name)}\" value=\"{EscapeXml(set.Value)}\">");
+
+        string[] innerLoops = string.IsNullOrWhiteSpace(set.InnerLoop)
+            ? []
+            : set.InnerLoop.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        var contentIndent = indent + 2;
+        foreach (var line in innerLoops)
+        {
+            sb.AppendLine($"{new string(' ', contentIndent)}{line}");
+            contentIndent += 2;
+        }
+
         foreach (var param in set.Params.Where(p => p.Processed))
         {
-            WriteParam(sb, param, indent + 2, prefix);
+            WriteParam(sb, param, contentIndent, prefix);
         }
+
+        for (var i = innerLoops.Length - 1; i >= 0; i--)
+        {
+            contentIndent -= 2;
+            sb.AppendLine($"{new string(' ', contentIndent)}#end");
+        }
+
         sb.AppendLine($"{pad}</{Qualify("ParamSet", prefix)}>");
 
         if (!string.IsNullOrWhiteSpace(set.Loop))
