@@ -67,6 +67,7 @@ type VmParamSet = {
   condition?: string;
   loop?: string;
   innerLoop?: string;
+  processed?: boolean;
 };
 
 type AnalysisResponse = {
@@ -114,6 +115,7 @@ export function App() {
   const [blockOrder, setBlockOrder] = useState<string[]>([]);
   const [draggedBlockIds, setDraggedBlockIds] = useState<string[]>([]);
   const [draggedParamIds, setDraggedParamIds] = useState<string[]>([]);
+  const [copiedParams, setCopiedParams] = useState<VmParam[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>("");
 
@@ -125,9 +127,9 @@ export function App() {
   const excludedParams = useMemo(() => params.filter((param) => !param.processed), [params]);
   const includedItems = useMemo(() => groupTemplateItems(includedParams), [includedParams]);
   const excludedItems = useMemo(() => groupTemplateItems(excludedParams), [excludedParams]);
-  const includedParamSets = useMemo(() => paramSets.filter((set) => set.id.startsWith("manual_set_") || set.params.some((param) => param.processed)), [paramSets]);
-  const excludedParamSets = useMemo(() => paramSets.filter((set) => set.params.length > 0 && set.params.every((param) => !param.processed)), [paramSets]);
-  const excludedNestedParams = useMemo(() => paramSets.flatMap((set) => set.params.filter((param) => !param.processed)), [paramSets]);
+  const includedParamSets = useMemo(() => paramSets.filter((set) => set.processed !== false), [paramSets]);
+  const excludedParamSets = useMemo(() => paramSets.filter((set) => set.processed === false), [paramSets]);
+  const excludedNestedParams = useMemo(() => paramSets.filter((set) => set.processed !== false).flatMap((set) => set.params.filter((param) => !param.processed)), [paramSets]);
   const excludedNestedItems = useMemo(() => groupTemplateItems(excludedNestedParams), [excludedNestedParams]);
   const includedSetItems = useMemo(() => groupParamSetItems(includedParamSets), [includedParamSets]);
   const excludedSetItems = useMemo(() => groupParamSetItems(excludedParamSets), [excludedParamSets]);
@@ -150,10 +152,14 @@ export function App() {
   );
   const excludedSetCount = excludedNestedParams.length;
   const requiredFieldNames = ["ServiceCode", "srguDepartmentName"];
-  const missingRequiredFields = requiredFieldNames.filter((name) =>
-    !serviceFields.find((field) => field.name === name)?.value.trim()
+  const routingCodeAttribute = settings?.rootAttributes.find((attribute) =>
+    attribute.name.toLowerCase() === "routingcode"
   );
-const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?.value.trim() ?? "";
+  const missingRequiredFields = [
+    ...requiredFieldNames.filter((name) => !serviceFields.find((field) => field.name === name)?.value.trim()),
+    ...(routingCodeAttribute && !routingCodeAttribute.value.trim() ? ["RoutingCode"] : [])
+  ];
+  const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?.value.trim() ?? "";
   const srguDepartmentName = serviceFields.find((field) => field.name === "srguDepartmentName")?.value.trim() ?? "";
   const canGenerate = missingRequiredFields.length === 0 && !busy;
 
@@ -189,7 +195,7 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
         ...result.draft.paramSets.map((set) => set.id),
         ...result.draft.params.map((param) => param.id)
       ]);
-      setStep("mapping");
+      setStep("builder");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Неизвестная ошибка анализа.");
     } finally {
@@ -263,6 +269,34 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
     );
   }
 
+  function copyParams(ids: string[]) {
+    const selected = new Set(ids);
+    const sources = [
+      ...params,
+      ...paramSets.flatMap((set) => set.params)
+    ].filter((param, index, all) => selected.has(param.id) && all.findIndex((item) => item.id === param.id) === index);
+    if (sources.length > 0) {
+      setCopiedParams(sources.map((param) => ({ ...param })));
+    }
+  }
+
+  function copyParam(id: string) {
+    copyParams([id]);
+  }
+
+  function pasteParamToSet(setId: string) {
+    if (copiedParams.length === 0) return;
+    const stamp = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const copies = copiedParams.map((param, index): VmParam => ({
+      ...param,
+      id: `manual_param_${stamp}_${index}`,
+      processed: true,
+      description: param.description ? `${param.description}; копия` : "Скопированный Param"
+    }));
+    setParamSets((current) => current.map((set) =>
+      set.id === setId ? { ...set, params: [...set.params, ...copies] } : set
+    ));
+  }
   function updateParamSet(id: string, patch: Partial<VmParamSet>) {
     setParamSets((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
   }
@@ -371,11 +405,22 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
         value: `Набор параметров ${index}`,
         params: [],
         condition: "",
-        loop: ""
+        loop: "",
+        processed: true
       }
     ]);
   }
 
+  function moveDraggedBlock(processed: boolean, event: DragEvent<HTMLElement>) {
+    const setIds = readDraggedSetIds(event);
+    if (setIds.length > 0) {
+      const selected = new Set(setIds);
+      setParamSets((current) => current.map((set) => selected.has(set.id) ? { ...set, processed } : set));
+      setDraggedBlockIds([]);
+      return;
+    }
+    moveDraggedParam(processed);
+  }
   function moveDraggedParam(processed: boolean) {
     if (draggedParamIds.length === 0) {
       return;
@@ -428,8 +473,7 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
         </div>
         <nav className="steps" aria-label="Этапы">
           <button className={step === "upload" ? "active" : ""} onClick={() => setStep("upload")}>1. Загрузка</button>
-          <button className={step === "mapping" ? "active" : ""} onClick={() => analysis && setStep("mapping")} disabled={!analysis}>2. Маппинг</button>
-          <button className={step === "builder" ? "active" : ""} onClick={() => analysis && setStep("builder")} disabled={!analysis}>3. Конструктор</button>
+          <button className={step === "builder" ? "active" : ""} onClick={() => analysis && setStep("builder")} disabled={!analysis}>2. Конструктор</button>
         </nav>
       </header>
 
@@ -570,10 +614,12 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
                     <input value={settings.prefix} onChange={(event) => setSettings({ ...settings, prefix: event.target.value })} />
                   </label>
                   {settings.rootAttributes.map((attr, index) => (
-                    <label className="compactField" key={`${attr.name}-${index}`}>
-                      <span>Атрибут {attr.name}</span>
+                    <label className={attr.name.toLowerCase() === "routingcode" && !attr.value.trim() ? "compactField requiredField" : "compactField"} key={`${attr.name}-${index}`}>
+                      <span>Атрибут {attr.name}{attr.name.toLowerCase() === "routingcode" ? " *" : ""}</span>
                       <input
                         value={attr.value}
+                        required={attr.name.toLowerCase() === "routingcode"}
+                        aria-invalid={attr.name.toLowerCase() === "routingcode" && !attr.value.trim()}
                         onChange={(event) => setSettings({
                           ...settings,
                           rootAttributes: settings.rootAttributes.map((item, itemIndex) => itemIndex === index ? { ...item, value: event.target.value } : item)
@@ -610,7 +656,7 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
               <section
                 className="dropColumn mutedDrop"
                 onDragOver={(event) => event.preventDefault()}
-                onDrop={() => moveDraggedParam(false)}
+                onDrop={(event) => moveDraggedBlock(false, event)}
               >
                 <header>
                   <h3>Не добавлены</h3>
@@ -623,8 +669,13 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
                     <ParamSetItemCard
                       key={item.key}
                       item={item}
+                      showOnlyProcessedParams={false}
                       onChangeSet={updateParamSet}
+                      onPasteParam={pasteParamToSet}
+                      canPasteParam={copiedParams.length > 0}
                       onChangeParam={updateParam}
+                      onCopyParam={copyParam}
+                      onCopyParams={copyParams}
                       onChangeParams={updateParams}
                       onDragStart={setDraggedParamIds}
                       onMoveBlock={moveParamSetBlock}
@@ -639,6 +690,8 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
                       key={`nested-${item.key}`}
                       item={item}
                       onChangeParam={updateParam}
+                      onCopyParam={copyParam}
+                      onCopyParams={copyParams}
                       onChangeParams={updateParams}
                       onDragStart={setDraggedParamIds}
                       onMoveParam={moveParam}
@@ -651,6 +704,8 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
                       key={item.key}
                       item={item}
                       onChangeParam={updateParam}
+                      onCopyParam={copyParam}
+                      onCopyParams={copyParams}
                       onChangeParams={updateParams}
                       onDragStart={setDraggedParamIds}
                       onMoveParam={moveParam}
@@ -664,7 +719,7 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
               <section
                 className="dropColumn activeDrop"
                 onDragOver={(event) => event.preventDefault()}
-                onDrop={() => moveDraggedParam(true)}
+                onDrop={(event) => moveDraggedBlock(true, event)}
               >
                 <header>
                   <h3>Будут в VM-шаблоне</h3>
@@ -703,8 +758,13 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
                       {block.kind === "set" ? (
                         <ParamSetItemCard
                           item={block.item}
+                          showOnlyProcessedParams
                           onChangeSet={updateParamSet}
+                          onPasteParam={pasteParamToSet}
+                          canPasteParam={copiedParams.length > 0}
                           onChangeParam={updateParam}
+                          onCopyParam={copyParam}
+                      onCopyParams={copyParams}
                           onChangeParams={updateParams}
                           onDragStart={setDraggedParamIds}
                           onMoveBlock={moveParamSetBlock}
@@ -717,6 +777,8 @@ const serviceCode = serviceFields.find((field) => field.name === "ServiceCode")?
                         <TemplateItemCard
                           item={block.item}
                           onChangeParam={updateParam}
+                          onCopyParam={copyParam}
+                      onCopyParams={copyParams}
                           onChangeParams={updateParams}
                           onDragStart={setDraggedParamIds}
                           onMoveParam={moveParam}
@@ -795,8 +857,13 @@ function XsdTreeNode({ node }: { node: XsdNode }) {
 
 function ParamSetItemCard(props: {
   item: TemplateSetItem;
+  showOnlyProcessedParams: boolean;
   onChangeSet: (id: string, patch: Partial<VmParamSet>) => void;
+  onPasteParam: (setId: string) => void;
+  canPasteParam: boolean;
   onChangeParam: (id: string, patch: Partial<VmParam>) => void;
+  onCopyParam: (id: string) => void;
+  onCopyParams?: (ids: string[]) => void;
   onChangeParams: (ids: string[], patch: Partial<VmParam>) => void;
   onDragStart: (ids: string[]) => void;
   onMoveBlock: (ids: string[], direction: -1 | 1) => void;
@@ -809,8 +876,12 @@ function ParamSetItemCard(props: {
     return (
       <ParamSetSummary
         set={props.item.set}
+        showOnlyProcessedParams={props.showOnlyProcessedParams}
         onChangeSet={props.onChangeSet}
+        onPasteParam={props.onPasteParam}
+        canPasteParam={props.canPasteParam}
         onChangeParam={props.onChangeParam}
+        onCopyParam={props.onCopyParam}
         onChangeParams={props.onChangeParams}
         onDragStart={props.onDragStart}
         onMoveBlock={props.onMoveBlock}
@@ -824,8 +895,7 @@ function ParamSetItemCard(props: {
 
   const groupSets = props.item.sets;
   const paramCount = groupSets.reduce((total, set) => total + set.params.filter((param) => param.processed).length, 0);
-  const allParamIds = groupSets.flatMap((set) => set.params.map((param) => param.id));
-  const allChecked = groupSets.every((set) => set.params.every((param) => param.processed));
+  const allChecked = groupSets.every((set) => set.processed !== false);
 
   return (
     <details
@@ -843,7 +913,7 @@ function ParamSetItemCard(props: {
           <input
             type="checkbox"
             checked={allChecked}
-            onChange={(event) => props.onChangeParams(allParamIds, { processed: event.target.checked })}
+            onChange={(event) => groupSets.forEach((set) => props.onChangeSet(set.id, { processed: event.target.checked }))}
           />
           <span>Добавить</span>
         </label>
@@ -866,8 +936,12 @@ function ParamSetItemCard(props: {
             <ParamSetSummary
               set={set}
               nested
+              showOnlyProcessedParams={props.showOnlyProcessedParams}
               onChangeSet={props.onChangeSet}
+              onPasteParam={props.onPasteParam}
+              canPasteParam={props.canPasteParam}
               onChangeParam={props.onChangeParam}
+              onCopyParam={props.onCopyParam}
               onChangeParams={props.onChangeParams}
               onDragStart={props.onDragStart}
               onMoveBlock={props.onMoveBlock}
@@ -886,8 +960,12 @@ function ParamSetItemCard(props: {
 function ParamSetSummary(props: {
   set: VmParamSet;
   nested?: boolean;
+  showOnlyProcessedParams: boolean;
   onChangeSet: (id: string, patch: Partial<VmParamSet>) => void;
+  onPasteParam: (setId: string) => void;
+  canPasteParam: boolean;
   onChangeParam: (id: string, patch: Partial<VmParam>) => void;
+  onCopyParam: (id: string) => void;
   onChangeParams: (ids: string[], patch: Partial<VmParam>) => void;
   onDragStart: (ids: string[]) => void;
   onMoveBlock: (ids: string[], direction: -1 | 1) => void;
@@ -896,9 +974,9 @@ function ParamSetSummary(props: {
   upDisabled: boolean;
   downDisabled: boolean;
 }) {
-  const setParamIds = props.set.params.map((param) => param.id);
+  const visibleParams = props.showOnlyProcessedParams ? props.set.params.filter((param) => param.processed) : props.set.params;
   const processedCount = props.set.params.filter((param) => param.processed).length;
-  const allChecked = props.set.params.length === 0 || processedCount === props.set.params.length;
+  const allChecked = props.set.processed !== false;
 
   const content = (
     <>
@@ -912,13 +990,17 @@ function ParamSetSummary(props: {
           <input value={props.set.value} onChange={(event) => props.onChangeSet(props.set.id, { value: event.target.value })} />
         </label>
       </div>
+      <div className="setClipboardActions">
+        <button type="button" onClick={() => props.onPasteParam(props.set.id)} disabled={!props.canPasteParam}>Вставить скопированный Param</button>
+      </div>
       {props.set.params.length === 0 && <div className="emptySetDrop">Перетащите Param в этот ParamSet</div>}
-      {props.set.params.map((param) => (
+      {visibleParams.map((param) => (
         <ParamCard
           key={param.id}
           param={param}
           compact
           onChange={(patch) => props.onChangeParam(param.id, patch)}
+          onCopy={() => props.onCopyParam(param.id)}
           onDragStart={() => props.onDragStart([param.id])}
           onMoveUp={() => undefined}
           onMoveDown={() => undefined}
@@ -955,7 +1037,7 @@ function ParamSetSummary(props: {
           <input
             type="checkbox"
             checked={allChecked}
-            onChange={(event) => props.onChangeParams(setParamIds, { processed: event.target.checked })}
+            onChange={(event) => props.onChangeSet(props.set.id, { processed: event.target.checked })}
           />
           <span>Добавить</span>
         </label>
@@ -979,6 +1061,8 @@ function TemplateItemCard(props: {
   upDisabled: boolean;
   downDisabled: boolean;
   onChangeParam: (id: string, patch: Partial<VmParam>) => void;
+  onCopyParam: (id: string) => void;
+  onCopyParams: (ids: string[]) => void;
   onChangeParams: (ids: string[], patch: Partial<VmParam>) => void;
   onDragStart: (ids: string[]) => void;
   onMoveParam: (id: string, direction: -1 | 1) => void;
@@ -989,6 +1073,7 @@ function TemplateItemCard(props: {
       <ParamCard
         param={param}
         onChange={(patch) => props.onChangeParam(param.id, patch)}
+        onCopy={() => props.onCopyParam(param.id)}
         onDragStart={() => props.onDragStart([param.id])}
         onMoveUp={() => props.onMoveParam(param.id, -1)}
         onMoveDown={() => props.onMoveParam(param.id, 1)}
@@ -1005,6 +1090,8 @@ function TemplateItemCard(props: {
       name={props.item.name}
       params={groupParams}
       onChangeParam={props.onChangeParam}
+      onCopyParam={props.onCopyParam}
+      onCopyParams={props.onCopyParams}
       onChangeAll={(processed) => props.onChangeParams(groupParams.map((param) => param.id), { processed })}
       onDragStart={() => props.onDragStart(groupParams.map((param) => param.id))}
       onMoveParam={props.onMoveParam}
@@ -1016,6 +1103,8 @@ function ParamGroupCard(props: {
   name: string;
   params: VmParam[];
   onChangeParam: (id: string, patch: Partial<VmParam>) => void;
+  onCopyParam: (id: string) => void;
+  onCopyParams: (ids: string[]) => void;
   onChangeAll: (processed: boolean) => void;
   onDragStart: () => void;
   onMoveParam: (id: string, direction: -1 | 1) => void;
@@ -1045,6 +1134,7 @@ function ParamGroupCard(props: {
           <strong>{props.name}</strong>
           <span>{props.params.length} вариантов ответа</span>
         </div>
+        <button type="button" className="copyParamButton" onClick={() => props.onCopyParams(props.params.map((param) => param.id))}>Копировать</button>
       </div>
       <details className="advancedBox compactAdvanced paramEditDetails">
         <summary>Показать варианты</summary>
@@ -1059,6 +1149,7 @@ function ParamGroupCard(props: {
               <span>{param.value}</span>
               {param.condition && <em>{param.condition}</em>}
               <span className="answerMove">
+                <button type="button" title="Копировать Param" onClick={(event) => { event.preventDefault(); props.onCopyParam(param.id); }}>Копировать</button>
                 <button type="button" title="Выше" onClick={() => props.onMoveParam(param.id, -1)} disabled={index === 0}>↑</button>
                 <button type="button" title="Ниже" onClick={() => props.onMoveParam(param.id, 1)} disabled={index === props.params.length - 1}>↓</button>
               </span>
@@ -1076,6 +1167,7 @@ function ParamCard(props: {
   upDisabled: boolean;
   downDisabled: boolean;
   onChange: (patch: Partial<VmParam>) => void;
+  onCopy: () => void;
   onDragStart: () => void;
   onMoveUp: () => void;
   onMoveDown: () => void;
@@ -1101,6 +1193,7 @@ function ParamCard(props: {
           <strong>{props.param.name}</strong>
           <span>{props.param.value}</span>
         </div>
+        <button type="button" className="copyParamButton" onClick={props.onCopy}>Копировать</button>
         {!props.compact && (
           <div className="moveButtons">
             <button title="Выше" onClick={props.onMoveUp} disabled={props.upDisabled}>↑</button>

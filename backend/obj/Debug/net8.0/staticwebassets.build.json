@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "0btb36vBEYekH5ErDGkW+dALXYfOcZii1bdUpg6906U=",
+  "Hash": "5/0nr3krFYlHnh3gQZ0x1kop1C6SNgEnPdLA0+pMoww=",
   "Source": "VmTemplateBuilder.Api",
   "BasePath": "_content/VmTemplateBuilder.Api",
   "Mode": "Default",
@@ -207,6 +207,25 @@
       "OriginalItemSpec": "wwwroot\\assets\\index-BqhkWeje.css"
     },
     {
+      "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Br5ilSiP.js",
+      "SourceId": "VmTemplateBuilder.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\",
+      "BasePath": "_content/VmTemplateBuilder.Api",
+      "RelativePath": "assets/index-Br5ilSiP.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\assets\\index-Br5ilSiP.js"
+    },
+    {
       "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Bt8qGdIq.js",
       "SourceId": "VmTemplateBuilder.Api",
       "SourceType": "Discovered",
@@ -378,6 +397,25 @@
       "OriginalItemSpec": "wwwroot\\assets\\index-C9sGzRus.js"
     },
     {
+      "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CBW0qx9N.js",
+      "SourceId": "VmTemplateBuilder.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\",
+      "BasePath": "_content/VmTemplateBuilder.Api",
+      "RelativePath": "assets/index-CBW0qx9N.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\assets\\index-CBW0qx9N.js"
+    },
+    {
       "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-Cj3SYdjO.css",
       "SourceId": "VmTemplateBuilder.Api",
       "SourceType": "Discovered",
@@ -395,6 +433,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\assets\\index-Cj3SYdjO.css"
+    },
+    {
+      "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-COA2bZJh.css",
+      "SourceId": "VmTemplateBuilder.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\",
+      "BasePath": "_content/VmTemplateBuilder.Api",
+      "RelativePath": "assets/index-COA2bZJh.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\assets\\index-COA2bZJh.css"
     },
     {
       "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-CQFa80LU.js",
@@ -718,6 +775,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\assets\\index-DykJfCS1.css"
+    },
+    {
+      "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-DZgxq8-P.js",
+      "SourceId": "VmTemplateBuilder.Api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\",
+      "BasePath": "_content/VmTemplateBuilder.Api",
+      "RelativePath": "assets/index-DZgxq8-P.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\assets\\index-DZgxq8-P.js"
     },
     {
       "Identity": "C:\\Users\\v.pozdeeva\\VM_Konstructor\\backend\\wwwroot\\assets\\index-enCXlZit.js",

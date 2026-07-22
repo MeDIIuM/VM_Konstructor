@@ -70,12 +70,17 @@ app.MapPost("/api/generate", (GenerateVmRequest request) =>
     var requiredFields = new[] { "ServiceCode", "srguDepartmentName" };
     var missingFields = requiredFields.Where(requiredName =>
         string.IsNullOrWhiteSpace(request.ServiceFields.FirstOrDefault(field =>
-            string.Equals(field.Name, requiredName, StringComparison.OrdinalIgnoreCase))?.Value)).ToArray();
-    if (missingFields.Length > 0)
+            string.Equals(field.Name, requiredName, StringComparison.OrdinalIgnoreCase))?.Value)).ToList();
+    var routingCode = request.Settings?.RootAttributes.FirstOrDefault(attribute =>
+        attribute.Name.Equals("RoutingCode", StringComparison.OrdinalIgnoreCase));
+    if (routingCode is not null && string.IsNullOrWhiteSpace(routingCode.Value))
+    {
+        missingFields.Add("RoutingCode");
+    }
+    if (missingFields.Count > 0)
     {
         return Results.BadRequest(new { error = $"Заполните обязательные поля: {string.Join(", ", missingFields)}." });
     }
-
     var generator = new VmGenerator();
     var xml = generator.Generate(request);
     return Results.File(Encoding.UTF8.GetBytes(xml), "application/xml", "vm-template.xml");
@@ -160,7 +165,8 @@ public sealed record VmParamSet(
     List<VmParam> Params,
     string? Condition,
     string? Loop,
-    string? InnerLoop = null);
+    string? InnerLoop = null,
+    bool Processed = true);
 
 public sealed record GenerateVmRequest(
     string? ServiceName,
@@ -606,10 +612,21 @@ public sealed class FormAnalyzer
             sets.InsertRange(0, applicantSets);
         }
 
-        return new VmDraft(serviceName, settings, fields, parameters, sets,
-            [.. sets.Select(set => set.Id), .. parameters.Select(param => param.Id)]);
+        var documentSetIds = sets
+            .Where(IsDocumentParamSet)
+            .Select(set => set.Id)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var blockOrder = sets.Where(set => !documentSetIds.Contains(set.Id)).Select(set => set.Id)
+            .Concat(parameters.Select(param => param.Id))
+            .Concat(sets.Where(set => documentSetIds.Contains(set.Id)).Select(set => set.Id))
+            .ToList();
+
+        return new VmDraft(serviceName, settings, fields, parameters, sets, blockOrder);
     }
 
+    private static bool IsDocumentParamSet(VmParamSet set) =>
+        set.InnerLoop?.Contains("['uploads']", StringComparison.OrdinalIgnoreCase) == true ||
+        set.Params.Any(param => param.Description?.StartsWith("Файл ", StringComparison.OrdinalIgnoreCase) == true);
     private static VmDocumentSettings ReadDocumentSettings(XDocument xsd)
     {
         XNamespace xs = "http://www.w3.org/2001/XMLSchema";
@@ -623,15 +640,6 @@ public sealed class FormAnalyzer
             .Select(a => new ServiceField(a.Attribute("name")?.Value ?? "", ""))
             .Where(a => !string.IsNullOrWhiteSpace(a.Name))
             .ToList() ?? [];
-
-        for (var i = 0; i < attrs.Count; i++)
-        {
-            if (attrs[i].Name.Equals("RoutingCode", StringComparison.OrdinalIgnoreCase) &&
-                string.IsNullOrWhiteSpace(attrs[i].Value))
-            {
-                attrs[i] = attrs[i] with { Value = "$routingCode" };
-            }
-        }
 
         return new VmDocumentSettings(rootName, ns, "tns", attrs);
     }
@@ -1617,7 +1625,7 @@ public sealed class VmGenerator
         sb.AppendLine($"  <{Qualify("Params", qualifiedChildPrefix)}>");
         var paramsById = request.Params.Where(param => param.Processed)
             .ToDictionary(param => param.Id, StringComparer.OrdinalIgnoreCase);
-        var setsById = request.ParamSets
+        var setsById = request.ParamSets.Where(set => set.Processed)
             .ToDictionary(set => set.Id, StringComparer.OrdinalIgnoreCase);
         var written = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -1643,7 +1651,7 @@ public sealed class VmGenerator
             WriteParam(sb, param, 4, qualifiedChildPrefix);
         }
 
-        foreach (var set in request.ParamSets.Where(set => written.Add(set.Id)))
+        foreach (var set in request.ParamSets.Where(set => set.Processed && written.Add(set.Id)))
         {
             WriteParamSet(sb, set, 4, qualifiedChildPrefix);
         }

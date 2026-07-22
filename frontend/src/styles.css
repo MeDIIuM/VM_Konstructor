@@ -976,3 +976,36 @@ input[aria-invalid="true"] {
 .blockDragHandle:active {
   cursor: grabbing;
 }
+.copyParamButton {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #475569;
+  font-size: 12px;
+}
+
+.copyParamButton:hover {
+  border-color: #818cf8;
+  color: #3730a3;
+  background: #eef2ff;
+}
+
+.setClipboardActions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0;
+}
+
+.setClipboardActions button {
+  border: 1px solid #818cf8;
+  color: #3730a3;
+  background: #eef2ff;
+}
+
+.setClipboardActions button:disabled {
+  border-color: #dbe2ea;
+  color: #98a2b3;
+  background: #f8fafc;
+}
